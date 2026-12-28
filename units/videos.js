@@ -24,7 +24,8 @@
     ],
     '1-4': [
       { id: 'NfJFZ6TgWeI', title: '2편) IT필수 지식 API, 동기/비동기, JSON/XML', ch: '기술노트 with 알렉', level: '대표', note: 'API와 JSON을 한 번에 정리' },
-      { id: '1ID6pfTViXo', title: 'JSON은 자바스크립트 문법이 아닙니다', ch: '코딩애플', start: 153, end: 420, level: '보조' }
+      { id: '1ID6pfTViXo', title: 'JSON은 자바스크립트 문법이 아닙니다', ch: '코딩애플', start: 153, end: 420, level: '보조' },
+      { id: '78GKfb3Nxcs', title: 'AI 쓸 때 자꾸 나오는 API키, 초보자를 위해 가장 쉽게 설명해드립니다.', ch: 'AI에서살아남기21', level: '보조', note: '초보자 눈높이로 API와 API 키 개념 정리' }
     ],
     '1-5': [
       { id: '3JjqFeDxkoo', title: '프론트엔드? 백엔드? 초등학생도 이해하는 웹 개발 기초 개념', ch: '원투코딩', level: '대표', note: '1-4와 같은 레스토랑 비유라 이어서 보기 좋음' },
@@ -129,6 +130,7 @@
     ],
     '4-3': [
       { id: 'wKIQbRMZ4Cs', title: '클로드 스킬 이 영상으로 끝! | Subagent, MCP, 스킬 차이', ch: '짐코딩', start: 34, end: 532, level: '대표', note: '스킬이 무엇이고 어떻게 만드는지 (15:18부터는 MCP 비교)' },
+      { id: 'B5czLVpDZGA', title: 'AI 에이전트 만들기 전, MCP와 API 차이를 꼭 알아야 하는 이유', ch: 'AI 비밀무기 | 직장인 AI 실전 공략', level: '보조', note: 'MCP가 있어도 API가 사라지지 않는 이유와 Claude 커넥터 연결' },
       { id: 'rGaOM8tpy8w', title: 'Agent Skills랑 MCP랑 뭐가 달라요?', ch: 'ZeroCho TV', level: '보조' }
     ],
     '4-4': [

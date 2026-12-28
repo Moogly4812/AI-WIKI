@@ -22,256 +22,266 @@
   }
 
   // ===========================================================================
-  // UNIT 1-1: IT·코딩·프로그램이란? (E-1 택배 상자 무게 한도, P0-23, P0-27, P0-28, P1-26 반영)
+  // UNIT 1-4: API와 JSON 데이터 통신 (E-3 카페 메뉴 + 2026 무료 AI API · 구독 vs API · OpenAI 호환 3줄 교체)
   // ===========================================================================
-  var LIMITS_1_1 = { '소형': 5, '중형': 10, '대형': 20 };
+  var MENUS_DB_1_4 = {
+    'M-101': { menu_code: 'M-101', name: '아메리카노', category: '커피', price: 4500, status: '판매 중' },
+    'M-204': { menu_code: 'M-204', name: '딸기라떼', category: '음료', price: 6500, status: '계절 한정' },
+    'M-309': { menu_code: 'M-309', name: '치즈케이크', category: '디저트', price: 7000, status: '판매 중' }
+  };
 
-  function buildCode1_1(box, weight) {
-    var limit = LIMITS_1_1[box] || 10;
-    return 'box_size = "' + box + '"\n' +
-      'max_weight_kg = ' + limit + '   # 상자 최대 무게 한도(kg)\n' +
-      'current_weight_kg = ' + weight + '\n\n' +
-      'if current_weight_kg <= max_weight_kg:\n' +
-      '    result = "PASS"\n' +
-      'else:\n' +
-      '    result = "NG (더 큰 상자 필요)"';
+  var AI_API_PROVIDERS_1_4 = {
+    openrouter: {
+      label: '① OpenRouter (:free · 카드 불필요)',
+      envKey: 'OPENROUTER_API_KEY',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      model: 'google/gemma-4-31b-it:free',
+      limit: '카드 불필요 · :free 모델 분당 20회 / 하루 50회 (일회성 $10 충전 시 일 1,000회 · 2026-12 기준)',
+      note: '실패 요청도 일일 횟수에 포함되며, 인기 무료 모델은 업스트림 혼잡 시 HTTP 429(잠시 한도 초과)가 뜰 수 있습니다.'
+    },
+    exaone: {
+      label: '② LG K-EXAONE 2.5 (국산 무료 API)',
+      envKey: 'EXAONE_API_KEY',
+      baseUrl: 'https://api.exaone.ai/v1',
+      model: 'k-exaone_v2.5',
+      limit: 'docs.exaone.ai 이메일 가입 발급 · 분당 60회/초당 1회 수준 (무료 기간·총량 한도는 미공지 · 공식 문서 확인)',
+      note: '생성 직후 sk- 비밀 키는 딱 1회만 표시되며 만료일(예: 30일)이 적용될 수 있으니 만료 전 갱신 일정을 확인하세요.'
+    },
+    nvidia: {
+      label: '③ NVIDIA Build / NIM (1,000 크레딧)',
+      envKey: 'NVIDIA_API_KEY',
+      baseUrl: 'https://integrate.api.nvidia.com/v1',
+      model: 'meta/llama-3.3-70b-instruct',
+      limit: '카드 불필요(이메일·SMS 인증) · 가입 시 1,000 무료 크레딧 (소진 시 자동 중단 · 자동 과금 없음 · 2026-12 기준)',
+      note: '무료 테스트용으로 넉넉하지만, 무료 크레딧 소진 이후 서비스가 중단되므로 상시 운영 전 공식 정책을 확인하세요.'
+    },
+    ollama: {
+      label: '④ 내 PC 로컬 Ollama (1급 기밀 전용)',
+      envKey: 'OLLAMA_DUMMY_KEY',
+      baseUrl: 'http://127.0.0.1:11434/v1',
+      model: '여기에_ollama_list_모델명',
+      limit: 'API 비용 0원 · 외부 AI 서버 미전송 (기밀 PC는 OLLAMA_NO_CLOUD=1 필수 · cloud 모델 금지!)',
+      note: '무료 클라우드 API와 똑같은 OpenAI 파이썬 코드에서 base_url만 내 PC(127.0.0.1)로 바꾸면 기밀 자료도 안전하게 전환됩니다.'
+    }
+  };
+
+  function buildOpenAiCompatPy1_4(provKey) {
+    var p = AI_API_PROVIDERS_1_4[provKey] || AI_API_PROVIDERS_1_4.openrouter;
+    var keyLine = provKey === 'ollama'
+      ? '    api_key="ollama",                         # 로컬 Ollama는 임의 문자열 사용'
+      : '    api_key=os.getenv("' + p.envKey + '"),   # .env 금고에서 읽기 (하드코딩 금지!)';
+    return '# 사전 설치: pip install openai python-dotenv\n' +
+      '# ★ OpenAI 호환 API 핵심: base_url · api_key · model 3줄만 바꾸면 수십 개 제공처를 그대로 교체!\n' +
+      'import os\n' +
+      'from dotenv import load_dotenv\n' +
+      'from openai import OpenAI\n\n' +
+      'load_dotenv()\n' +
+      'client = OpenAI(\n' +
+      '    base_url="' + p.baseUrl + '",\n' +
+      keyLine + '\n' +
+      ')\n\n' +
+      'resp = client.chat.completions.create(\n' +
+      '    model="' + p.model + '",\n' +
+      '    messages=[{"role": "user", "content": "카페 아메리카노(4,500원) 소개 문구 1줄만 써 줘."}],\n' +
+      ')\n' +
+      'print(resp.choices[0].message.content)';
   }
 
-  W.registerUnit('1-1', {
+  W.registerUnit('1-4', {
     analogy: {
-      tag: '1-1 역할 비유 · 요리와 정량 레시피',
-      text: '아이디어(신메뉴 구상)를 정량 레시피(코드)로 적으면, 요리사(브라우저·파이썬 실행기)가 그대로 읽어 완성 요리(프로그램)를 만들어냅니다.'
+      tag: '1-4 역할 비유 · 카페 주문 직원(API) & 표준 트레이(JSON) — AI가 프로그램 대신 드나드는 "전용 뒷문"',
+      text: '사람이 웹사이트에 로그인해 클릭 4번(로그인 → 분석 → 기간 → 다운로드)을 하던 일을, AI가 전용 뒷문(API)과 출입증(API 키)으로 말 한 줄("지난 7일 조회수 줘") 만에 가져오고 표준 트레이(JSON)로 돌려받는 구조입니다.'
     },
     videos: [
-      { id: 'ZeD8yNMYe-o', title: '코딩이란? 프로그래밍 언어? 알고리즘? 기초 개념 정리 (0:28 ~ 10:07)', ch: 'YouTube · 10분' }
+      { id: 'NfJFZ6TgWeI', title: '2편) IT 필수 지식 API, 동기/비동기, JSON/XML', ch: '기술노트 with 알렉 · 17분' },
+      { id: '1ID6pfTViXo', title: 'JSON은 자바스크립트 문법이 아닙니다 (2:33 ~ 7:00)', ch: '코딩애플 · 7분' },
+      { id: '78GKfb3Nxcs', title: 'AI 쓸 때 자꾸 나오는 API키, 초보자를 위해 가장 쉽게 설명해드립니다', ch: 'AI에서살아남기21 · 5분' }
     ],
     popups: [
-      { step: '01단계 · 신메뉴 구상', title: '아이디어 · 요구사항', desc: '컴퓨터에게 시키고 싶은 일을 한국어로 또렷하게 적는 출발점입니다.', ex: '요리 비유: "택배 상자 무게가 한도를 넘으면 경고해 주는 도구를 만들자"고 목표를 먼저 정하는 단계입니다.' },
-      { step: '02단계 · 정량 레시피', title: '코드 작성 (`index.html` / `.py`)', desc: '사람의 생각을 컴퓨터가 오해하지 않는 정확한 수치와 규칙(코드)으로 적어 파일로 저장합니다.', ex: '요리 비유: "조금 무거우면" 대신 "10kg 초과 시 NG"처럼 정확한 숫자로 적은 조리 레시피입니다.' },
-      { step: '03단계 · 요리사', title: '실행기 (브라우저 · 파이썬)', desc: '코드 파일은 그냥 글자일 뿐입니다. 크롬·엣지 브라우저나 파이썬이 이 글자를 읽어 실제로 움직이게 합니다.', ex: '요리 비유: 종이 레시피를 그대로 읽고 불을 켜서 요리를 만들어내는 요리사 역할입니다.' },
-      { step: '04단계 · 완성 요리', title: '완성 결과물 (웹 · 업무 도구)', desc: '버튼을 누르고 계산 결과를 바로 확인하는 실제 프로그램으로 완성됩니다.', ex: '요리 비유: 식탁에 바로 올라가는 완성 요리이며, 웹에서는 `index.html`이 첫 대문 파일이 됩니다.' }
+      { step: '01 · 홀의 손님', title: '클라이언트 (화면 · 주문 앱 · AI)', desc: '사용자가 "메뉴 M-101 조회" 버튼을 누르거나 AI에게 "지난 7일 조회수 줘"라고 말하면, 클릭 4번 대신 서버로 보낼 API 요청을 준비합니다.', ex: '뒷문 비유: 사람용 화면(정문)을 클릭하는 대신 프로그램·AI가 바로 데이터만 꺼내가는 전용 뒷문이 API입니다.' },
+      { step: '02 · 주문 직원 & 출입증', title: 'API 창구 & API 키 (`sk-...`)', desc: '정해진 주소(`GET /api/menus/M-101`)로 요청할 때 "내가 허가된 사용자"임을 증명하고 사용량을 연결하는 비밀번호 열쇠가 <strong>API 키</strong>입니다. 대부분 발급 직후 <strong>딱 1번만</strong> 화면에 보이므로 즉시 복사해 `.env`에 보관하세요.', ex: '절대 금지: API 키는 화면 캡처, 블로그 글, 단톡방에 절대 올리지 마세요!' },
+      { step: '03 · 안쪽 주방', title: '서버 · 데이터베이스 & Rate Limit (429)', desc: '권한을 확인한 뒤 자료를 꺼내며, 과부하를 막기 위해 분당·일일 호출 제한(Rate Limit)을 둡니다. 한도를 넘기면 `HTTP 429` 응답이 돌아옵니다.', ex: '무료 API 주의: 무료 티어는 한도가 자주 바뀌며, 일부 무료 제공처는 입력 내용을 기록·학습할 수 있어 고객 정보·기밀은 절대 넣지 마세요.' },
+      { step: '04 · 표준 트레이 & OpenAI 호환', title: 'JSON 응답 & OpenAI 호환 API 3줄 교체', desc: '`{"menu_code":"M-101","price":4500}`처럼 이름표와 값 쌍으로 돌려줍니다. 특히 AI API 세계에서는 대부분이 <strong>OpenAI 호환 규격</strong>을 지원해 `base_url`·`api_key`·`model` 3줄만 바꿔 여러 제공처와 로컬 Ollama를 쉽게 교체합니다.', ex: '4-3 연결: MCP가 있는 앱은 MCP로, MCP가 없는 사내 ERP·공공데이터는 기존 API로 연결합니다.' }
     ],
     tools: [
-      mkTool('코드 편집기 · 기본 필수', 'VS Code', ['입문 필수', '무료', '윈도우 실행 가능'],
-        '전 세계 개발자와 입문자가 가장 많이 쓰는 표준 코드 편집기입니다. 일반 메모장과 달리 코드 색상을 구분해 주고 문법 오타가 난 줄에 바로 빨간 밑줄을 띄워줍니다. (로컬 실행)',
-        '`index.html` 웹 문서, 파이썬 자동화 스크립트(7-1), `SKILL.md` 파일 등 모든 코드 파일을 열어 수정할 때',
-        '설치 후 왼쪽 확장(Extensions)에서 "Korean Language Pack", "Python", "Prettier"를 먼저 설치해 보세요.',
-        '`Ctrl + \``(물결표 키)를 누르면 아래쪽 통합 터미널이 열려 파일 실행과 도구를 한 화면에서 다룰 수 있습니다.'),
-      mkTool('AI 코드 편집기 · 바이브 코딩', 'Cursor', ['입문 추천', '무료 플랜·유료', '윈도우 실행 가능'],
-        'VS Code와 거의 같은 화면에 AI가 깊게 통합된 편집기입니다. 채팅창에 한국어로 지시하면 여러 줄을 찾아 수정 초안을 제안합니다. (AI 기능은 외부 통신)',
-        '코딩 문법을 외우지 않고 대화하며 작은 업무용 툴이나 웹 화면을 다듬고 싶을 때',
-        '프로젝트 폴더를 연 뒤 채팅창에 원하는 변경점을 구체적으로 적어 제안된 변경 줄(Diff)을 검토해 적용하세요.',
-        '기밀 자료가 들어 있는 폴더는 외부 전송 여부를 확인하고 3장의 로컬 AI 연동을 우선 검토하세요.'),
-      mkTool('업무 자동화 언어 (2026-12 공식 권장 경로)', 'Python (파이썬)', ['입문 추천', '무료', '윈도우 실행 가능'],
-        '문법이 읽기 쉬워 비전공자에게 인기 있는 언어입니다. 엑셀 병합(7-1), 그림 비교(7-4), 로그 발췌(7-5) 등 7장 실습의 공통 기반입니다. (로컬 실행)',
-        '매주 반복하는 엑셀 시트 병합, 기준 이탈 판정, 파일 정리를 내 PC에서 자동화할 때',
-        '① 권장: python.org의 **Python install manager** 설치 후 터미널에 `py --version` 입력 확인 ② 기존 전통 설치 파일(3.16부터 미제공)을 쓸 때만 첫 화면의 `Add python.exe to PATH` 체크!',
-        '설치 후 프로젝트 폴더마다 가상환경(`.venv`, 5-3)을 만들어 쓰는 습관이 버전 충돌을 막아줍니다.'),
-      mkTool('웹 실행기 · 내부 점검', 'Chrome / Edge 브라우저', ['기본 내장', '무료', '윈도우 실행 가능'],
-        '웹사이트를 보는 도구이자 내가 만든 `index.html` 코드를 실행해 주는 실행기입니다. 개발자 도구(`F12`)를 열면 화면 오류 원인과 통신 내역을 바로 볼 수 있습니다.',
-        '저장한 `index.html`을 열어 확인하거나, 버튼이 안 눌릴 때 어느 줄에서 에러가 났는지 찾을 때',
-        '브라우저에서 `F12`를 누르고 상단 `Console` 탭을 열면 빨간색 오류 메시지를 복사할 수 있습니다.',
-        '에러 문장 원문을 그대로 복사해 AI에게 전달하면 많은 오류의 원인을 찾는 데 큰 도움이 됩니다.'),
-      mkTool('브라우저 코딩 연습장', 'Replit / Google Colab', ['설치 불필요', '무료 플랜', '외부 통신'],
-        'PC에 프로그램을 설치하지 않고 브라우저에서 파이썬·HTML 예제를 바로 실행해 볼 수 있는 온라인 실습 환경입니다.',
-        '회사 PC에 당장 설치하기 어려운 자리에서 가상 데이터로 파이썬·HTML 원리를 가볍게 연습할 때',
-        'Google Colab에서 새 노트를 열어 `print("안녕")`을 입력하고 실행(▶) 버튼부터 눌러 보세요.',
-        '외부 클라우드 환경이므로 사내 기밀 데이터는 절대 올리지 말고 가상 연습 용도로만 사용하세요.'),
-      mkTool('버전 백업 · 타임머신', 'Git & GitHub Desktop', ['실무 필수', '무료', '윈도우 실행 가능'],
-        '터미널 명령어 대신 마우스 클릭으로 코드 변경 스냅샷을 저장(커밋)하고, 문제가 생기면 직전 정상 버전으로 되돌려주는 시각 백업 도구입니다.',
-        '잘 돌아가던 코드를 크게 고치기 전에 안전망을 만들어 두고 싶을 때',
-        'GitHub Desktop을 설치해 작업 폴더를 등록하고, 수정이 끝날 때마다 Commit 버튼으로 이력을 남기세요.',
-        '"최종_진짜최종2"처럼 파일을 복사해 쌓는 습관을 없애주는 핵심 도구입니다(5-4 상세).'),
-      mkTool('구글 AI 코딩 도구 안내 (2026-12 기준)', 'Google Antigravity 제품군 (구 Gemini Code Assist 개인용 중단)', ['2026-12 갱신', '개인 무료(주간 한도)', '외부 통신'],
-        '※ 기존 **Gemini Code Assist 개인용(무료·AI Pro·Ultra)**은 2026-06-18 요청 처리가 중단되었으며, 구글은 **Google Antigravity 제품군**으로 이전을 안내하고 있습니다. (개인 무료 플랜은 주간 사용량 한도 적용)',
-        'VS Code 등에서 구글 계열 개인 무료 AI 코딩 보조를 찾아볼 때',
-        '도입 전 공식 페이지에서 현재 주간 한도와 지원 IDE, 외부 통신 정책을 확인하세요.',
-        '완전 오픈소스 무료 확장을 원한다면 VS Code의 **Cline**에 로컬 Ollama 모델을 연결해 쓸 수 있습니다.', 'mix'),
-      mkTool('초경량 텍스트 · 로그 뷰어', 'Notepad++', ['가벼움', '무료', '윈도우 실행 가능'],
-        '윈도우에서 빠르게 열리는 경량 텍스트 편집기입니다. 수십 MB짜리 대형 로그 파일이나 CSV, JSON을 가볍게 열어볼 때 편리합니다. (로컬 실행)',
-        '대용량 키오스크·업무 로그나 설정 파일 한 줄만 빠르게 확인·검색할 때',
-        '로그 파일을 우클릭해 "Edit with Notepad++"로 열면 줄 번호와 검색 기능이 바로 보입니다.',
-        '`Ctrl + F`의 "현재 문서에서 모두 찾기"로 `ERROR` 키워드 줄만 한눈에 모아볼 수 있습니다.'),
-      mkTool('인기 유료 · AI 코드 편집기', 'Cursor Pro', ['인기 유료 TOP', '월 구독', '윈도우 실행 가능'],
-        '프로젝트 여러 파일을 함께 이해하고 수정 초안을 제안하는 유료 AI 편집기 플랜입니다. (외부 통신)',
-        '무료 한도를 넘어 매일 웹앱이나 자동화 도구를 본격적으로 제작·수정할 때',
-        '무료 플랜으로 먼저 써보고, 실제 사용 한도가 부족할 때 최신 요금을 확인해 전환하세요.',
-        '복잡한 수정 전에는 항상 Git 커밋을 찍어두면 의도치 않은 변경도 쉽게 되돌릴 수 있습니다.', 'paid'),
-      mkTool('인기 유료 · 표준 코드 비서', 'GitHub Copilot Pro', ['인기 유료 TOP', '월 $10 · 크레딧 기반', '윈도우 실행 가능'],
-        'VS Code와 깊게 통합된 AI 코딩 비서입니다. 월 $10 플랜 기준이지만 **2026-06-01부터 모델·기능별 사용량(AI 크레딧) 기반 과금**이 적용되므로 공식 요금 정책을 확인해야 합니다.',
-        '기존 VS Code 환경을 그대로 유지하면서 AI 자동완성과 채팅 보조를 쓰고 싶을 때',
-        'GitHub 무료 티어에서 먼저 자동완성과 크레딧 차감 방식을 확인한 뒤 구독 여부를 결정하세요.',
-        '고비용 추론 모델을 무제한 쓰는 정액제가 아니므로 단순 질문은 기본 모델, 복잡한 설계만 상위 모델을 고르는 편이 알뜰합니다.', 'paid'),
-      mkTool('통합 파이썬 전문 IDE (무료로 시작 가능)', 'JetBrains PyCharm (통합 배포 · 기본 무료 / Pro 유료)', ['무료로 시작 가능', '기본 무료·Pro 구독', '윈도우 실행 가능'],
-        '※ 별도 PyCharm Community 배포는 2025.2가 마지막이며, 현재는 **통합 PyCharm** 1종을 설치해 **30일 Pro 체험 후 기본 기능을 무료**로 계속 쓸 수 있습니다.',
-        '파이썬 가상환경 자동 연결, 강력한 디버거, DB 통합 기능이 필요한 본격 파이썬 개발을 할 때',
-        '통합 PyCharm을 설치해 먼저 써보고, 기본 무료 기능으로 충분하면 그대로 유지하고 Pro 고급 기능이 필요할 때만 구독하세요.',
-        '간단한 7장 실습 입문 단계에서는 가벼운 VS Code + Python 확장만으로도 충분합니다.', 'mix')
+      mkTool('카드 등록 없는 무료 AI API 연습 4선', 'OpenRouter / NVIDIA Build / Bytez / LG K-EXAONE 2.5', ['입문 1순위', '무료 한도', '외부 통신'],
+        '신용카드 결제 없이 이메일(또는 SMS)만으로 AI API 호출을 연습할 수 있는 대표 제공처입니다. 모두 OpenAI 호환 규격이라 코드 3줄만 바꾸면 바로 전환됩니다. (※ 한도는 2026-12 기준이며 수시 변동되므로 사용 전 공식 요금표 확인 필수!)',
+        '결제 카드 등록 부담 없이 내 파이썬 코드나 자동화에 무료 AI API를 처음 연결해 보고 싶을 때',
+        '① 키 받기 → ② `.env`에 저장 → ③ 아래 OpenAI 호환 코드에서 `base_url`·`model`만 바꿔 가상 문장으로 테스트하세요.',
+        '일부 무료 AI 제공처는 입력을 기록·학습에 쓸 수 있으므로 실제 고객 정보나 회사 기밀은 절대 입력하지 마세요.', 'mix'),
+      mkTool('무료 AI API 89곳 큐레이션 디렉토리', 'Awesome Free AI APIs (`RitOnchain/awesome-free-ai-apis`)', ['탐색 참고', '오픈소스 목록', 'GitHub'],
+        '카드 없이 가입 가능한 무료 AI API 제공처와 무료 종료 목록(Graveyard), HTTP 429 시 자동 우회(Failover) 예제를 모아 둔 GitHub 목록입니다. (2026-12 확인 · 제공처별 무료 정책은 수시 변경)',
+        'OpenRouter 외에 다른 무료 AI API 제공처나 Anthropic API 호환 무료 라우터를 찾아볼 때',
+        '사용 전 반드시 해당 제공처의 최신 공식 요금·데이터 보존 정책을 직접 확인하고, 훔친/공유 키 재판매 사이트는 피하세요.',
+        '무료 티어는 예고 없이 종료될 수 있으므로 실서비스 핵심 기능은 공식 유료 API나 로컬 Ollama로 분리하세요.'),
+      mkTool('초보자 실무 입문 무료 일반 API 5선', '제미나이 · 유튜브 · 구글 드라이브 · 노션 · 공공데이터포털', ['실무 입문', '무료 한도', '외부 통신'],
+        'AI 모델(제미나이)뿐 아니라 유튜브 조회수, 구글 드라이브 파일, 노션 페이지, 공공데이터포털(날씨·사업자·교통 등)까지 무료 API 키로 일상의 반복 조회를 자동화할 수 있습니다.',
+        '매일 브라우저에 로그인해 수작업으로 확인하던 데이터 조회를 AI·파이썬 한 줄로 바꾸고 싶을 때',
+        '공공데이터포털(data.go.kr)이나 Google AI Studio에서 무료 키 1개를 발급받아 `.env`에 저장해 테스트해 보세요.',
+        '외부 SNS·웹 수집 API를 쓸 때는 반드시 해당 플랫폼의 이용약관, 저작권, 개인정보 규정 및 호출 제한(429)을 먼저 확인하세요.', 'mix'),
+      mkTool('VS Code 내장 API 테스트', 'Thunder Client', ['입문 추천', '무료 플랜', '윈도우 실행 가능'],
+        'VS Code 안에서 바로 API 주소(URL)를 호출해 JSON 응답 결과를 깔끔하게 확인하는 가벼운 테스트 확장입니다.',
+        '코드를 짜다가 이 API 주소가 정상 응답을 주는지 빠르게 확인하고 싶을 때',
+        'VS Code에서 Thunder Client 설치 → 번개 아이콘 → New Request에 주소를 넣고 Send를 누르세요.',
+        '가벼운 테스트에 편리하며, 로컬 전용 파일 저장이 필요하면 아래 Bruno를 고려하세요.', 'mix'),
+      mkTool('로컬 보안형 API 툴', 'Bruno / Hoppscotch', ['보안 유리', '오픈소스 무료', '윈도우 실행 가능'],
+        '외부 클라우드 동기화 없이 내 PC 로컬 폴더에만 API 테스트 파일을 저장하는 오픈소스 도구입니다.',
+        '사내 보안망 환경에서 API 키나 사내 서버 주소가 외부 클라우드로 동기화되면 안 될 때',
+        'Bruno를 설치해 내 컴퓨터 폴더를 Collection으로 지정하면 요청 파일이 로컬 텍스트로 안전하게 남습니다.',
+        'Git으로 백업할 때도 비밀번호·API 키는 환경변수 파일로 분리해 제외하세요.'),
+      mkTool('팀 표준 API 클라이언트', 'Postman / Insomnia', ['실무 표준', '무료 플랜', '윈도우 실행 가능'],
+        'API 주소, 인증 키(Header), 요청 본문(Body)을 폴더별로 정리해 두고 테스트하는 대표 API 클라이언트입니다.',
+        '여러 API 호출 규칙을 모아두고 파이썬(`requests`)·JS(`fetch`) 코드로 변환해 쓰고 싶을 때',
+        '요청 성공 후 오른쪽 "Code snippet"으로 파이썬 호출 코드를 자동 생성해 참고하세요.',
+        '사내 기밀 API 테스트 시 클라우드 동기화(Sync) 설정을 먼저 확인하세요.', 'mix'),
+      mkTool('JSON 구조 시각화 · 정렬', 'VS Code 정렬 (`Shift + Alt + F`) / JSON Crack', ['입문 추천', '무료', '윈도우 실행 가능'],
+        '한 줄로 뭉쳐 있는 JSON을 깔끔하게 들여쓰기하거나 계층 트리 그림으로 펼쳐 보여줍니다.',
+        '복잡한 API 응답이나 MCP 설정 파일에서 쉼표(,) 하나가 빠져 에러가 났을 때',
+        '사내 기밀 정보가 든 JSON은 웹사이트에 올리지 말고 VS Code 안에서 `Shift + Alt + F`로 로컬 정렬하세요.',
+        '공개 JSON 구조만 눈으로 보고 싶을 때 jsoncrack.com을 활용하세요.'),
+      mkTool('명령줄 즉시 호출', 'curl (윈도우 기본 내장)', ['기본 내장', '무료', '윈도우 실행 가능'],
+        '터미널에서 한 줄 명령으로 서버 API나 로컬 Ollama 서버를 찔러보고 응답을 확인하는 기본 도구입니다.',
+        '내 PC 로컬 AI 서버(`localhost:11434`)가 정상 작동 중인지 확인할 때',
+        '터미널에 `curl https://jsonplaceholder.typicode.com/todos/1`을 입력해 JSON 응답을 바로 볼 수 있습니다.',
+        '4장 AI 문서의 `curl` 예제를 읽을 줄 알면 대부분의 API 문서를 이해할 수 있습니다.'),
+      mkTool('인기 유료 · 통합 AI API 라우터 · 팀 플랫폼', 'OpenRouter (종량제) / Postman Pro', ['인기 유료 TOP', '종량제·구독', '외부 통신'],
+        '하나의 API 키로 수백 개 AI 모델을 종량제로 호출(OpenRouter)하거나 팀 공용 API 테스트 자동화(Postman Pro)를 운영합니다.',
+        '여러 AI 모델을 상황에 맞게 섞어 쓰거나 자동화 서비스에 안정적인 유료 한도가 필요할 때',
+        '유료 API 연결 시에는 반드시 월 예산 상한(Hard Cap)과 알림(Billing Alert)을 먼저 설정하세요.', 'paid')
     ],
-    initialState: { box: '중형', weight: 8 },
+    initialState: { menu: 'M-101', apiProv: 'openrouter' },
     handlers: {
-      setBox: function (s, wiki, box) {
-        s.box = box;
-        wiki.renderMain();
-      },
-      setWeight: function (s, wiki, val) {
-        s.weight = parseInt(val, 10) || 1;
-        var limit = LIMITS_1_1[s.box] || 10;
-        var pass = s.weight <= limit;
-        var lbl = document.getElementById('lab11WeightVal');
-        var badge = document.getElementById('lab11Status');
-        var boxEl = document.getElementById('lab11ResultBox');
-        var pre = document.getElementById('lab11CodePre');
-        if (lbl) lbl.textContent = s.weight + ' kg';
-        if (badge) {
-          badge.style.color = pass ? 'var(--green)' : 'var(--red)';
-          badge.textContent = pass ? 'PASS (적합)' : 'NG (더 큰 상자 필요)';
-        }
-        if (boxEl) {
-          boxEl.style.background = pass ? 'var(--green-soft)' : 'var(--red-soft)';
-          boxEl.style.color = pass ? 'var(--green)' : 'var(--red)';
-          boxEl.textContent = pass
-            ? 'PASS · ' + s.box + ' 상자(최대 ' + limit + 'kg)에 ' + s.weight + 'kg 물품을 안전하게 담을 수 있습니다.'
-            : 'NG (더 큰 상자 필요) · ' + s.box + ' 한도(' + limit + 'kg)를 ' + (s.weight - limit) + 'kg 초과했습니다!';
-        }
-        if (pre) pre.textContent = buildCode1_1(s.box, s.weight);
-      }
+      setMenu: function (s, wiki, m) { s.menu = m; wiki.renderMain(); },
+      setApiProv: function (s, wiki, p) { s.apiProv = p; wiki.renderMain(); },
+      copyApiPy: function (s, wiki) { wiki.copyText(buildOpenAiCompatPy1_4(s.apiProv), 'OpenAI 호환 API 3줄 교체 파이썬 코드가 복사되었습니다.'); }
     },
     render: function (u, wiki) {
-      var s = wiki.getLabState('1-1');
-      var b = s.box || '중형';
-      var w = typeof s.weight === 'number' ? s.weight : 8;
-      var limit = LIMITS_1_1[b] || 10;
-      var pass = w <= limit;
+      var s = wiki.getLabState('1-4');
+      var cur = MENUS_DB_1_4[s.menu] || MENUS_DB_1_4['M-101'];
+      var curProv = AI_API_PROVIDERS_1_4[s.apiProv] || AI_API_PROVIDERS_1_4.openrouter;
 
       return (
-        wiki.renderJumpBar('비교 & 가이드') +
+        wiki.renderJumpBar('비교 · 무료 API') +
         wiki.renderHeroSection(
           u,
-          '코딩은 마법이 아니라<br/>컴퓨터에게 일을 시키는 정확한 조리 레시피입니다.',
-          '사람은 대충 말해도 알아듣지만 컴퓨터는 조건과 숫자를 정확히 적어주어야 움직입니다. 그 규칙을 적은 글자가 코드이고, 요리사(실행기)가 읽어낸 결과물이 프로그램입니다.',
+          'API는 사람 대신 AI가 쓰는 전용 뒷문,<br/>JSON은 이름표가 붙은 표준 데이터 트레이입니다.',
+          '로그인 → 분석 탭 → 기간 → 다운로드처럼 사람이 4번 클릭하던 일을, AI가 API와 출입증(API 키)으로 한 줄 만에 가져옵니다. 실무에서 가장 많이 고민하는 "월 구독 vs API 선택"과 "카드 없는 무료 AI API"까지 한 번에 정리합니다.',
           [
-            { k: '한 줄 정의', v: '코딩 = 컴퓨터가 오해하지 않는 정확한 계량 레시피로 작업 순서를 파일에 적는 일' },
-            { k: '실행기의 역할', v: '글자 파일(레시피)을 브라우저·파이썬(요리사)이 읽어 눈앞의 화면과 7장 엑셀 자동화 도구로 완성합니다.' },
-            { k: 'index.html이란?', v: '웹사이트 폴더 안에서 가장 먼저 열리는 "첫 대문 화면" 역할의 표준 파일 이름입니다.' }
+            { k: 'API · API 키 · JSON 3종 세트', v: '<strong>API</strong>는 프로그램끼리 대화하는 공식 창구, <strong>API 키</strong>는 신원·과금을 연결하는 출입증(생성 직후 1회만 표시 → `.env` 보관), <strong>JSON</strong>은 표준 데이터 트레이입니다.' },
+            { k: '초보자 API 연결 3단계', v: '① 공식 사이트에서 키 발급받기 → ② 비밀 파일(<code>.env</code>, 5-7)에 저장하기 → ③ AI·파이썬에게 <em>"이 API로 ○○ 해 줘"</em> 실행하기! (키는 캡처·글·단톡방 공유 절대 금지)' },
+            { k: 'OpenAI 호환 API = 3줄 교체 마법', v: 'OpenRouter, LG K-EXAONE 2.5, NVIDIA Build, 내 PC 로컬 Ollama까지 대부분 OpenAI 규격을 쓰므로 코드에서 <strong>`base_url` · `api_key` · `model` 3줄만 바꾸면</strong> 그대로 갈아 끼울 수 있습니다.' }
           ],
-          ['HTML', 'JavaScript', '로컬', '클라우드']
+          ['API', 'API 키', 'JSON', 'OpenAI 호환 API', 'Rate Limit (429)']
         ) +
 
         '<section id="sec-diagram" class="section-block">' +
           '<div class="eyebrow">GRAPHIC ILLUSTRATION</div>' +
-          '<h2 class="sec-title">아이디어가 실제 프로그램으로 완성되는 4단계</h2>' +
+          '<h2 class="sec-title">홀(클라이언트)과 주방(서버)을 왕복하는 API · JSON 흐름</h2>' +
           '<div class="diag-box">' +
-            '<div class="diag-top"><span style="font-size:14px;color:var(--text-2);">정량 레시피(코드)가 요리사(실행기)를 거쳐 완성 요리(웹앱·자동화 도구)가 되는 흐름입니다.</span><span class="hint-pill">각 일러스트를 클릭하면 설명 팝업이 열립니다</span></div>' +
+            '<div class="diag-top"><span style="font-size:14px;color:var(--text-2);">위쪽 화살표는 주문 요청(API + 출입증 키), 아래쪽 화살표는 포장 응답(JSON)입니다.</span><span class="hint-pill">각 일러스트를 클릭하면 설명 팝업이 열립니다</span></div>' +
             '<svg class="diag-svg" viewBox="0 0 1000 300">' +
-              '<defs>' +
-                '<linearGradient id="g11a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0A84FF" stop-opacity="0.22"/><stop offset="100%" stop-color="#0A84FF" stop-opacity="0.03"/></linearGradient>' +
-                '<linearGradient id="g11b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#30D158" stop-opacity="0.22"/><stop offset="100%" stop-color="#30D158" stop-opacity="0.03"/></linearGradient>' +
-              '</defs>' +
-              '<path class="flow-line" d="M 218 145 C 245 145, 250 145, 274 145" fill="none" stroke="var(--blue)" stroke-width="2.5"/>' +
-              '<path class="flow-line" d="M 468 145 C 495 145, 500 145, 524 145" fill="none" stroke="var(--blue)" stroke-width="2.5"/>' +
-              '<path class="flow-line" d="M 718 145 C 745 145, 750 145, 774 145" fill="none" stroke="var(--green)" stroke-width="2.5"/>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-1\',0)">' +
-                '<circle cx="120" cy="118" r="56" fill="url(#g11a)"/>' +
-                '<rect x="78" y="64" width="84" height="102" rx="14" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.5"/>' +
-                '<circle cx="120" cy="96" r="16" fill="none" stroke="var(--blue)" stroke-width="2.4"/>' +
-                '<path d="M113 118h14M116 124h8" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/>' +
-                '<path d="M96 142h48M96 152h34" stroke="var(--text-3)" stroke-width="2.5" stroke-linecap="round"/>' +
-                '<text x="120" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)">01 · 신메뉴 구상</text>' +
-                '<text x="120" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text-1)">아이디어 정리</text>' +
-                '<text x="120" y="256" text-anchor="middle" font-size="13" fill="var(--text-2)">원하는 목표를 한국어로 작성</text>' +
+              '<path class="flow-line" d="M 225 112 L 385 112 M 580 112 L 735 112" stroke="var(--blue)" stroke-width="2.6"/>' +
+              '<path class="flow-line" d="M 735 196 L 580 196 M 385 196 L 225 196" stroke="var(--green)" stroke-width="2.6"/>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-4\',0)">' +
+                '<rect x="28" y="64" width="194" height="176" rx="22" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.6"/>' +
+                '<rect x="52" y="90" width="146" height="44" rx="10" fill="var(--blue-soft)"/>' +
+                '<text x="125" y="117" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--blue)">메뉴 M-101 조회</text>' +
+                '<text x="125" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text-1)">1. 홀의 손님</text>' +
+                '<text x="125" y="200" text-anchor="middle" font-size="12.5" fill="var(--text-2)">클라이언트 (화면 · AI)</text>' +
               '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-1\',1)">' +
-                '<rect x="282" y="66" width="176" height="114" rx="16" fill="#111114" stroke="var(--border-strong)" stroke-width="1.5"/>' +
-                '<circle cx="300" cy="82" r="4" fill="#FF5F57"/><circle cx="313" cy="82" r="4" fill="#FEBC2E"/><circle cx="326" cy="82" r="4" fill="#28C840"/>' +
-                '<path d="M298 104h42" stroke="#0A84FF" stroke-width="3.5" stroke-linecap="round"/>' +
-                '<path d="M308 120h76" stroke="#30D158" stroke-width="3.5" stroke-linecap="round"/>' +
-                '<path d="M308 136h56" stroke="#FF9F0A" stroke-width="3.5" stroke-linecap="round"/>' +
-                '<path d="M298 152h94" stroke="#8E8E93" stroke-width="3.5" stroke-linecap="round"/>' +
-                '<text x="370" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">02 · 정량 레시피</text>' +
-                '<text x="370" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text-1)">코드 작성</text>' +
-                '<text x="370" y="256" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--text-2)">index.html / app.py</text>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-4\',1)">' +
+                '<rect x="388" y="42" width="192" height="96" rx="18" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>' +
+                '<text x="484" y="76" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--amber)">2. 주문 직원 (API)</text>' +
+                '<text x="484" y="102" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--text-2)">GET /api/menus/M-101</text>' +
+                '<text x="484" y="122" text-anchor="middle" font-size="11.5" fill="var(--text-3)">+ 출입증(API 키) →</text>' +
               '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-1\',2)">' +
-                '<circle cx="620" cy="122" r="56" fill="url(#g11a)" stroke="var(--blue)" stroke-opacity="0.35" stroke-dasharray="6 6"/>' +
-                '<circle cx="620" cy="122" r="34" fill="var(--card)" stroke="var(--blue)" stroke-width="2.4"/>' +
-                '<polygon points="613,109 635,122 613,135" fill="var(--blue)"/>' +
-                '<text x="620" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">03 · 요리사</text>' +
-                '<text x="620" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text-1)">실행기 동작</text>' +
-                '<text x="620" y="256" text-anchor="middle" font-size="13" fill="var(--text-2)">브라우저 · 파이썬 엔진</text>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-4\',3)">' +
+                '<rect x="388" y="162" width="192" height="106" rx="18" fill="var(--card)" stroke="var(--green)" stroke-width="1.8"/>' +
+                '<text x="484" y="194" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--green)">4. 표준 트레이 (JSON)</text>' +
+                '<rect x="406" y="206" width="156" height="44" rx="8" fill="#111114"/>' +
+                '<text x="484" y="225" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#30D158">{"code":"M-101",</text>' +
+                '<text x="484" y="241" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#F5F5F7"> "price":4500}</text>' +
               '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-1\',3)">' +
-                '<rect x="786" y="60" width="184" height="122" rx="18" fill="url(#g11b)" stroke="var(--green)" stroke-width="1.6"/>' +
-                '<rect x="802" y="78" width="152" height="24" rx="8" fill="var(--card)"/>' +
-                '<rect x="802" y="112" width="68" height="54" rx="10" fill="var(--card)"/>' +
-                '<rect x="880" y="112" width="74" height="24" rx="8" fill="var(--green)" opacity="0.85"/>' +
-                '<rect x="880" y="142" width="74" height="24" rx="8" fill="var(--card)"/>' +
-                '<text x="878" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">04 · 완성 요리</text>' +
-                '<text x="878" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text-1)">실제 프로그램</text>' +
-                '<text x="878" y="256" text-anchor="middle" font-size="13" fill="var(--text-2)">웹 화면 · 업무 자동화 툴</text>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-4\',2)">' +
+                '<rect x="740" y="64" width="228" height="176" rx="22" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.6"/>' +
+                '<ellipse cx="854" cy="100" rx="44" ry="12" fill="var(--card-2)" stroke="var(--blue)" stroke-width="1.6"/>' +
+                '<path d="M810 100v42c0 7 20 12 44 12s44-5 44-12v-42" fill="none" stroke="var(--blue)" stroke-width="1.6"/>' +
+                '<path d="M810 121c0 7 20 12 44 12s44-5 44-12" fill="none" stroke="var(--blue)" stroke-width="1.2" opacity="0.6"/>' +
+                '<text x="854" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text-1)">3. 주방 · 창고</text>' +
+                '<text x="854" y="210" text-anchor="middle" font-size="12.5" fill="var(--text-2)">서버 · DB · 한도(429)</text>' +
               '</g>' +
             '</svg>' +
           '</div>' +
         '</section>' +
 
         '<section id="sec-compare" class="section-block">' +
-          '<div class="eyebrow">COMPARE &amp; GUIDE</div>' +
-          '<h2 class="sec-title">헷갈리는 개념 비교 &amp; VS Code로 index.html 만들기</h2>' +
+          '<div class="eyebrow">SUBSCRIPTION VS API &amp; FREE AI APIs (2026-12 확인)</div>' +
+          '<h2 class="sec-title">AI 월 구독 vs API 종량제 선택 기준 &amp; 카드 없는 무료 AI API</h2>' +
           '<div class="two-col">' +
             '<div class="card-panel">' +
               '<table class="cmp-table">' +
-                '<thead><tr><th>구분</th><th>역할</th><th>요리 비유</th></tr></thead>' +
+                '<thead><tr><th>구분</th><th>월 구독 (ChatGPT · Claude 등)</th><th>API 종량제 (자동화 · 앱 연동)</th></tr></thead>' +
                 '<tbody>' +
-                  '<tr><td>하드웨어</td><td>PC 본체, CPU, GPU, 모니터</td><td>조리대와 가스레인지·주방 기구</td></tr>' +
-                  '<tr><td>소프트웨어</td><td>윈도우, 크롬, 엑셀, VS Code</td><td>레시피를 읽고 움직이는 요리사</td></tr>' +
-                  '<tr><td>코드 파일</td><td>`index.html`, `app.py`</td><td>정확한 계량이 적힌 레시피 문서</td></tr>' +
+                  '<tr><td>유리한 사람</td><td>매일 꾸준히 웹·앱에서 직접 대화하며 많이 쓰는 개인</td><td>가끔 쓰거나, 여러 모델을 골라 쓰거나, 코드·자동화에 붙일 때</td></tr>' +
+                  '<tr><td>비용 · 한도 주의</td><td>정액($20~$30 / 상위 $100~$200)이지만 <strong>무제한이 아니며</strong> 계정 공유·재판매는 약관 위반</td><td><strong>요금 폭탄 = 곱셈 구조!</strong><br/><code>사용자 × 요청 × 에이전트 × 재시도</code>로 폭증하므로 <strong>월 예산 상한 + 호출 제한</strong> 필수</td></tr>' +
+                  '<tr><td>결제 전 습관</td><td>무료 플랜·월간 결제로 먼저 1개월 직접 체험</td><td>결제 직전 공식 요금표 확인 + <code>.env</code> 격리(5-7)</td></tr>' +
                 '</tbody>' +
               '</table>' +
             '</div>' +
-            '<div class="card-panel">' +
-              '<div class="panel-heading"><span>VS Code에서 index.html 만드는 4단계</span></div>' +
-              '<ol class="sum-list">' +
-                '<li><span class="sum-num">1</span><span>바탕화면에 빈 폴더(예: <strong>my-practice</strong>)를 하나 만듭니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span>VS Code에서 <strong>파일 → 폴더 열기</strong>로 그 폴더를 엽니다.</span></li>' +
-                '<li><span class="sum-num">3</span><span>왼쪽 탐색기에서 <strong>새 파일</strong> 아이콘을 누르고 이름을 <strong>index.html</strong>로 적습니다.</span></li>' +
-                '<li><span class="sum-num">4</span><span>코드를 붙여넣고 <strong>Ctrl + S</strong>로 저장한 뒤, 폴더에서 <strong>index.html</strong>을 더블 클릭하면 크롬·엣지로 바로 열립니다.</span></li>' +
-              '</ol>' +
+            '<div class="qa-stack">' +
+              '<div class="qa-item"><div class="qa-q">Q. 신용카드 등록 없이 연습할 수 있는 무료 AI API가 있나요?</div><div class="qa-a"><strong>있습니다! (2026-12 공식 확인 · 한도 수시 변동)</strong><br/>• <strong>OpenRouter</strong>: <code>:free</code> 모델 분당 20회 / 일 50회 (일회성 $10 충전 시 일 1,000회)<br/>• <strong>NVIDIA Build</strong>: 이메일·SMS 가입 시 1,000 무료 크레딧(자동 과금 없음)<br/>• <strong>Bytez</strong>: 4주마다 $1 크레딧(7B 이하 오픈 모델)<br/>• <strong>LG K-EXAONE 2.5</strong>: <code>docs.exaone.ai</code> 무료 키 발급(국산 · OpenAI 호환)</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. 무료 API를 쓸 때 꼭 조심해야 할 점은 무엇인가요?</div><div class="qa-a">① <strong>무료 한도는 수시로 변경·종료</strong>되므로 사용 전 공식 요금표를 확인하고 <code>HTTP 429</code>(한도 초과)에 대비하세요. ② 일부 무료 제공처는 <strong>입력 내용을 기록하거나 모델 학습에 쓸 수 있어 고객 정보·사내 기밀은 절대 넣지 마세요.</strong> ③ 유튜브·SNS 등 외부 데이터 수집 API는 플랫폼 이용약관·저작권을 먼저 확인하세요.</div></div>' +
             '</div>' +
+          '</div>' +
+          '<div class="tip-box" style="margin-top:16px;border-left:3px solid var(--blue);">' +
+            '<strong>초보자 실무 입문 무료 일반 API 5선:</strong> ① <strong>제미나이(Google AI Studio)</strong> ② <strong>유튜브(YouTube Data API)</strong> ③ <strong>구글 드라이브</strong> ④ <strong>노션</strong> ⑤ <strong>공공데이터포털(data.go.kr)</strong> — 더 많은 무료 AI 제공처 목록과 종료(Graveyard) 이력은 GitHub <code>RitOnchain/awesome-free-ai-apis</code>에서 참고할 수 있습니다.' +
           '</div>' +
         '</section>' +
 
         '<section id="sec-lab" class="section-block">' +
-          '<div class="eyebrow">INTERACTIVE LAB · 교육용 시뮬레이션 (연습용 가상 자료)</div>' +
+          '<div class="eyebrow">INTERACTIVE LAB · 교육용 시뮬레이션 &amp; OpenAI 호환 3줄 교체</div>' +
           '<h2 class="sec-title">체험하기</h2>' +
-          '<p class="sec-desc">왼쪽에서 택배 상자 크기와 물품 무게를 바꿔보세요. 코드의 조건문(`if`)이 한도를 비교해 `PASS` 또는 `NG (더 큰 상자 필요)`를 판정하는 원리(7-1 기준 미달 표시의 기초)를 확인할 수 있습니다.</p>' +
+          '<p class="sec-desc">① 위쪽에서 카페 메뉴 API의 요청·JSON 응답 구조를 확인하고, ② 아래쪽에서 <strong>OpenAI 호환 API 코드 3줄(`base_url` · `api_key` · `model`)</strong>만 바꿔 4곳을 교체하는 실전 패턴을 복사해 보세요.</p>' +
           '<div class="lab-grid">' +
             '<div class="lab-card">' +
-              '<div class="lab-head"><span><span class="mac-dots"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span></span>택배 상자 무게 조건 선택</span><span style="color:var(--blue);">INPUT</span></div>' +
+              '<div class="lab-head"><span>1. 카페 메뉴 API 요청 보내기</span><span style="color:var(--blue);">REQUEST</span></div>' +
               '<div class="lab-body">' +
-                '<div>' +
-                  '<div class="field-lbl">1. 택배 상자 크기 선택 (최대 무게 한도)</div>' +
-                  '<div class="btn-row">' +
-                    ['소형', '중형', '대형'].map(function (x) {
-                      return '<button type="button" class="opt-btn ' + (b === x ? 'active' : '') + '" onclick="wikiAct(\'1-1\',\'setBox\',\'' + x + '\')">' + x + ' (최대 ' + LIMITS_1_1[x] + 'kg)</button>';
-                    }).join('') +
-                  '</div>' +
+                '<div class="btn-row">' +
+                  Object.keys(MENUS_DB_1_4).map(function (m) {
+                    return '<button type="button" class="opt-btn ' + (s.menu === m ? 'active' : '') + '" onclick="wikiAct(\'1-4\',\'setMenu\',\'' + m + '\')">' + m + ' (' + MENUS_DB_1_4[m].name + ')</button>';
+                  }).join('') +
                 '</div>' +
-                '<div>' +
-                  '<div class="field-lbl">2. 포장할 물품 무게 조절: <strong id="lab11WeightVal" style="color:var(--blue);">' + w + ' kg</strong></div>' +
-                  '<input type="range" min="1" max="25" value="' + w + '" style="width:100%;" oninput="wikiAct(\'1-1\',\'setWeight\',this.value)" />' +
-                '</div>' +
-                '<div class="tip-box"><strong>원리 포인트:</strong> 슬라이더를 움직일 때마다 변수 값이 바뀌고, 오른쪽 `if` 조건문이 즉시 다시 계산합니다. 중형 상자(10kg)에 11kg을 넣어 보세요!</div>' +
+                '<pre class="code-pre">GET https://api.cafe-demo.example/api/menus/' + cur.menu_code + '\nAuthorization: Bearer ********</pre>' +
+                '<div class="tip-box"><strong>확인 포인트:</strong> 요청 주소 끝의 메뉴코드만 바뀌어도 주방(서버)이 정확히 그 메뉴의 JSON 트레이를 골라 내려줍니다(4-2 Tool Calling과 바로 연결됩니다!).</div>' +
               '</div>' +
             '</div>' +
             '<div class="lab-card">' +
-              '<div class="lab-head"><span>실시간 코드 &amp; 판정 결과</span><span id="lab11Status" style="color:' + (pass ? 'var(--green)' : 'var(--red)') + ';">' + (pass ? 'PASS (적합)' : 'NG (더 큰 상자 필요)') + '</span></div>' +
+              '<div class="lab-head"><span>서버 JSON 응답 결과</span><span style="color:var(--green);">200 OK</span></div>' +
               '<div class="lab-body">' +
-                '<div id="lab11ResultBox" style="padding:16px;border-radius:14px;background:' + (pass ? 'var(--green-soft)' : 'var(--red-soft)') + ';color:' + (pass ? 'var(--green)' : 'var(--red)') + ';font-weight:700;font-size:16px;">' +
-                  (pass
-                    ? 'PASS · ' + b + ' 상자(최대 ' + limit + 'kg)에 ' + w + 'kg 물품을 안전하게 담을 수 있습니다.'
-                    : 'NG (더 큰 상자 필요) · ' + b + ' 한도(' + limit + 'kg)를 ' + (w - limit) + 'kg 초과했습니다!') +
+                '<pre class="code-pre">' + wiki.esc(JSON.stringify(cur, null, 2)) + '</pre>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-panel" style="margin-top:22px;padding:18px 20px;border:1px solid var(--border-strong);border-radius:18px;background:var(--card);">' +
+            '<div class="eyebrow" style="margin-bottom:6px;">OPENAI-COMPATIBLE PATTERN · 3줄 교체로 무료 AI API · 로컬 Ollama 갈아 끼우기</div>' +
+            '<div class="lab-grid" style="margin-top:10px;">' +
+              '<div class="lab-card">' +
+                '<div class="lab-head"><span>2. AI API 제공처 선택 (2026-12 확인)</span><span style="color:var(--blue);">BASE_URL + MODEL</span></div>' +
+                '<div class="lab-body">' +
+                  '<div class="btn-row">' +
+                    Object.keys(AI_API_PROVIDERS_1_4).map(function (k) {
+                      return '<button type="button" class="opt-btn ' + (s.apiProv === k ? 'active' : '') + '" onclick="wikiAct(\'1-4\',\'setApiProv\',\'' + k + '\')">' + wiki.esc(AI_API_PROVIDERS_1_4[k].label) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                  '<div class="tip-box" style="border-left:3px solid var(--blue);"><strong>한도 · 조건:</strong> ' + wiki.esc(curProv.limit) + '</div>' +
+                  '<div class="tip-box" style="border-left:3px solid var(--amber);"><strong>주의:</strong> ' + wiki.esc(curProv.note) + '</div>' +
                 '</div>' +
-                '<pre class="code-pre" id="lab11CodePre">' + wiki.esc(buildCode1_1(b, w)) + '</pre>' +
+              '</div>' +
+              '<div class="lab-card">' +
+                '<div class="lab-head"><span>실전 파이썬 코드 (OpenAI 호환 규격)</span><button type="button" class="pill-btn primary" style="padding:4px 10px;font-size:12px;" onclick="wikiAct(\'1-4\',\'copyApiPy\')">코드 복사</button></div>' +
+                '<div class="lab-body">' +
+                  '<pre class="code-pre">' + wiki.esc(buildOpenAiCompatPy1_4(s.apiProv)) + '</pre>' +
+                '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -279,20 +289,21 @@
 
         '<section id="sec-tools" class="section-block">' +
           '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
-          '<h2 class="sec-title">상황별 추천 도구 (무료 최우선 · 인기 유료) &amp; 핵심 요약</h2>' +
+          '<h2 class="sec-title">상황별 추천 도구 (완전 무료 · 무료 시작 · 유료) &amp; 핵심 요약</h2>' +
           '<div class="tools-grid">' +
-            wiki.renderToolDirectory('1-1') +
+            wiki.renderToolDirectory('1-4') +
             '<div class="card-panel">' +
               '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
               '<ul class="sum-list">' +
-                '<li><span class="sum-num">1</span><span><strong>코드</strong>는 컴퓨터에게 일을 시키는 정확한 계량 레시피입니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span><strong>`index.html`</strong>은 웹사이트의 첫 대문 파일이며, 브라우저(요리사)가 실행해 화면으로 보여줍니다.</span></li>' +
-                '<li><span class="sum-num">3</span><span>문법을 외우기보다 <strong>무엇을 자동화하고 싶은지</strong> 한국어로 정리하고, 7-1 파이썬 환경부터 직접 실행해 보세요.</span></li>' +
+                '<li><span class="sum-num">1</span><span><strong>API</strong>는 사람 대신 AI가 쓰는 전용 뒷문, <strong>API 키</strong>는 출입증(`.env` 보관 · 캡처 금지), <strong>JSON</strong>은 표준 트레이입니다.</span></li>' +
+                '<li><span class="sum-num">2</span><span>매일 직접 많이 쓰면 <strong>월 구독</strong>, 가끔 쓰거나 자동화에 붙일 땐 <strong>API</strong>가 유리하며, API 비용은 <strong>`사용자 × 요청 × 에이전트 × 재시도`</strong> 곱셈에 주의해 예산 상한을 먼저 거세요.</span></li>' +
+                '<li><span class="sum-num">3</span><span><strong>OpenAI 호환 API</strong> 덕분에 `base_url`·`api_key`·`model` 3줄만 바꾸면 카드 없는 무료 AI API(OpenRouter·LG K-EXAONE 2.5·NVIDIA Build)부터 기밀용 로컬 Ollama까지 그대로 전환됩니다.</span></li>' +
               '</ul>' +
               renderRefs([
-                { name: 'Python install manager 공식', url: 'https://www.python.org/downloads/latest/pymanager/' },
-                { name: 'GitHub Copilot 사용량 요금 안내', url: 'https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals' },
-                { name: 'JetBrains 통합 PyCharm 문서', url: 'https://www.jetbrains.com/help/pycharm/unified-pycharm.html' }
+                { name: 'MDN: JSON으로 작업하기', url: 'https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/JSON' },
+                { name: 'OpenRouter 공식 요금·무료 한도', url: 'https://openrouter.ai/pricing' },
+                { name: 'LG AI연구원 K-EXAONE 2.5 무료 API 안내', url: 'https://www.lgresearch.ai/news/view?seq=754' },
+                { name: 'Awesome Free AI APIs (GitHub)', url: 'https://github.com/RitOnchain/awesome-free-ai-apis' }
               ], wiki) +
             '</div>' +
           '</div>' +

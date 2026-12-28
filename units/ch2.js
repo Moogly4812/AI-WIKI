@@ -974,19 +974,230 @@
 
         '<section id="sec-tools" class="section-block">' +
           '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
-          '<h2 class="sec-title">상황별 추천 도구 (무료 최우선 · 인기 유료) &amp; 핵심 요약</h2>' +
+          '<h2 class="sec-title">상황별 추천 도구 (완전 무료 · 무료 시작 · 유료) &amp; 핵심 요약</h2>' +
+          '<div class="tools-grid">' +
+            wiki.renderToolDirectory('2-4') +
+            '<div class="card-panel">' +
+              '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
+              '<ul class="sum-list">' +
+                '<li><span class="sum-num">1</span><span>프롬프트는 <strong>역할 · 맥락 · 출력 형식 · 금지 규칙</strong> 4칸을 나누어 적을수록 결과가 일관됩니다.</span></li>' +
+                '<li><span class="sum-num">2</span><span>긴 설명보다 원하는 결과의 <strong>1줄 예시(Few-Shot)</strong>와 <strong>"없으면 확인 불가/미정"</strong> 규칙이 효과적입니다.</span></li>' +
+                '<li><span class="sum-num">3</span><span>잘 통하는 업무 프롬프트는 위 10선처럼 저장하거나 4-3에서 배울 <strong>`SKILL.md`</strong>로 만들어 재사용하세요.</span></li>' +
+              '</ul>' +
+              renderRefs([
+                { name: 'Claude Console 프롬프트 공식 도구', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-tools' },
+                { name: 'Google Gemini 프롬프트 설계 가이드', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies' }
+              ], wiki) +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+        wiki.renderArticleFooter(u)
+      );
+    }
+  });
+
+  // ===========================================================================
+  // UNIT 2-5: VLM과 이미지·도면 이해 원리 (E-11 카페 메뉴판·거래명세서·상자·화면 캡처, P1-1 최신 로컬 비전 모델 안내)
+  // ===========================================================================
+  var INPUTS_2_5 = {
+    menu: {
+      label: '① 가격이 바뀐 메뉴판 그림',
+      prompt: '변경 전/후 메뉴판 그림 2장에서 달라진 메뉴명·가격·표기만 [메뉴코드 | 변경 전 | 변경 후 | 확인 필요] 표로 정리해 줘. 글자가 작거나 흐린 부분은 추측하지 말고 "육안 확인 필요"로 적어 줘.',
+      lowRes: '[저해상도 전체 1장 입력 시 오독 위험]\n- M-204 딸기라떼: 6,500원 → 6,300원 (숫자 8을 3으로 오독!)\n- M-309 치즈케이크: 변동 없음 (옆의 작은 "(ICE)" 표기 누락!)',
+      highRes: '[고해상도 구역 확대(Crop) + 원본 대조 시]\n| 메뉴코드 | 변경 전 | 변경 후 | 비고 |\n|---|---|---|---|\n| M-204 딸기라떼 | 6,500원 | 6,800원 | 가격 +300원 (원본 대조 완료) |\n| M-309 치즈케이크 | 7,000원 | 7,000원 (ICE) | 옵션 문구 추가 확인 |\n※ 7-4 그림 비교 실습과 직접 연결됩니다.'
+    },
+    invoice: {
+      label: '② 거래명세서 표 사진',
+      prompt: '거래명세서 사진의 표를 마크다운 표로 변환하고, 각 행의 단가 × 수량 = 합계가 맞는지 검산할 수 있게 숫자만 정확히 뽑아 줘. 도장이 겹쳐 안 보이는 숫자는 "육안 확인"으로 표시해.',
+      lowRes: '[저해상도 전체 촬영 입력 시]\n- 우유 1L: 단가 2,500원 · 수량 20 · 합계 5,000원 (0 하나 누락!)\n- 도장 겹친 행의 칸이 옆 열로 밀려 합계 불일치 발생',
+      highRes: '[정면 고해상도 촬영 + 합계 검산 적용]\n| 품목 | 단가(원) | 수량 | 합계(원) | 검산 |\n|---|---|---|---|---|\n| 원두 1kg | 18,000 | 5 | 90,000 | 일치 |\n| 우유 1L | 2,500 | 20 | 50,000 | 일치 |\n※ 도장 겹친 행은 "육안 확인" 표시 후 원본 영수증과 대조!'
+    },
+    box: {
+      label: '③ 찌그러진 택배 상자 사진',
+      prompt: '배송 도착 상자 사진에서 파손 의심 부위(모서리 찌그러짐, 젖음, 테이프 뜯김)를 항목별로 정리하고, 개봉 전 확인할 사항을 알려 줘.',
+      lowRes: '[어둡고 멀리 찍은 사진 1장 입력 시]\n"전반적으로 상자 상태가 양호해 보입니다." (뒷면 모서리 젖음·찢어짐 놓침)',
+      highRes: '[파손 부위 근접 확대 사진 함께 입력 시]\n- 좌측 하단 모서리 약 5cm 압착 흔적 확인\n- 상단 봉인 테이프 들뜸 관찰 → 내용물 파손 여부 개봉 촬영 및 거래처 확인 권장\n※ VLM은 1차 분류 보조이며 최종 클레임 판정은 담당자 육안 확인 필수!'
+    },
+    screen: {
+      label: '④ 오류 화면 스크린샷 캡처',
+      prompt: '이 오류 화면 캡처에서 빨간 에러 메시지와 문제가 난 파일명·줄 번호를 읽어 주고, 가장 먼저 확인할 원인 2가지를 초보자 눈높이로 알려 줘.',
+      lowRes: '[모니터 전체를 휴대폰으로 비스듬히 찍은 경우]\n"화면이 흐려 에러 줄 번호를 정확히 읽기 어렵습니다. 텍스트를 복사해 주세요."',
+      highRes: '[PC 화면 캡처(Win+Shift+S)로 에러 영역 확대 전달 시]\n- 오류 원문: TypeError: Cannot read properties of null (app.js:42)\n- 원인 1: HTML id 철자와 JS getElementById 철자 불일치 확인\n- 원인 2: 스크립트 실행 순서 점검 (6-5 디버깅 실습 연결!)'
+    }
+  };
+
+  W.registerUnit('2-5', {
+    analogy: {
+      tag: '2-5 역할 비유 · 글만 읽던 비서(LLM)에게 "눈(비전 인코더)"과 "그림→언어 통역사(프로젝터)"를 붙여 준 멀티모달 비서',
+      text: 'VLM(Vision Language Model)은 이미지를 작은 조각으로 읽는 눈(비전 인코더)과, 그 시각 정보를 언어모델이 이해할 수 있게 번역하는 통역사(프로젝터)를 결합해 사진·표·메뉴판·화면 캡처를 글과 함께 이해합니다.'
+    },
+    videos: [
+      { id: 'xRNPxMXO3tQ', title: '[인공지능 기초] 멀티모달 LLM의 개념과 기술, AI가 변화를 이끄는 방법! (0:30 ~ 5:04)', ch: '한국딥러닝 · 8분' },
+      { id: '6QxSsul4bN0', title: 'vision language model 간단히 알아보기 VLM', ch: '코드없는 프로그래밍 · 10분' },
+      { id: '-OTe_LA0kXw', title: '언어 모델은 사진을 어떻게 읽을까?｜VLM·LLaVA의 프로젝터', ch: '재밌게배우는코딩 · 11분' }
+    ],
+    popups: [
+      { step: '01 · 눈 (Vision Encoder)', title: '이미지를 격자 조각(Patch)으로 분해', desc: '사진이나 메뉴판 그림을 작은 사각형 조각(패치)으로 나누어 선·모양·색·글자 형태를 숫자 특징으로 뽑아냅니다.', ex: '해상도 주의: 큰 그림 전체를 작게 줄여 넣으면 6,800원의 8이 3처럼 뭉개져 오독하기 쉽습니다!' },
+      { step: '02 · 통역사 (Projector)', title: '시각 특징을 언어 토큰 공간으로 번역', desc: '눈(비전 인코더)이 본 숫자 특징을 두뇌(LLM)가 이해하는 토큰 언어로 연결해 주는 다리 역할을 합니다.', ex: '멀티모달 원리: 이 통역사 덕분에 "이 메뉴판 그림(시각)"과 "변경점만 표로 뽑아 줘(언어)"를 한꺼번에 처리합니다.' },
+      { step: '03 · 두뇌 (LLM 추론)', title: '그림 내용 + 질문 문맥을 함께 판단', desc: '단순히 글자만 뽑는 OCR과 달리 "이 숫자가 어느 메뉴의 가격인지", "에러 창이 어느 버튼 옆에 떴는지" 위치와 맥락을 함께 이해해 표·요약으로 답합니다.', ex: '주의: 그림이 흐리면 VLM도 LLM 특유의 확률 추측(환각)으로 없는 숫자를 그럴듯하게 지어낼 수 있습니다.' },
+      { step: '04 · 실무 정확도 핵심', title: '고해상도 구역 확대(Crop) + 사람 육안 대조', desc: '중요한 가격·치수·도면을 다룰 때는 전체 1장을 통째로 던지지 말고 <strong>핵심 구역만 고해상도로 확대 캡처</strong>해 넘기고, 최종 숫자는 반드시 원본과 눈으로 대조하세요.', ex: '기밀 보안: 실제 회사 도면·성적서는 1급 대외비이므로 외부 클라우드 VLM이 아니라 <strong>로컬 VLM(3-3 표 · 3-5 Ollama/LM Studio)</strong>만 사용하세요!' }
+    ],
+    tools: [
+      mkTool('대표 멀티모달 VLM 체험 (비기밀용)', 'Google Gemini / Claude / ChatGPT (무료 플랜)', ['입문 1순위', '무료 플랜', '외부 통신'],
+        '화면 캡처(`Win + Shift + S`), 가상 메뉴판, 거래명세서 연습 이미지를 붙여넣어 바로 표 정리와 에러 설명을 체험할 수 있습니다.',
+        '기밀이 없는 오류 화면 캡처 디버깅(6-5)이나 가상 메뉴판 비교를 바로 시험해 볼 때',
+        '모니터를 휴대폰으로 찍지 말고 `Win + Shift + S`로 선명하게 구역 캡처해 채팅창에 `Ctrl + V`로 붙여넣으세요.',
+        '회사 기밀 도면·거래처 단가표는 절대 외부 클라우드에 올리지 말고 아래 로컬 VLM을 쓰세요.', 'mix'),
+      mkTool('내 PC 오프라인 로컬 VLM (기밀 자료용)', 'Ollama / LM Studio + 최신 로컬 비전 모델 (3-3 표 참고)', ['1급 보안', '무료', '윈도우 실행 가능'],
+        '외부 AI 서버로 이미지를 보내지 않고 내 PC 그래픽카드에서 표·배치도·도면 확대 캡처를 분석합니다. (2026-12 기준 최신 비전 지원 오픈웨이트 모델은 3-3 표 및 Ollama Library `vision` 배지 참고)',
+        '실제 회사 도면·성적서처럼 외부 전송이 금지된 이미지를 로컬에서 비교·요약할 때',
+        '3-5에서 `OLLAMA_NO_CLOUD=1`을 설정하고, `vision` 지원 로컬 모델을 받아 확대 구역 이미지로 테스트하세요.',
+        '비전 모델은 이미지 토큰을 많이 쓰므로 VRAM 여유(3-2)와 컨텍스트 크기를 넉넉히 잡으세요.'),
+      mkTool('PDF 표 구조 보존 로컬 파서', 'Docling (IBM 오픈소스)', ['표 추출 추천', '오픈소스 무료', '윈도우 실행 가능'],
+        '디지털·스캔 PDF 안의 복잡한 표를 마크다운으로 변환해 VLM·OCR 오독과 줄 밀림을 줄여 줍니다. (로컬 실행)',
+        '사진 한 장이 아니라 수십 쪽짜리 PDF 문서의 표를 한꺼번에 RAG 재료(3-7·7-3)로 바꿀 때',
+        '`pip install docling` 설치 후 변환된 마크다운 표의 합계가 맞는지 샘플 2~3쪽을 검산하세요.',
+        '단순 대량 글자 추출은 OCR/파서가 빠르고, 그림·레이아웃 맥락 비교는 VLM이 유리합니다.'),
+      mkTool('유료 · 고해상도 멀티모달 분석 구독', 'ChatGPT Plus / Claude Pro / Google AI Pro', ['확장 후보', '월 구독', '외부 통신'],
+        '기밀이 없는 복잡한 차트, UI 시안, 다중 스크린샷 비교에서 높은 시각 추론 정확도를 제공합니다.',
+        '비기밀 웹 UI 개선(6-4)이나 공개 그래프·자료 분석을 높은 품질로 반복할 때',
+        '유료 모델이라도 흐린 작은 숫자는 오독할 수 있으므로 "안 보이면 육안 확인 표시" 규칙을 꼭 넣으세요.', 'paid')
+    ],
+    initialState: { kind: 'menu', crop: true },
+    handlers: {
+      setKind: function (s, wiki, k) { s.kind = k; wiki.renderMain(); },
+      toggleCrop: function (s, wiki) { s.crop = !s.crop; wiki.renderMain(); },
+      copyPrompt: function (s, wiki) {
+        var cur = INPUTS_2_5[s.kind] || INPUTS_2_5.menu;
+        wiki.copyText(cur.prompt, 'VLM 이미지 분석 요청 프롬프트가 복사되었습니다.');
+      }
+    },
+    render: function (u, wiki) {
+      var s = wiki.getLabState('2-5');
+      var cur = INPUTS_2_5[s.kind] || INPUTS_2_5.menu;
+      var outText = s.crop ? cur.highRes : cur.lowRes;
+      return (
+        wiki.renderJumpBar('비교 & 오해') +
+        wiki.renderHeroSection(
+          u,
+          'VLM은 글자만 읽던 AI에게 "눈과 통역사"를 붙여<br/>사진 · 표 · 메뉴판 · 화면 캡처를 문맥까지 이해하게 만든 모델입니다.',
+          '단순 글자 뽑기(OCR)와 달리 VLM은 그림 속 위치 관계와 표의 의미를 함께 파악합니다. 단, 작은 숫자 오독을 막기 위한 "구역 확대 캡처 + 원본 대조" 습관이 필수입니다.',
+          [
+            { k: 'VLM 작동 구조 3요소', v: '<strong>비전 인코더(눈)</strong>가 이미지를 격자 조각으로 읽고 → <strong>프로젝터(통역사)</strong>가 언어 토큰으로 번역하면 → <strong>LLM(두뇌)</strong>이 질문과 함께 추론합니다.' },
+            { k: 'OCR vs VLM 역할 구분', v: '수백 장 스캔 글자 대량 추출은 <strong>OCR·PDF 파서(3-7)</strong>가 빠르고, 병합 표·메뉴판/도면 변경 비교·오류 화면 디버깅은 <strong>VLM</strong>이 유리합니다.' },
+            { k: '오독 방지 & 보안 2대 철칙', v: '① 전체 저해상도 1장 대신 <strong>핵심 구역 고해상도 확대(Crop) + 원본 대조</strong> ② 실제 회사 도면은 반드시 <strong>로컬 VLM(3-3 · 3-5)</strong>만 사용!' }
+          ],
+          ['VLM', 'OCR', 'LLM', '환각']
+        ) +
+
+        '<section id="sec-diagram" class="section-block">' +
+          '<div class="eyebrow">GRAPHIC ILLUSTRATION</div>' +
+          '<h2 class="sec-title">이미지가 VLM(비전 언어 모델)을 통과해 표·설명으로 나오는 4단계</h2>' +
+          '<div class="diag-box">' +
+            '<div class="diag-top"><span style="font-size:14px;color:var(--text-2);">이미지를 선명하게 확대해 넣을수록 비전 인코더가 작은 숫자를 놓치지 않습니다.</span><span class="hint-pill">각 단계를 클릭하면 설명 팝업이 열립니다</span></div>' +
+            '<svg class="diag-svg" viewBox="0 0 1000 310">' +
+              '<path class="flow-line" d="M 224 148 L 274 148" stroke="var(--blue)" stroke-width="2.5"/>' +
+              '<path class="flow-line" d="M 472 148 L 522 148" stroke="var(--amber)" stroke-width="2.5"/>' +
+              '<path class="flow-line" d="M 722 148 L 772 148" stroke="var(--green)" stroke-width="2.5"/>' +
+              '<g class="svg-node" onclick="openNodePopup(\'2-5\',0)">' +
+                '<rect x="24" y="56" width="198" height="184" rx="20" fill="var(--card)" stroke="var(--blue)" stroke-width="1.8"/>' +
+                '<rect x="48" y="82" width="150" height="52" rx="10" fill="var(--blue-soft)"/>' +
+                '<text x="123" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)">Vision Encoder</text>' +
+                '<text x="123" y="123" text-anchor="middle" font-size="10.8" font-family="var(--font-mono)" fill="var(--text-2)">이미지 격자(Patch) 분해</text>' +
+                '<text x="123" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">1. 눈 (시각 인식)</text>' +
+                '<text x="123" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">선 · 글자 · 위치 추출</text>' +
+              '</g>' +
+              '<g class="svg-node" onclick="openNodePopup(\'2-5\',1)">' +
+                '<rect x="278" y="56" width="192" height="184" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>' +
+                '<rect x="298" y="82" width="152" height="52" rx="10" fill="var(--amber-soft)"/>' +
+                '<text x="374" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">Projector</text>' +
+                '<text x="374" y="123" text-anchor="middle" font-size="10.8" font-family="var(--font-mono)" fill="var(--text-2)">시각 → 언어 토큰 번역</text>' +
+                '<text x="374" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">2. 통역사 (결합)</text>' +
+                '<text x="374" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">LLM이 읽는 형태로 변환</text>' +
+              '</g>' +
+              '<g class="svg-node" onclick="openNodePopup(\'2-5\',2)">' +
+                '<rect x="526" y="56" width="194" height="184" rx="20" fill="var(--card)" stroke="var(--blue)" stroke-width="1.8"/>' +
+                '<rect x="546" y="82" width="154" height="52" rx="10" fill="var(--blue-soft)"/>' +
+                '<text x="623" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)">LLM 두뇌 추론</text>' +
+                '<text x="623" y="123" text-anchor="middle" font-size="10.8" fill="var(--text-2)">시각 정보 + 질문 결합</text>' +
+                '<text x="623" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">3. 문맥 비교·정리</text>' +
+                '<text x="623" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">변경표 · 원인 초안 생성</text>' +
+              '</g>' +
+              '<g class="svg-node" onclick="openNodePopup(\'2-5\',3)">' +
+                '<rect x="776" y="56" width="200" height="184" rx="20" fill="var(--card)" stroke="var(--green)" stroke-width="1.8"/>' +
+                '<rect x="798" y="82" width="156" height="52" rx="10" fill="var(--green-soft)"/>' +
+                '<text x="876" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">확대 Crop + 육안 대조</text>' +
+                '<text x="876" y="123" text-anchor="middle" font-size="10.8" fill="var(--text-2)">작은 숫자 오독 최종 차단</text>' +
+                '<text x="876" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--green)">4. 사람 검증 확정</text>' +
+                '<text x="876" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">기밀은 로컬 VLM만!</text>' +
+              '</g>' +
+            '</svg>' +
+          '</div>' +
+        '</section>' +
+
+        '<section id="sec-compare" class="section-block">' +
+          '<div class="eyebrow">COMPARE &amp; Q&amp;A</div>' +
+          '<h2 class="sec-title">전통 OCR vs 멀티모달 VLM vs 확대 크롭+VLM 비교</h2>' +
+          '<div class="two-col">' +
+            '<div class="card-panel">' +
+              '<table class="cmp-table">' +
+                '<thead><tr><th>방식</th><th>강점</th><th>한계 · 주의점</th></tr></thead>' +
+                '<tbody>' +
+                  '<tr><td>전통 OCR</td><td>영수증·단순 글자 대량 추출에 빠르고 가벼움</td><td>병합 표 구조와 그림 위치 맥락이 풀림</td></tr>' +
+                  '<tr><td>VLM (전체 1장)</td><td>사진·캡처·표의 전체 흐름과 의도를 파악</td><td>고해상도 도면·메뉴판의 작은 숫자를 오독·누락 가능</td></tr>' +
+                  '<tr><td>확대 Crop + VLM + 대조</td><td>핵심 구역 숫자 오독을 크게 줄이고 표 초안 생성</td><td>기밀 이미지는 로컬 VLM 필수 · 최종 숫자는 육안 대조</td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="qa-stack">' +
+              '<div class="qa-item"><div class="qa-q">Q. VLM에 큰 도면이나 메뉴판 전체를 올렸는데 왜 숫자를 틀리게 읽나요?</div><div class="qa-a">VLM은 입력 이미지를 내부적으로 정해진 크기로 축소해 격자로 나누기 때문에, 큰 그림 속 작은 숫자(`8` vs `3`, `0.1` vs `0.4`)가 뭉개집니다. <strong>중요한 표·치수 구역만 `Win + Shift + S`로 크게 확대 캡처</strong>해 넘기고, "안 보이면 육안 확인 표시" 지침을 함께 주세요.</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. 회사 도면이나 거래처 견적서 사진을 일반 웹 VLM에 올려도 되나요?</div><div class="qa-a"><strong>절대 안 됩니다!</strong> 이미지 파일도 텍스트와 똑같이 외부 서버로 전송됩니다. 실제 기밀 도면·성적서는 <strong>3-3 표의 최신 로컬 비전 모델</strong>을 Ollama/LM Studio(`OLLAMA_NO_CLOUD=1`)에 올려 내 PC 안에서만 처리하세요.</div></div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section id="sec-lab" class="section-block">' +
+          '<div class="eyebrow">INTERACTIVE LAB · 교육용 시뮬레이션 (연습용 가상 이미지)</div>' +
+          '<h2 class="sec-title">체험하기</h2>' +
+          '<p class="sec-desc">왼쪽에서 카페·실무 이미지 4종을 고르고 <strong>[고해상도 구역 확대(Crop) 적용]</strong> 스위치를 껐다 켜보세요. 저해상도 전체 입력 시 발생하는 숫자 오독과 확대+검산 적용 결과를 비교할 수 있습니다.</p>' +
+          '<div class="lab-grid">' +
+            '<div class="lab-card">' +
+              '<div class="lab-head"><span>입력 이미지 선택 &amp; 화질 조건</span><span style="color:var(--blue);">VISION LAB</span></div>' +
+              '<div class="lab-body">' +
+                '<div class="btn-row">' +
+                  Object.keys(INPUTS_2_5).map(function (k) {
+                    return '<button type="button" class="opt-btn ' + (s.kind === k ? 'active' : '') + '" onclick="wikiAct(\'2-5\',\'setKind\',\'' + k + '\')">' + wiki.esc(INPUTS_2_5[k].label) + '</button>';
+                  }).join('') +
+                '</div>' +
+                '<label class="ios-toggle-row"><span><strong>고해상도 구역 확대(Crop) + 원본 검산 적용</strong></span><input type="checkbox" class="ios-switch" ' + (s.crop ? 'checked' : '') + ' onchange="wikiAct(\'2-5\',\'toggleCrop\')" /></label>' +
+                '<div class="tip-box"><strong>권장 프롬프트:</strong><br/>' + wiki.esc(cur.prompt) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lab-card">' +
+              '<div class="lab-head"><span style="color:' + (s.crop ? 'var(--green)' : 'var(--red)') + ';">' + (s.crop ? '고해상도 확대 + 검산 결과' : '저해상도 전체 입력 (오독 위험)') + '</span><button type="button" class="pill-btn primary" style="padding:4px 10px;font-size:12px;" onclick="wikiAct(\'2-5\',\'copyPrompt\')">프롬프트 복사</button></div>' +
+              '<div class="lab-body">' +
+                '<pre class="code-pre" style="color:' + (s.crop ? '#30D158' : '#FF9F0A') + ';">' + wiki.esc(outText) + '</pre>' +
+                '<div class="tip-box"><strong>실무 습관:</strong> 이미지 분석 결과의 가격·수량·치수는 반드시 원본 그림과 눈으로 대조하고, 기밀 이미지는 로컬 VLM만 사용하세요.</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section id="sec-tools" class="section-block">' +
+          '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
+          '<h2 class="sec-title">상황별 추천 도구 (완전 무료 · 무료 시작 · 유료) &amp; 핵심 요약</h2>' +
           '<div class="tools-grid">' +
             wiki.renderToolDirectory('2-5') +
             '<div class="card-panel">' +
               '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
               '<ul class="sum-list">' +
-                '<li><span class="sum-num">1</span><span><strong>VLM</strong>은 비전 인코더(눈)와 통역사를 붙여 사진·표·그림을 글과 함께 이해하는 모델입니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span>대량 단순 글자 뽑기는 <strong>OCR</strong>, 병합 표·변경 비교·UI 디버깅은 <strong>VLM</strong>이 유리합니다.</span></li>' +
-                '<li><span class="sum-num">3</span><span>흐리거나 작은 숫자는 오독할 수 있으므로 <strong>구역 확대 캡처 + 사람 최종 대조</strong>를 반드시 병행하세요.</span></li>' +
+                '<li><span class="sum-num">1</span><span><strong>VLM</strong>은 비전 인코더(눈)와 통역사를 붙여 사진·표·메뉴판·화면 캡처를 문맥까지 함께 이해하는 모델입니다.</span></li>' +
+                '<li><span class="sum-num">2</span><span>대량 단순 글자 뽑기는 <strong>OCR·파서(3-7)</strong>, 병합 표·변경 비교(7-4)·화면 디버깅(6-5)은 <strong>VLM</strong>이 유리합니다.</span></li>' +
+                '<li><span class="sum-num">3</span><span>흐리거나 작은 숫자는 오독할 수 있으므로 <strong>구역 확대 캡처 + 사람 최종 대조</strong>를 병행하고, 기밀 이미지는 <strong>로컬 VLM</strong>만 쓰세요.</span></li>' +
               '</ul>' +
               renderRefs([
-                { name: 'Claude Console 프롬프트 공식 도구', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-tools' },
-                { name: 'Google Gemini 프롬프트 설계 가이드', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies' }
+                { name: 'Google Gemini 이미지 이해 공식 문서', url: 'https://ai.google.dev/gemini-api/docs/image-understanding' },
+                { name: 'Ollama Vision 모델 공식 안내', url: 'https://docs.ollama.com/capabilities/vision' }
               ], wiki) +
             '</div>' +
           '</div>' +

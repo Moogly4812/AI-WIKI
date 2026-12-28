@@ -1,44 +1,1525 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 IT·AI 백과사전</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS (Dark Default · Light Toggle · High Contrast WCAG 4.5+)
+       ========================================================================= */
+    :root {
+      --bg: #000000;
+      --bg-elevated: #0B0B0D;
+      --card: #121215;
+      --card-2: #1C1C21;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --sep: rgba(255, 255, 255, 0.08);
+      --text-1: #F5F5F7;
+      --text-2: #B8B8C0;
+      --text-3: #8E8E93;
+      --blue: #0A84FF;
+      --blue-soft: rgba(10, 132, 255, 0.14);
+      --green: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.14);
+      --amber: #FF9F0A;
+      --amber-soft: rgba(255, 159, 10, 0.14);
+      --red: #FF453A;
+      --red-soft: rgba(255, 69, 58, 0.14);
+      --code-bg: #0D0E12;
+      --code-fg: #E5E5EA;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.50);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sb-w: 300px;
+      --top-h: 58px;
+      --scale: 1;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F5F7;
+      --bg-elevated: #FFFFFF;
+      --card: #FFFFFF;
+      --card-2: #F0F0F5;
+      --border: rgba(0, 0, 0, 0.09);
+      --border-strong: rgba(0, 0, 0, 0.18);
+      --sep: rgba(0, 0, 0, 0.07);
+      --text-1: #1D1D1F;
+      --text-2: #4A4A4F;
+      --text-3: #6E6E73;
+      --blue: #0071E3;
+      --blue-soft: rgba(0, 113, 227, 0.10);
+      --green: #1E8E3E;
+      --green-soft: rgba(30, 142, 62, 0.11);
+      --amber: #B25E00;
+      --amber-soft: rgba(178, 94, 0, 0.11);
+      --red: #D70015;
+      --red-soft: rgba(215, 0, 21, 0.10);
+      --code-bg: #18191F;
+      --code-fg: #F2F2F7;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-1);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       2. TOP BAR & APP SHELL
+       ========================================================================= */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--top-h);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; gap: 12px; z-index: 60;
+    }
+    .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .tb-menu-btn {
+      display: none; width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      border: 1px solid var(--border); align-items: center; justify-content: center;
+      color: var(--text-1);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+      white-space: nowrap; min-width: 0;
+    }
+    .brand-name { overflow: hidden; text-overflow: ellipsis; }
+    .brand-dot {
+      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--blue); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+    }
+    .tb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tb-btn {
+      height: 34px; padding: 0 11px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 12.5px; font-weight: 600; color: var(--text-2);
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .tb-btn:hover { border-color: var(--border-strong); color: var(--text-1); }
+
+    .layout { display: flex; padding-top: var(--top-h); min-height: 100vh; }
+
+    /* =========================================================================
+       3. SIDEBAR
+       ========================================================================= */
+    .sidebar {
+      position: fixed; top: var(--top-h); left: 0; bottom: 0; width: var(--sb-w);
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; z-index: 50;
+      transition: transform 0.22s ease;
+    }
+    .sb-head { padding: 14px 14px 10px; border-bottom: 1px solid var(--sep); display: flex; flex-direction: column; gap: 10px; }
+    .sb-search {
+      width: 100%; height: 38px; padding: 0 12px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text-1); font-size: 13.5px; outline: none;
+    }
+    .sb-search:focus { border-color: var(--blue); }
+    .sb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .sb-tabs button {
+      height: 30px; border-radius: 7px; font-size: 12.5px; font-weight: 700; color: var(--text-2);
+    }
+    .sb-tabs button.active { background: var(--blue); color: #FFFFFF; }
+    .sb-progress { font-size: 12px; color: var(--text-3); display: flex; flex-direction: column; gap: 5px; }
+    .sb-prog-track { height: 6px; border-radius: 99px; background: var(--card-2); overflow: hidden; }
+    .sb-prog-fill { height: 100%; background: var(--green); border-radius: 99px; transition: width 0.25s; }
+    .sb-scroll { flex: 1; overflow-y: auto; padding: 10px 10px 26px; }
+    .sb-ch { margin-bottom: 12px; }
+    .sb-ch-head {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 700; color: var(--text-1);
+    }
+    .sb-ch-head:hover { background: var(--card); }
+    .sb-ch-num { font-size: 11px; color: var(--blue); font-family: var(--font-mono); margin-right: 6px; }
+    .sb-lessons { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding-left: 4px; }
+    .sb-item {
+      width: 100%; text-align: left; padding: 7px 10px; border-radius: 9px;
+      font-size: 12.8px; color: var(--text-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .sb-item:hover { background: var(--card); color: var(--text-1); }
+    .sb-item.active { background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+    .sb-item-id { font-family: var(--font-mono); font-size: 11.5px; opacity: 0.82; margin-right: 6px; flex-shrink: 0; }
+    .sb-done-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--green); flex-shrink: 0; }
+    .sb-gloss-item {
+      width: 100%; text-align: left; padding: 9px 10px; border-radius: 10px;
+      border-bottom: 1px solid var(--sep); display: flex; flex-direction: column; gap: 2px;
+    }
+    .sb-gloss-item:hover { background: var(--card); }
+    .sb-gloss-item.active { background: var(--blue-soft); }
+    .sb-gloss-name { font-size: 13.5px; font-weight: 700; color: var(--text-1); }
+    .sb-gloss-short { font-size: 12px; color: var(--text-3); line-height: 1.4; }
+    .sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56); z-index: 45; }
+
+    /* =========================================================================
+       4. MAIN CONTENT & COMMON COMPONENTS
+       ========================================================================= */
+    .main {
+      flex: 1; margin-left: var(--sb-w); min-width: 0;
+      padding: 28px 34px 96px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; zoom: var(--scale); }
+
+    .jump-bar {
+      position: sticky; top: calc((var(--top-h) + 8px) / var(--scale)); z-index: 30;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 8px 12px; margin-bottom: 22px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .jump-btn {
+      padding: 5px 11px; border-radius: 99px; font-size: 12.2px; font-weight: 600;
+      color: var(--text-2); border: 1px solid transparent;
+    }
+    .jump-btn:hover { background: var(--card-2); color: var(--text-1); border-color: var(--border); }
+
+    .eyebrow {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--blue); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .hero-block { margin-bottom: 36px; }
+    .hero-title {
+      font-size: clamp(24px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.28; margin-bottom: 12px;
+    }
+    .hero-sub { font-size: 15.5px; color: var(--text-2); line-height: 1.65; margin-bottom: 18px; }
+    .analogy-card {
+      padding: 16px 18px; border-radius: 16px;
+      background: var(--blue-soft); border: 1px solid rgba(10, 132, 255, 0.28);
+      margin-bottom: 18px;
+    }
+    .analogy-tag { font-size: 12.5px; font-weight: 800; color: var(--blue); margin-bottom: 5px; }
+    .analogy-text { font-size: 14.2px; color: var(--text-1); line-height: 1.6; }
+
+    .hero-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .hero-pt {
+      padding: 14px 16px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .hero-pt-k { font-size: 12.5px; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+    .hero-pt-v { font-size: 13.5px; color: var(--text-2); line-height: 1.56; }
+
+    .term-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .term-chip {
+      padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--border); color: var(--text-2);
+    }
+    .term-chip:hover { border-color: var(--blue); color: var(--blue); }
+
+    .section-block { margin-bottom: 44px; scroll-margin-top: calc(var(--top-h) + 64px); }
+    .sec-title {
+      font-size: clamp(19px, 2.2vw, 24px); font-weight: 800;
+      letter-spacing: -0.025em; margin-bottom: 10px; line-height: 1.35;
+    }
+    .sec-desc { font-size: 14.5px; color: var(--text-2); margin-bottom: 18px; line-height: 1.6; }
+
+    /* Diagram */
+    .diag-box {
+      padding: 18px; border-radius: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .diag-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hint-pill {
+      font-size: 11.8px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      background: var(--card-2); color: var(--text-2); border: 1px solid var(--border);
+    }
+    .diag-svg { width: 100%; min-width: 680px; height: auto; display: block; }
+    .svg-node { cursor: pointer; transition: opacity 0.15s; }
+    .svg-node:hover { opacity: 0.88; }
+    .flow-line { stroke-dasharray: 7 5; animation: dashMove 18s linear infinite; }
+    @keyframes dashMove { to { stroke-dashoffset: -120; } }
+
+    /* Compare & Q&A */
+    .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+    .card-panel {
+      padding: 18px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border);
+      min-width: 0; overflow-x: auto;
+    }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13.6px; }
+    .cmp-table th, .cmp-table td {
+      padding: 11px 12px; text-align: left; vertical-align: top;
+      border-bottom: 1px solid var(--sep); line-height: 1.55;
+    }
+    .cmp-table th { font-size: 12.2px; font-weight: 700; color: var(--text-3); background: var(--card-2); }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .qa-stack { display: flex; flex-direction: column; gap: 12px; }
+    .qa-item { padding: 15px 17px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); }
+    .qa-q { font-size: 14.2px; font-weight: 700; color: var(--text-1); margin-bottom: 6px; }
+    .qa-a { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+
+    /* Interactive Lab */
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .lab-card {
+      border-radius: 18px; background: var(--card); border: 1px solid var(--border);
+      overflow: hidden; min-width: 0;
+    }
+    .lab-head {
+      padding: 13px 16px; background: var(--card-2); border-bottom: 1px solid var(--sep);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 13.2px; font-weight: 700;
+    }
+    .lab-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .field-lbl { font-size: 12.2px; font-weight: 700; color: var(--text-3); margin-bottom: 6px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .opt-btn {
+      padding: 7px 12px; border-radius: 10px; font-size: 12.8px; font-weight: 600;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text-2);
+      text-align: left;
+    }
+    .opt-btn:hover { border-color: var(--border-strong); color: var(--text-1); }
+    .opt-btn.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); font-weight: 700; }
+    .pill-btn {
+      padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 700;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text-1);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill-btn:hover { border-color: var(--border-strong); }
+    .pill-btn.primary { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .path-btn {
+      padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+      background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(10, 132, 255, 0.25);
+    }
+    .path-btn:hover { background: var(--blue); color: #FFFFFF; }
+    .tip-box {
+      padding: 12px 14px; border-radius: 12px;
+      background: var(--card-2); border: 1px solid var(--border);
+      font-size: 13.2px; color: var(--text-2); line-height: 1.58;
+    }
+    .code-pre {
+      padding: 14px; border-radius: 12px;
+      background: var(--code-bg); color: var(--code-fg);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12.4px; line-height: 1.58;
+      white-space: pre-wrap; word-break: break-word; overflow-x: auto;
+    }
+    .ios-toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 13px; border-radius: 12px; background: var(--card-2);
+      font-size: 13.2px; cursor: pointer;
+    }
+    .ios-switch {
+      appearance: none; -webkit-appearance: none; width: 42px; height: 24px;
+      border-radius: 99px; background: var(--border-strong); position: relative;
+      flex-shrink: 0; cursor: pointer; transition: background 0.18s;
+    }
+    .ios-switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+      border-radius: 99px; background: #FFFFFF; transition: transform 0.18s;
+    }
+    .ios-switch:checked { background: var(--green); }
+    .ios-switch:checked::after { transform: translateX(18px); }
+    .ios-input {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text-1); font-size: 13.5px; outline: none;
+    }
+    .ios-input:focus { border-color: var(--blue); }
+
+    /* Toolkit & Summary */
+    .tools-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; align-items: start; }
+    .panel-heading {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 15px; font-weight: 800; margin-bottom: 12px;
+    }
+    .tool-filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tool-filter-btn {
+      padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text-2);
+    }
+    .tool-filter-btn.active { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .tool-tier-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.2px; font-weight: 800; margin: 14px 0 8px; color: var(--text-3);
+    }
+    .tool-stack { display: flex; flex-direction: column; gap: 10px; }
+    .tool-card {
+      padding: 14px 16px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .tool-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tool-cat { font-size: 11.2px; font-weight: 700; color: var(--text-3); }
+    .tool-name { font-size: 15px; font-weight: 800; color: var(--text-1); }
+    .tool-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .t-badge {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text-2);
+    }
+    .tool-desc { font-size: 13.2px; color: var(--text-2); margin-bottom: 8px; line-height: 1.56; }
+    .tool-meta { font-size: 12.4px; color: var(--text-2); line-height: 1.52; display: flex; flex-direction: column; gap: 4px; }
+    .sum-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .sum-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.8px; color: var(--text-2); line-height: 1.58; }
+    .sum-num {
+      width: 22px; height: 22px; border-radius: 99px; background: var(--blue-soft);
+      color: var(--blue); font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* YouTube & Quiz & Footer */
+    .yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .yt-card {
+      display: flex; flex-direction: column; gap: 8px; padding: 14px 16px;
+      border-radius: 14px; background: var(--card); border: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+    .yt-card:hover { border-color: var(--blue); }
+    .yt-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; }
+    .yt-title { font-size: 14px; font-weight: 700; color: var(--text-1); line-height: 1.45; }
+    .yt-note { font-size: 12.4px; color: var(--text-2); line-height: 1.5; }
+
+    .quiz-card {
+      padding: 18px 20px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border-strong);
+      margin-bottom: 24px;
+    }
+    .quiz-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .quiz-opt {
+      text-align: left; padding: 10px 14px; border-radius: 12px;
+      background: var(--card-2); border: 1px solid var(--border);
+      font-size: 13.5px; color: var(--text-1);
+    }
+    .quiz-opt:hover { border-color: var(--blue); }
+    .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    .article-footer {
+      margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--sep);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* Home Dashboard */
+    .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .home-card {
+      padding: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .home-ch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .ch-card {
+      padding: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--border);
+      text-align: left; display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .ch-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68);
+      z-index: 90; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 560px; max-height: calc(86vh / var(--scale)); overflow-y: auto;
+      zoom: var(--scale);
+      padding: 22px 24px; border-radius: 20px;
+      background: var(--card); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+    .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 99px; background: var(--card-2);
+      color: var(--text-1); font-size: 16px; font-weight: 700; flex-shrink: 0;
+    }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(24px);
+      padding: 10px 18px; border-radius: 99px;
+      background: var(--text-1); color: var(--bg);
+      font-size: 13.2px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 100;
+      max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .tb-menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sb-backdrop.open { display: block; }
+      .main { margin-left: 0; padding: 20px 16px 80px; }
+      .hero-points, .two-col, .lab-grid, .tools-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 0 12px; gap: 8px; }
+      .tb-right { gap: 6px; }
+      .tb-btn { padding: 0 9px; }
+      .tb-home-btn, .brand-dot { display: none; }
+      .brand { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <button type="button" class="tb-menu-btn" aria-label="목차 열기" onclick="toggleSidebar()">☰</button>
+      <button type="button" class="brand" onclick="openHome()">
+        <span class="brand-dot">AI</span>
+        <span class="brand-name">나만의 IT·AI 백과사전</span>
+      </button>
+    </div>
+    <div class="tb-right">
+      <button type="button" class="tb-btn tb-home-btn" onclick="openHome()">홈</button>
+      <button type="button" class="tb-btn" onclick="setFontScale(-0.08)" aria-label="글자 작게">A-</button>
+      <button type="button" class="tb-btn" onclick="setFontScale(0.08)" aria-label="글자 크게">A+</button>
+      <button type="button" id="themeBtn" class="tb-btn" onclick="toggleTheme()">라이트</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div id="sbBackdrop" class="sb-backdrop" onclick="toggleSidebar(false)"></div>
+    <aside id="sidebar" class="sidebar" aria-label="목차 및 용어 사전">
+      <div class="sb-head">
+        <input id="sbSearch" type="search" class="sb-search" placeholder="단원 · 용어 검색 (예: MCP, RAG, 7-1)" oninput="onSearchInput(this.value)" />
         <div class="sb-tabs">
           <button type="button" id="sbTabCur" class="active" onclick="setSbTab('curriculum')">목차 (57)</button>
-          <button type="button" id="sbTabGloss" onclick="setSbTab('glossary')">용어 사전 (56)</button>
+          <button type="button" id="sbTabGloss" onclick="setSbTab('glossary')">용어 사전</button>
         </div>
-<!-- ... existing code ... -->
-        sun: svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>', 18),
-        moon: svgIcon('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>', 18),
-        menu: svgIcon('<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>', 19),
-        search: svgIcon('<circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/>', 15),
-        close: svgIcon('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', 18),
-        play: svgIcon('<polygon points="8 5 19 12 8 19 8 5" fill="currentColor" stroke="none"/>', 18),
-        bulb: svgIcon('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>', 17),
-        target: svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>', 17),
-        shield: svgIcon('<path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>', 17)
+        <div class="sb-progress">
+          <div style="display:flex;justify-content:space-between;">
+            <span>학습 완료율</span>
+            <strong id="sbProgText" style="color:var(--green);">0 / 57 (0%)</strong>
+          </div>
+          <div class="sb-prog-track"><div id="sbProgFill" class="sb-prog-fill" style="width:0%;"></div></div>
+        </div>
+      </div>
+      <div id="sbScroll" class="sb-scroll"></div>
+    </aside>
+
+    <main class="main">
+      <div id="mainContent" class="container"></div>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <div id="modalStep" class="eyebrow" style="margin-bottom:4px;"></div>
+          <h3 id="modalTitle" style="font-size:19px;font-weight:800;line-height:1.35;"></h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="닫기" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalDesc" style="font-size:14.2px;color:var(--text-1);line-height:1.65;margin-bottom:14px;"></div>
+      <div id="modalEx" class="tip-box"></div>
+      <div id="modalRel" class="term-row" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. SAFE HELPERS & INLINE FORMATTERS
+      // =======================================================================
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeInline(s) {
+        var out = esc(s || '');
+        out = out.replace(/&lt;(\/?)strong&gt;/g, '<$1strong>');
+        out = out.replace(/&lt;(\/?)code&gt;/g, '<$1code>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+        return out;
+      }
+
+      function formatInlineBackticks(html) {
+        return String(html || '').replace(
+          /(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>|<svg[\s\S]*?<\/svg>|<[^>]+>)|`([^`\n<>]+)`/g,
+          function (m, skip, code) {
+            if (skip) return skip;
+            return '<code>' + code + '</code>';
+          }
+        );
+      }
+
+      function readJson(key, fb) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fb;
+        } catch (e) { return fb; }
+      }
+
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+
+      function copyText(text, msg) {
+        var str = String(text || '');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(function () {
+            showToast(msg || '복사되었습니다.');
+          }).catch(function () {
+            fallbackCopy(str, msg);
+          });
+        } else {
+          fallbackCopy(str, msg);
+        }
+      }
+
+      function fallbackCopy(str, msg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = str;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(msg || '복사되었습니다.');
+        } catch (e) {
+          showToast('복사에 실패했습니다. 코드를 직접 선택해 복사해 주세요.');
+        }
+      }
+
+      // =======================================================================
+      // 2. CURRICULUM (7 CHAPTERS · 57 UNITS)
+      // =======================================================================
+      var CURRICULUM = [
+        {
+          ch: 1, title: 'IT·인터넷·웹 기초',
+          desc: '코드·알고리즘, DNS·서버, HTML/CSS/JS, API·무료 AI API, 프론트·백엔드, 로컬·클라우드, DB·SQL, HTTPS 보안',
+          lessons: [
+            { id: '1-1', title: '컴퓨터와 코드·알고리즘의 원리', mode: '화면 체험' },
+            { id: '1-2', title: '인터넷과 DNS·서버·클라이언트', mode: '화면 체험' },
+            { id: '1-3', title: 'HTML, CSS, JavaScript의 역할', mode: '화면 체험' },
+            { id: '1-4', title: 'API와 JSON · 무료 AI API 입문', mode: '화면 체험·계정' },
+            { id: '1-5', title: '프론트엔드 vs 백엔드 구조', mode: '화면 체험' },
+            { id: '1-6', title: '로컬 환경과 클라우드 서버', mode: '화면 체험' },
+            { id: '1-7', title: '데이터베이스(DB)와 SQL 기초', mode: '화면 체험' },
+            { id: '1-8', title: 'HTTP/HTTPS와 보안 인증서', mode: '화면 체험' }
+          ]
+        },
+        {
+          ch: 2, title: 'AI·LLM 핵심 원리',
+          desc: 'AI/ML/DL, LLM 작동 원리, 토큰·컨텍스트, 프롬프트 10선, VLM·오디오 멀티모달, 환각 방지, RAG, 파인튜닝, 임베딩·벡터 DB',
+          lessons: [
+            { id: '2-1', title: '인공지능·머신러닝·딥러닝 차이', mode: '화면 체험' },
+            { id: '2-2', title: 'LLM(거대언어모델)의 작동 원리', mode: '화면 체험' },
+            { id: '2-3', title: '토큰과 컨텍스트 윈도우 이해', mode: '화면 체험' },
+            { id: '2-4', title: '프롬프트 엔지니어링과 바로 쓰는 10선', mode: '화면 체험' },
+            { id: '2-5', title: 'VLM과 이미지·오디오 멀티모달 원리', mode: '화면 체험' },
+            { id: '2-6', title: '환각(Hallucination) 원인과 방지', mode: '화면 체험' },
+            { id: '2-7', title: 'RAG(검색 증강 생성)의 핵심', mode: '화면 체험' },
+            { id: '2-8', title: '파인튜닝 vs RAG 언제 무엇을?', mode: '화면 체험' },
+            { id: '2-9', title: '임베딩과 벡터 데이터베이스', mode: '화면 체험' }
+          ]
+        },
+        {
+          ch: 3, title: '로컬 AI·보안·하드웨어',
+          desc: '클라우드 vs 로컬, GPU·VRAM·MoE SSD 오프로딩, 오픈웨이트 모델, 양자화, Ollama·LM Studio, 사내 보안, OCR·파서, 사내 서버',
+          lessons: [
+            { id: '3-1', title: '클라우드 AI vs 로컬 AI 비교', mode: '화면 체험' },
+            { id: '3-2', title: 'GPU·VRAM과 AI 실행 속도 (SSD 오프로딩)', mode: '화면 체험' },
+            { id: '3-3', title: '오픈소스·오픈웨이트 모델 생태계', mode: '화면 체험' },
+            { id: '3-4', title: '양자화(GGUF·4bit) 쉽게 이해하기', mode: '화면 체험' },
+            { id: '3-5', title: 'Ollama와 LM Studio 활용법 (도구 선택표)', mode: '설치 필요' },
+            { id: '3-6', title: '폐쇄망·사내 보안과 데이터 보호', mode: '관리자 협의' },
+            { id: '3-7', title: 'OCR과 문서·도면 자동 텍스트화', mode: '설치 필요' },
+            { id: '3-8', title: '온프레미스 사내 AI 서버 구성', mode: '관리자 협의' }
+          ]
+        },
+        {
+          ch: 4, title: 'AI 에이전트·MCP·자동화',
+          desc: '에이전트·GitHub 생태계, Tool Calling, 확장·커넥터·MCP·스킬·훅, 내 MCP 만들기, 멀티 에이전트·AI 사무소, 작업 스케줄러·n8n, 메일 연동, HITL',
+          lessons: [
+            { id: '4-1', title: 'AI 에이전트와 GitHub 오픈소스 생태계', mode: '화면 체험' },
+            { id: '4-2', title: '함수 호출(Tool Calling) 원리', mode: '화면 체험' },
+            { id: '4-3', title: '앱 확장·커넥터·MCP·스킬은 언제 쓰나요?', mode: '화면 체험·설치' },
+            { id: '4-4', title: 'MCP 연결 설정과 내 커넥터 직접 만들기', mode: '설치 필요' },
+            { id: '4-5', title: '멀티 에이전트·멀티 모델 병렬·AI 사무소', mode: '설치 필요' },
+            { id: '4-6', title: '업무 자동화(작업 스케줄러·n8n·Make·Zapier)', mode: '설치·계정' },
+            { id: '4-7', title: '이메일·일정·메신저 AI 연동', mode: '관리자 협의' },
+            { id: '4-8', title: '사람 승인(Human-in-the-Loop) 설계', mode: '화면 체험' }
+          ]
+        },
+        {
+          ch: 5, title: '개발 도구·환경·Git',
+          desc: 'VS Code 단축키·확장 3종, 터미널(CLI), 파이썬 가상환경(venv), Git 스냅샷·브랜치, GitHub PR, pip·npm, .env API 키 보안, 도커 컨테이너',
+          lessons: [
+            { id: '5-1', title: 'VS Code 화면 구성과 필수 단축키', mode: '설치 필요' },
+            { id: '5-2', title: '터미널·명령줄(CLI) 두려움 없애기', mode: '설치 필요' },
+            { id: '5-3', title: 'Python 설치와 가상환경(venv)', mode: '설치 필요' },
+            { id: '5-4', title: 'Git 버전 관리와 커밋·브랜치', mode: '설치 필요' },
+            { id: '5-5', title: 'GitHub 저장소와 협업(PR) 흐름', mode: '계정 필요' },
+            { id: '5-6', title: '패키지 관리자(pip·npm) 이해', mode: '설치 필요' },
+            { id: '5-7', title: '환경변수(.env)와 API 키 보안', mode: '설치 필요' },
+            { id: '5-8', title: '도커(Docker) 컨테이너 기초', mode: '설치·협의' }
+          ]
+        },
+        {
+          ch: 6, title: '바이브 코딩·웹앱 제작',
+          desc: '바이브 코딩 원칙, 미니 PRD, 단일 HTML vs React, UI/UX 4원칙, F12 디버깅, 무료 정적 배포, 미니 툴 MVP, 유지보수 체크리스트',
+          lessons: [
+            { id: '6-1', title: '바이브 코딩(Vibe Coding)이란?', mode: '화면 체험' },
+            { id: '6-2', title: '요구사항을 AI가 잘 알아듣게 쓰기', mode: '화면 체험' },
+            { id: '6-3', title: '단일 HTML 앱 vs React 프로젝트', mode: '화면 체험' },
+            { id: '6-4', title: 'UI/UX 레이아웃과 디자인 시스템', mode: '화면 체험' },
+            { id: '6-5', title: '에러 메시지 읽고 AI로 디버깅하기', mode: '화면 체험' },
+            { id: '6-6', title: '무료 정적 배포(GitHub Pages·Vercel)', mode: '계정 필요' },
+            { id: '6-7', title: '사내 소규모 업무 툴 프로토타이핑', mode: '화면 체험' },
+            { id: '6-8', title: '유지보수와 기능 확장 체크리스트', mode: '화면 체험' }
+          ]
+        },
+        {
+          ch: 7, title: '실무·엔지니어링 AI 적용',
+          desc: '엑셀 자동 정리, 회의록·보고 초안, 사내 문서 RAG, 도면·설변 비교, 로그 요약 스킬, Outlook 첨부 정리, 4주 ROI 실측, 통합 run_all.py',
+          lessons: [
+            { id: '7-1', title: '엑셀·CSV 데이터 파이썬 자동 정리', mode: '설치 필요' },
+            { id: '7-2', title: '회의록·주간보고서 자동 초안 파이프라인', mode: '화면·로컬' },
+            { id: '7-3', title: '사내 기술 문서·매뉴얼 RAG 구축', mode: '설치·협의' },
+            { id: '7-4', title: '도면·설변 비교 검토 AI 워크플로우', mode: '설치 필요' },
+            { id: '7-5', title: '해석·시험 에러 로그 자동 요약 스킬', mode: '설치 필요' },
+            { id: '7-6', title: '아웃룩 메일·첨부파일 분류 자동화', mode: '관리자 협의' },
+            { id: '7-7', title: '사내 파일럿 도입과 ROI 측정', mode: '화면 체험' },
+            { id: '7-8', title: '나만의 AI 업무 시스템 로드맵 (run_all.py)', mode: '졸업 과제' }
+          ]
+        }
+      ];
+
+      var ALL_LESSONS = [];
+      CURRICULUM.forEach(function (c) {
+        c.lessons.forEach(function (l) {
+          ALL_LESSONS.push({ id: l.id, title: l.title, mode: l.mode, ch: c.ch, chTitle: c.title });
+        });
+      });
+
+      // =======================================================================
+      // 3. GLOSSARY (핵심 용어 사전 — 모든 챕터 참조 용어 포함)
+      // =======================================================================
+      var GLOSSARY = {
+        '코드': { short: '컴퓨터가 실행할 수 있게 정해진 문법으로 적은 명령어 문서', desc: '사람의 지시를 컴퓨터가 오해 없이 수행하도록 Python, JavaScript, HTML 같은 언어로 작성한 실행 텍스트입니다.', analogy: '요리사가 그대로 따라 만들 수 있게 정확한 계량과 순서를 적은 레시피입니다.', use: '엑셀 자동화(7-1), 웹앱 제작(6장)', rel: ['알고리즘', '가상환경', 'HTML'] },
+        '알고리즘': { short: '문제를 해결하는 단계별 절차와 판단 규칙', desc: '입력값을 받아 원하는 결과가 나올 때까지 어떤 순서와 조건으로 처리할지 설계한 논리 흐름입니다.', analogy: '택배 상자 무게가 10kg 이하인지 비교해 PASS/NG를 나누는 판단 순서도입니다.', use: '기준 미달 판정(1-1, 7-1)', rel: ['코드', '파이프라인'] },
+        'DNS': { short: '글자 도메인 이름을 숫자 IP 주소로 바꿔 알려주는 안내소', desc: 'naver.com 같은 도메인을 실제 서버 숫자 IP 주소로 변환해 주는 주소록 시스템입니다. 인터넷 도로 자체가 아닙니다.', analogy: '내비게이션에 상호명을 치면 정확한 지번 주소를 알려주는 114 안내소입니다.', use: '웹사이트 접속(1-2)', rel: ['IP 주소', '서버', '클라이언트'] },
+        'IP 주소': { short: '인터넷 위 각 컴퓨터와 서버에 부여된 고유 숫자 주소', desc: '통신망에서 데이터가 정확한 목적지 컴퓨터를 찾아가도록 붙이는 숫자 좌표(예: 223.130.195.200, 내부 127.0.0.1)입니다.', analogy: '건물의 고유 도로명·지번 주소입니다.', use: '로컬 서버 접속(1-2, 5-8)', rel: ['DNS', '서버', '로컬'] },
+        '서버': { short: '요청을 받아 문서·데이터·AI 응답을 돌려주는 컴퓨터', desc: '24시간 켜져 있으면서 클라이언트(브라우저·앱)의 요청에 맞춰 웹 파일, DB 조회 결과, AI 추론 결과를 제공합니다.', analogy: '주문이 들어오면 자료를 꺼내 출고해 주는 24시간 물류센터입니다.', use: '웹 호스팅·사내 AI 서버(1-2, 3-8)', rel: ['클라이언트', '백엔드', 'API'] },
+        '클라이언트': { short: '서버에 자료나 작업을 요청하고 화면에 표시하는 내 기기·앱', desc: '크롬 브라우저, 스마트폰 앱, VS Code처럼 사용자가 직접 만지며 서버에 요청을 보내는 앞쪽 프로그램입니다.', analogy: '물건을 주문하고 받아보는 손님·운전자입니다.', use: '브라우저 화면(1-2, 1-5)', rel: ['서버', '프론트엔드'] },
+        'HTTP/HTTPS': { short: '웹 문서 통신 규약(HTTP)과 TLS 암호화를 더한 보안 표준(HTTPS)', desc: 'HTTPS는 통신 구간을 암호화하고 신뢰 CA 인증서로 도메인 소유를 확인합니다. 단, 운영자 신뢰성(피싱 여부)까지 보증하지는 않습니다.', analogy: '누구나 읽는 투명 엽서(HTTP) vs 잠긴 보안 가방(HTTPS)입니다.', use: '보안 접속·API 통신(1-8)', rel: ['DNS', 'API'] },
+        'HTML': { short: '웹 페이지의 제목·문단·표·버튼 구조를 세우는 뼈대 코드', desc: '기획서 문서가 아니라 브라우저가 직접 해석해 화면 골격을 세우는 마크업 언어입니다.', analogy: '집을 지을 때 기둥과 벽체를 세우는 철근 뼈대입니다.', use: '단일 HTML 웹앱(1-3, 6-3)', rel: ['CSS', 'JavaScript', '프론트엔드'] },
+        'CSS': { short: '웹 화면의 색상·글꼴·여백·다크모드·배치를 꾸미는 스타일 언어', desc: 'HTML 뼈대 위에 눈에 보이는 모양과 반응형 레이아웃을 입혀 줍니다.', analogy: '벽지·조명·가구 배치를 정하는 인테리어입니다.', use: 'UI/UX 디자인 시스템(1-3, 6-4)', rel: ['HTML', 'JavaScript'] },
+        'JavaScript': { short: '웹 화면의 클릭·계산·필터·통신 동작을 담당하는 언어', desc: '브라우저 안에서 버튼 반응, 실시간 계산, 검색 필터, API 요청을 실행합니다.', analogy: '집 안의 스위치와 전기 설비입니다.', use: '체험실·인터랙티브 웹앱(1-3, 6-5)', rel: ['HTML', 'CSS', 'JSON'] },
+        'API': { short: '프로그램이나 AI가 다른 서비스의 기능·데이터를 부르는 공식 창구', desc: '사람이 로그인해 여러 번 클릭하던 일을 코드·AI가 정해진 주소와 규칙으로 바로 주고받게 해 주는 연결 통로입니다.', analogy: '손님과 주방 사이를 오가는 주문 직원, 혹은 AI 전용 뒷문입니다.', use: '무료 AI API·데이터 조회(1-4, 4-3)', rel: ['API 키', 'JSON', 'MCP'] },
+        'API 키': { short: 'API 요청 시 허가된 사용자를 증명하고 과금을 연결하는 비밀 출입증', desc: '보통 sk-... 형태로 발급 직후 1번만 표시되므로 즉시 .env 금고에 저장해야 하며, 캡처·블로그·단톡방·프론트 HTML 노출은 절대 금지입니다.', analogy: '개인 카드가 연결된 보안 건물 출입증입니다.', use: 'AI API 연동·보안(1-4, 5-7)', rel: ['API', '환경변수', 'Rate Limit (429)'] },
+        'JSON': { short: '이름표(Key)와 값(Value) 쌍으로 정리한 표준 데이터 형식', desc: 'API 응답, MCP 설정 파일, AI 도구 호출 주문서 등 거의 모든 현대 IT·AI 통신에서 공통으로 쓰는 텍스트 형식입니다.', analogy: '항목 칸마다 이름표가 붙은 표준 트레이입니다.', use: 'API 응답·MCP 설정(1-4, 4-4)', rel: ['API', 'MCP', 'JavaScript'] },
+        'OpenAI 호환 API': { short: 'OpenAI 규격에 맞춰 주소·키·모델명만 바꾸면 교체되는 AI API 표준', desc: 'OpenRouter, LG K-EXAONE 2.5, NVIDIA Build, 로컬 Ollama 등 다수 제공처가 지원해 코드 3줄(base_url·api_key·model)만 바꿔 바로 갈아 끼울 수 있습니다.', analogy: '같은 규격의 건전지를 쓰면 브랜드만 바꿔 끼워도 바로 작동하는 구조입니다.', use: '무료 AI API · 로컬 전환(1-4, 3-5)', rel: ['API', 'API 키', 'Rate Limit (429)'] },
+        'Rate Limit (429)': { short: '과부하·과금 폭증을 막기 위한 분당·일일 API 호출 횟수 제한', desc: '허용된 요청 횟수를 초과하면 서버가 HTTP 429(Too Many Requests) 응답을 돌려보냅니다. 특히 무료 AI API는 한도가 자주 바뀝니다.', analogy: '무료 시식 코너의 "1인당 하루 50회 한정" 대기 제한입니다.', use: '무료 API 운영·재시도 제어(1-4, 5-7)', rel: ['API', 'API 키'] },
+        '프론트엔드': { short: '사용자 브라우저에서 직접 보이고 클릭에 반응하는 앞면 화면', desc: 'HTML·CSS·JavaScript로 구성되며 코드가 브라우저에 내려오므로 비밀 API 키나 DB 비밀번호를 숨길 수 없습니다.', analogy: '방문객이 드나드는 건물 로비와 전시장입니다.', use: '정적 웹앱·GitHub Pages(1-5, 6-6)', rel: ['백엔드', 'HTML', 'CSS'] },
+        '백엔드': { short: '서버 뒤쪽에서 인증·계산·DB 저장·비밀 키 보호를 맡는 통제실', desc: 'Python(FastAPI)·Node.js 등으로 서버 안에서만 실행되어 비밀번호 해시 검증과 권한 통제를 안전하게 처리합니다.', analogy: '일반 방문객은 들어갈 수 없는 뒤쪽 중앙 통제실입니다.', use: '로그인·DB 저장·AI 중계(1-5)', rel: ['프론트엔드', '서버', 'API'] },
+        '로컬': { short: '외부 클라우드 서버가 아니라 내 PC(localhost) 안에서 직접 실행', desc: '데이터를 외부 AI 서버로 보내지 않으며 오프라인에서도 작동합니다. 단, PC 분실·권한 관리와 Ollama OLLAMA_NO_CLOUD=1 설정은 별도 관리해야 합니다.', analogy: '외부 택배 없이 내 책상 위에서 직접 처리하는 개인 작업실입니다.', use: '기밀 문서 AI·파이썬(1-6, 3-1)', rel: ['클라우드', '추론 엔진', '도커'] },
+        '클라우드': { short: '대형 데이터센터의 서버·저장소·AI를 인터넷으로 빌려 쓰는 방식', desc: '설치 부담 없이 폰·PC 어디서나 접속하고 초대형 AI를 쓸 수 있지만, 데이터 외부 전송·공개 저장소 노출·약관을 반드시 확인해야 합니다.', analogy: '장비를 직접 사지 않고 필요할 때 빌려 쓰는 대형 전문 센터입니다.', use: 'GitHub Pages·웹 AI(1-6, 6-6)', rel: ['로컬', '서버', 'GitHub'] },
+        'LLM': { short: '방대한 글을 학습해 문맥에 맞는 다음 조각(토큰)을 예측하는 거대언어모델', desc: '정답 DB 검색기가 아니라 확률 기반 문장 생성기이므로, 글 요약·초안·코드 작성에 강하지만 없는 사실은 환각을 일으킬 수 있습니다.', analogy: '수만 권을 통독해 문맥에 자연스럽게 이어지는 말을 뽑아내는 비서입니다.', use: '문서 요약·보고 초안(2-2, 7-2)', rel: ['토큰', '컨텍스트', '환각', 'VLM'] },
+        'VLM': { short: '이미지와 글을 함께 이해하는 멀티모달 비전 언어 모델', desc: '비전 인코더(눈) + 프로젝터(통역사) + LLM(두뇌)으로 사진·표·메뉴판·화면 캡처를 맥락까지 해석합니다.', analogy: '글만 읽던 비서에게 눈을 달아 준 멀티모달 비서입니다.', use: '도면·메뉴판·오류 캡처 분석(2-5, 7-4)', rel: ['LLM', 'OCR', '환각'] },
+        '토큰': { short: 'AI가 문장을 쪼개 읽고 비용·기억량을 계산하는 글자 조각 단위', desc: '영어는 대략 1단어가 1~1.3토큰, 한글은 음절 단위로 더 잘게 쪼개져 같은 뜻이라도 토큰을 더 소비하는 편입니다.', analogy: '문장을 잘라 만든 AI 전용 글자 퍼즐 조각입니다.', use: '컨텍스트 관리·API 단가(2-3)', rel: ['컨텍스트', 'LLM'] },
+        '컨텍스트': { short: 'AI가 한 번의 대화에서 동시에 펼쳐 두고 참고하는 최대 토큰 한도', desc: '과거 대화 + 첨부 파일 + 현재 질문 + 답변이 모두 이 한도를 공유하며, 넘치면 서비스에 따라 오류·자동 요약·앞내용 생략이 발생합니다.', analogy: '비서가 서류를 펼쳐 놓는 작업 책상의 넓이입니다.', use: '새 채팅 분리·로그 발췌(2-3, 7-5)', rel: ['토큰', 'RAG', 'VRAM'] },
+        '프롬프트': { short: 'AI에게 역할·맥락·출력 형식·금지 규칙을 전달하는 업무 지시서', desc: '막연한 1줄 대신 4요소와 예시 1줄(Few-Shot), "없으면 확인 불가(미정)" 규칙을 적으면 답변 일관성이 크게 좋아집니다.', analogy: '신입 직원에게 건네는 오해 없는 업무 지시서입니다.', use: '보고서·코딩 지시(2-4, 6-2)', rel: ['SKILL.md', '스킬', '환각'] },
+        '환각': { short: 'AI가 모르는 정보도 그럴듯한 문장으로 지어내 답하는 현상(Hallucination)', desc: 'LLM이 사실 검증기가 아니라 확률 문장 생성기이기 때문에 발생합니다. 원문 근거(RAG) + 확인 불가 규칙 + 출처 강제 + 사람 대조로 방어합니다.', analogy: '모르는 질문에도 침묵 대신 즉흥 작문으로 당당히 답하는 면접 지원자입니다.', use: '팩트체크·회의록 검수(2-6, 7-2)', rel: ['LLM', 'RAG', '프롬프트'] },
+        'RAG': { short: '질문과 관련된 내 문서를 먼저 찾아 AI 책상에 펼쳐 주고 답하게 하는 기술', desc: 'Retrieval-Augmented Generation. 모델을 재학습하지 않고 최신 문서에서 근거 문단만 검색해 출처와 함께 답하게 만듭니다. 문서 수정 시 재색인이 필요합니다.', analogy: '시험장에 최신 매장 안내서(오픈북)를 펼쳐 보고 답하는 방식입니다.', use: '사내 기술 문서 검색(2-7, 7-3)', rel: ['임베딩', '벡터', '파인튜닝', 'OCR'] },
+        '파인튜닝': { short: '특정 말투·분류 기준·출력 형식을 추가 학습시켜 모델에 체화하는 기법', desc: '자주 바뀌는 최신 사실 주입은 RAG가 유리하고, 고유한 스타일이나 소형 모델 전용 분류 감각을 익힐 때만 파인튜닝(LoRA 등)을 검토합니다.', analogy: '직원을 전문 연수원에 보내 우리 업종의 말투와 감각을 익히는 교육입니다.', use: '맞춤형 소형 모델 구축(2-8)', rel: ['RAG', 'LLM', '오픈웨이트'] },
+        '임베딩': { short: '문장의 의미를 수백~수천 개 숫자의 의미 좌표로 바꾸는 기술', desc: '글자가 달라도 뜻이 비슷하면(예: "커피가 써요" ↔ "추출 시간이 길면 쓴맛") 가까운 좌표에 찍히도록 변환합니다.', analogy: '책의 주제와 뜻을 도서관 서가 좌표 번호로 바꾸는 분류기입니다.', use: '의미 검색·RAG 색인(2-9, 7-3)', rel: ['벡터', 'RAG'] },
+        '벡터': { short: '임베딩으로 변환된 문장의 의미 숫자 좌표와 이를 저장하는 벡터 DB', desc: '코사인 유사도로 질문과 가장 뜻이 가까운 문단을 빠르게 찾으며, 실무에서는 코드 검색(키워드)과 합친 하이브리드 검색이 정석입니다.', analogy: '뜻이 비슷한 문서끼리 가까운 서가에 꽂아 둔 의미 지도 도서관입니다.', use: '하이브리드 문서 검색(2-9)', rel: ['임베딩', 'RAG'] },
+        'OCR': { short: '스캔 PDF나 사진 속 글자를 컴퓨터가 읽을 수 있는 문자로 뽑는 기술', desc: '이미지 속 글자를 추출하지만 복잡한 표 구조는 풀릴 수 있어, 실무에서는 Docling 같은 PDF 구조 파서·합계 검산과 함께 씁니다.', analogy: '사진 속 글자를 빠르게 받아 적는 속기사입니다.', use: '스캔 문서 전처리(3-7, 7-3)', rel: ['VLM', 'RAG'] },
+        'VRAM': { short: '그래픽카드(GPU)에 내장된 초고속 AI 전용 작업 메모리', desc: '모델 가중치 + KV Cache(컨텍스트) + 런타임 여유가 VRAM 안에 들어가야 쾌적합니다. 실제 글자 속도는 용량보다 메모리 대역폭(GB/s)이 좌우합니다.', analogy: '수천 명의 GPU 계산원이 모델 책과 메모를 펼쳐 두는 초고속 작업대입니다.', use: '로컬 모델 체급 선택(3-2)', rel: ['양자화', '추론 엔진', 'MoE'] },
+        '양자화': { short: '모델 숫자의 표현 비트(FP16→4bit)를 줄여 용량과 VRAM을 절감하는 기술', desc: '16비트(2바이트) 부동소수점 원본을 Q4_K_M(4비트) 등으로 압축해 일반 PC에서도 로컬 AI를 돌릴 수 있게 만듭니다.', analogy: '무거운 원본 RAW 사진을 실용적인 고화질 JPEG로 줄여 다루는 압축입니다.', use: 'GGUF 로컬 모델 실행(3-4)', rel: ['VRAM', '오픈웨이트', '추론 엔진'] },
+        '추론 엔진': { short: 'AI 모델 파일을 메모리·GPU에 올려 실제로 답변을 계산·실행하는 프로그램', desc: 'Qwen·Gemma가 두뇌(모델)라면, Ollama·LM Studio·llama.cpp·MLX·vLLM·Magnitude는 그 모델을 불러와 실행하는 플레이어입니다.', analogy: '음원 파일(모델)을 재생해 소리를 내는 오디오 플레이어입니다.', use: '로컬·사내 AI 서버 운영(3-5, 3-8)', rel: ['오픈웨이트', 'VRAM', '로컬'] },
+        '오픈웨이트': { short: '학습 데이터·코드 대신 학습 완료된 가중치 파일만 공개한 AI 모델', desc: '무료로 내려받을 수 있다고 모두 완전 오픈소스나 상업 자유가 아닙니다. 사내 업무 투입 전 Apache 2.0/MIT/커스텀/비상업(NC) 라이선스를 꼭 확인하세요.', analogy: '레시피 전체 공개가 아니라 완성된 소스 통을 무료로 나눠 주는 방식입니다.', use: '로컬 모델 선정·약관 확인(3-3)', rel: ['추론 엔진', '양자화'] },
+        'MoE': { short: '질문마다 전체 모델 중 관련 전문가 모듈 일부만 깨워 계산하는 구조', desc: 'Mixture of Experts. 전체 파라미터는 커도 한 번에 쓰는 활성 파라미터가 작아 속도와 메모리 효율(SSD 오프로딩 포함)이 높습니다.', analogy: '직원 100명 전원이 아니라 질문에 맞는 전문가 2~4명만 회의실에 들어오는 방식입니다.', use: 'Qwen 4 MoE · SSD 오프로딩(3-2, 3-3)', rel: ['VRAM', 'SSD 오프로딩', 'LLM'] },
+        'SSD 오프로딩': { short: 'VRAM·RAM이 부족할 때 대형 MoE 모델 가중치를 고속 NVMe SSD와 나눠 싣는 기법', desc: 'Magnitude나 Rapid-MLX(--ssd-offload)로 메모리 한계를 돌파하지만, SSD는 VRAM보다 느리므로 활성 파라미터가 작은 MoE에서 실측 후 판단해야 합니다.', analogy: '작업대가 좁을 때 자주 쓰는 공구만 책상에 두고 나머지는 바로 옆 서랍에서 꺼내 쓰는 방식입니다.', use: '32GB Mac·일반 PC 대형 MoE(3-2)', rel: ['MoE', 'VRAM', '추론 엔진'] },
+        '에이전트': { short: '목표를 받아 스스로 [계획 → 도구 실행 → 관찰 → 수정]을 반복하는 AI', desc: '1번 답하고 멈추는 챗봇과 달리 파일·코드·API·MCP를 직접 호출해 작업을 완수합니다. 최소 권한·반복/예산 상한·사람 승인이 필수입니다.', analogy: '말로만 안내하는 데스크 직원이 아니라 직접 폴더를 뒤져 보고서를 완성해 오는 실무 직원입니다.', use: 'GitHub 에이전트·자동화(4-1, 4-5)', rel: ['MCP', 'HITL', '오케스트레이션'] },
+        '커넥터': { short: 'AI 앱이 승인된 외부 서비스(구글 드라이브·노션·사내 파일)에 접근하는 연결 기능', desc: '앱 고유 커넥터도 있고 표준 규격인 MCP 기반 커넥터도 있습니다. 연결 전 접근 범위(읽기/쓰기)와 외부 전송 여부를 확인해야 합니다.', analogy: 'AI 앱과 내 업무 저장소 사이에 승인받아 놓는 공식 출입 통로입니다.', use: '협업 앱·파일 연동(4-3, 4-4)', rel: ['MCP', 'API', 'OAuth'] },
+        'MCP': { short: 'AI 앱이 여러 외부 도구·데이터를 같은 방식으로 연결해 쓰는 공통 표준 규격', desc: 'Model Context Protocol. MCP가 있어도 API가 사라지지는 않으며, MCP가 없는 서비스는 API로 연결합니다. 로컬 MCP라도 클라우드 AI면 읽은 내용이 외부로 전송됩니다.', analogy: '나라마다 다른 콘센트를 한 번에 꽂게 해 주는 AI용 만능 여행 어댑터입니다.', use: '내 커넥터 제작·도구 연결(4-3, 4-4)', rel: ['API', '커넥터', 'JSON', 'A2A'] },
+        '스킬': { short: '반복 업무 절차·출력 양식·금지 규칙을 파일로 저장해 재사용하는 작업 매뉴얼', desc: 'Agent Skills 규격의 SKILL.md로 저장해 여러 AI 도구에서 재사용합니다. 스킬 본문에 "메일 발송"이라 적어도 실행 권한은 생기지 않습니다.', analogy: '신입이 바뀌어도 똑같은 품질이 나오게 적어 둔 표준 직무 매뉴얼입니다.', use: '로그 분석·문서 정리 재사용(4-3, 7-5)', rel: ['SKILL.md', '프롬프트', '훅(Hooks)'] },
+        'SKILL.md': { short: '스킬 이름·설명·절차·금지 규칙을 담은 표준 마크다운 파일', desc: '폴더 이름은 영문 소문자·숫자·하이픈만 쓰며(예: kiosk-log-summary/SKILL.md), 기밀 업무용 로컬 AI에서는 본문을 시스템 프롬프트 칸에 붙여 활용합니다.', analogy: 'AI에게 매번 복사해 주던 지시서를 파일 1장으로 표준화한 업무 카드입니다.', use: '스킬 설치·로컬 적용(4-3, 7-5)', rel: ['스킬', '프롬프트'] },
+        '훅(Hooks)': { short: 'AI가 파일을 수정하거나 명령을 실행하기 전후에 코드로 강제 검사하는 검문소', desc: '스킬이 AI에게 말로 부탁하는 지침이라면, 훅(예: .claude/hooks/)은 위험 명령 차단·포맷 검사를 결정론적 코드로 강제 실행합니다.', analogy: '공장 출입구에서 안전모 미착용 시 문을 자동으로 잠그는 센서 검문소입니다.', use: '코딩 에이전트 안전 통제(4-3, 4-8)', rel: ['스킬', 'HITL', '에이전트'] },
+        '서브에이전트': { short: '메인 에이전트로부터 검수·검색 등 특정 역할만 위임받아 독립 실행하는 보조 에이전트', desc: '독립된 컨텍스트에서 읽기 전용 검수(예: checker.md)를 맡기면 작성과 검수가 섞여 환각을 놓치는 문제를 줄일 수 있습니다.', analogy: '본 담당자 옆에서 오타와 숫자만 따로 대조해 주는 독립 검수원입니다.', use: '작성·검수 분리(4-5)', rel: ['오케스트레이션', '에이전트', 'AI 사무소'] },
+        '오케스트레이션': { short: '여러 AI 에이전트와 단계별 자동화 흐름의 순서·예산·승인을 총괄 지휘하는 계층', desc: '누가 언제 일하고, 최대 몇 번만 재수정하며, 어디서 사람 승인을 기다릴지 전체 지휘를 담당합니다.', analogy: '각 악기 연주자(에이전트)가 엇박자 나지 않게 지휘하는 오케스트라 지휘자입니다.', use: '멀티 에이전트·AI 사무소(4-5)', rel: ['서브에이전트', 'AI 사무소', 'A2A'] },
+        'AI 사무소': { short: '여러 AI 에이전트에 직무·티켓·월 예산 상한·사람 결재를 붙여 회사처럼 운영하는 체계', desc: 'Paperclip, Orca, Agno 등을 활용해 기획·실행·검수 에이전트를 조직처럼 편성하되, 예산 상한과 대표(사람) 최종 결재를 반드시 둡니다.', analogy: '개별 AI 비서가 직원이라면, 조직도와 결재선·예산이 갖춰진 가상 회사입니다.', use: '멀티 모델 병렬·총괄 지휘(4-5)', rel: ['오케스트레이션', 'git worktree', 'A2A'] },
+        'A2A': { short: '서로 다른 AI 에이전트끼리 역할을 확인하고 업무를 위임하는 통신 표준(Agent2Agent)', desc: 'MCP가 "에이전트 ↔ 도구(파일·DB)" 연결 규격이라면, A2A는 "에이전트 ↔ 에이전트" 협업 표준입니다.', analogy: '부서 직원끼리 공식적으로 주고받는 표준 업무 협조전 양식입니다.', use: '멀티 에이전트 협업(4-5)', rel: ['MCP', 'AI 사무소', '오케스트레이션'] },
+        'OAuth': { short: '비밀번호를 직접 넘기지 않고 제한된 접근 권한 토큰만 승인해 주는 표준 인증 방식', desc: '원격 MCP 커넥터나 구글·MS·GitHub 앱을 연결할 때 "읽기 권한만 허용"처럼 범위를 한정해 안전하게 로그인합니다.', analogy: '집 마스터키 대신 "거실만 열 수 있는 기간 한정 방문 카드"를 발급하는 방식입니다.', use: '원격 MCP·협업 앱 연결(4-4, 4-7)', rel: ['커넥터', 'MCP', 'API 키'] },
+        'HITL': { short: '되돌리기 어려운 결정 앞에서 반드시 사람 승인을 거치는 안전 설계(Human-in-the-Loop)', desc: '외부 메일 발송, 파일 삭제, 결제, 도면 확정 앞에는 사람 확인 관문을 두고, 승인 시간 초과 시에는 절대 자동 실행하지 않고 보류(Hold)합니다.', analogy: '자율주행 보조가 차선을 유지해도 교차로 진입은 운전자 확인을 기다리는 안전 장치입니다.', use: '임시보관함·최종 대조(4-8, 7-6)', rel: ['에이전트', '훅(Hooks)', '파이프라인'] },
+        '파이프라인': { short: '입력 → 가공 → 판정 → 출력까지 여러 단계를 순서대로 이어 둔 자동 처리 흐름', desc: '엑셀 병합 → 빈칸 판정 → 로그 발췌 → 보고 초안처럼 작은 단계를 레고처럼 연결해 재현 가능하게 만듭니다.', analogy: '원재료가 공정별 컨베이어 벨트를 지나 완제품으로 나오는 생산 라인입니다.', use: '7장 통합 실습 run_all.py(4-6, 7-8)', rel: ['알고리즘', 'HITL', '가상환경'] },
+        '터미널': { short: '마우스 대신 짧은 글자 명령어로 폴더·파이썬·Git·Ollama를 실행하는 창구(CLI)', desc: 'pwd, ls, cd, mkdir, clear 5개 명령과 Tab·↑·Ctrl+C 생존 키 3개만 익히면 7장 실습에 충분합니다.', analogy: '탐색기 아이콘 클릭을 글자 명령으로 바꾼 텍스트 조종실입니다.', use: '파이썬·Ollama·Git 실행(5-2)', rel: ['가상환경', 'Git', '도커'] },
+        '가상환경': { short: '프로젝트마다 파이썬 패키지 버전이 섞이지 않게 격리해 두는 독립 폴더(.venv)', desc: 'py -V:3.13 -m venv .venv로 만들고 (.venv)가 켜진 상태에서 pip install 해야 다른 프로젝트가 깨지지 않습니다.', analogy: '작업마다 공구 크기가 섞이지 않게 따로 챙겨 두는 프로젝트별 독립 공구함입니다.', use: '7장 파이썬·4-4 MCP 실습(5-3, 5-6)', rel: ['코드', '터미널', '도커'] },
+        'Git': { short: '내 PC 폴더의 변경 이력을 커밋마다 전체 스냅샷으로 저장하는 오프라인 타임머신', desc: '변경 줄만 저장하는 게 아니라 폴더 전체 상태를 스냅샷으로 기록(안 바뀐 파일은 참조 재사용)해 언제든 직전 정상 상태로 1초 복구합니다.', analogy: '코드가 망가지기 전에 언제든 되돌아올 수 있는 게임 세이브 포인트입니다.', use: '수정 전 백업·원복(5-4, 6-8)', rel: ['커밋', '브랜치', 'git worktree', 'GitHub'] },
+        '커밋': { short: 'Git에 현재 폴더의 정상 상태를 설명 메시지와 함께 스냅샷으로 확정 저장하는 행위', desc: 'AI에게 큰 수정을 시키기 직전 커밋 1개를 남겨 두면 코드가 꼬여도 git restore로 즉시 되돌릴 수 있습니다.', analogy: '작업 단계가 끝날 때마다 날짜와 메모를 적어 찍어 두는 완성 사진입니다.', use: '바이브 코딩 안전망(5-4, 6-8)', rel: ['Git', '브랜치'] },
+        '브랜치': { short: '원본(main)을 건드리지 않고 새 기능을 안전하게 시험하는 평행 우주 작업선', desc: 'git switch -c exp/chart로 실험 브랜치를 만들어 성공하면 합치고(Merge), 망가지면 원본을 흠집 없이 지킬 수 있습니다.', analogy: '원본 도면은 금고에 두고 복사본 위에서 수정안을 테스트하는 작업선입니다.', use: '기능 실험·PR 협업(5-4, 5-5)', rel: ['Git', '커밋', 'git worktree'] },
+        'git worktree': { short: '하나의 Git 저장소에서 브랜치마다 독립된 작업 폴더를 동시에 열어 두는 기능', desc: '여러 AI 코딩 에이전트(Orca, Agent Orchestrator 등)가 같은 파일을 동시에 고쳐 충돌하는 문제를 원천 차단합니다.', analogy: '같은 프로젝트 팀원 3명에게 각자 독립된 책상을 하나씩 배정해 주는 방식입니다.', use: '멀티 에이전트 병렬 코딩(4-5, 5-4)', rel: ['브랜치', 'Git', 'AI 사무소'] },
+        'GitHub': { short: '내 PC의 Git 기록을 온라인에 백업·협업(PR)·무료 정적 배포(Pages)하는 플랫폼', desc: 'Public 무료 저장소는 현재 코드와 과거 커밋까지 전 세계에 공개되며, Private도 외부 클라우드이므로 1급 사내 기밀은 올리지 마세요.', analogy: '내 PC 세이브 기록을 올려 두고 공유·검수하는 온라인 코드 도서관입니다.', use: 'PR 협업·무료 웹 배포(5-5, 6-6)', rel: ['Git', '클라우드', '브랜치'] },
+        '환경변수': { short: 'API 키·비밀번호·보안 설정을 코드 밖(.env · OS)에 분리 보관하는 설정값', desc: '코드에 비밀 키를 직접 적지 않고 .env 금고에서 os.getenv()로 읽어 들이며, .gitignore로 업로드 차단과 API 월 예산 상한(Hard Cap)을 함께 겁니다.', analogy: '레시피에 열쇠 번호를 적지 않고 "금고 1번 칸 열쇠 사용"이라고만 적어 두는 방식입니다.', use: 'API 키 보호·OLLAMA_NO_CLOUD(5-7)', rel: ['API 키', 'Git', '로컬'] },
+        '도커': { short: '복잡한 서버 앱(Open WebUI · n8n · Qdrant)을 격리된 컨테이너 상자로 1줄 실행하는 기술', desc: '이미지(설계도)·컨테이너(실행 상자)·볼륨(-v 영구 저장)으로 구성됩니다. Docker Desktop 소기업 무료 조건(250명 미만 동시에 연매출 $1,000만 미만)을 확인하세요.', analogy: '어느 배나 트럭에도 그대로 실어 똑같이 옮기는 표준 해상 컨테이너입니다.', use: '사내 AI 포털·로컬 n8n(5-8, 3-8)', rel: ['로컬', '서버', '가상환경'] },
+        '세컨드 브레인': { short: '메모·회의 기록·과거 의사결정 맥락을 체계적으로 쌓아 AI가 검색하게 만드는 개인 지식 창고', desc: 'Obsidian 같은 마크다운 노트 폴더와 로컬 RAG(7-3)를 연결해 과거에 정리한 자료와 판단 근거를 새 기획 때 즉시 꺼내 쓰는 활용 패턴입니다.', analogy: '내 머릿속 기억을 대신 정리해 두고 필요할 때 바로 찾아 주는 제2의 서재입니다.', use: '주말 자동화 프로젝트(7-8, 7-3)', rel: ['RAG', '임베딩', 'SKILL.md'] }
       };
 
       // =======================================================================
-      // 2. CURRICULUM (7 CHAPTERS · 57 UNITS) & 56 GLOSSARY TERMS
+      // 4. QUIZZES (필수 18개 단원 상황 판단형 확인 문제)
       // =======================================================================
-<!-- ... existing code ... -->
-        '오픈웨이트': { short: '학습이 끝난 AI 모델의 가중치 파일을 공개해 누구나 내려받아 실행할 수 있게 한 모델', desc: '학습 데이터와 전체 학습 코드까지 공개하는 완전 오픈소스와 구분됩니다. 무료 다운로드 가능 여부와 별개로 모델별 상업 이용 라이선스를 확인해야 합니다.', analogy: '비밀 조리법 전체 대신 완성된 소스 통을 무료로 나눠 주는 방식이며, 가게에서 팔아도 되는지 표시(라이선스)를 꼭 봐야 합니다.', use: 'Gemma 4(Apache 2.0), Qwen 3.x/4, Llama(3-3)', rel: ['추론 엔진', '양자화', '로컬'] },
-        'OAuth': { short: '비밀번호를 직접 넘기지 않고 허가된 범위의 출입증(토큰)만 발급하는 표준 인증 방식', desc: '외부 앱(Google Drive, Notion, GitHub 등)을 AI 커넥터에 연결할 때 계정 비밀번호 대신 읽기·쓰기 범위가 제한된 임시 토큰을 발급합니다.', analogy: '집 현관 열쇠(비밀번호)를 통째로 주지 않고, 거실만 열 수 있는 기간 한정 방문 카드를 발급하는 방식입니다.', use: '원격 MCP 커넥터 로그인, GitHub·Google 계정 연동(4-4)', rel: ['API', 'MCP', '커넥터'] },
-        'API 키': { short: 'API 호출 시 내 신원을 증명하고 사용량·과금을 연결하는 비밀 문자열 열쇠', desc: '보통 sk-... 형태로 생성 직후 딱 1번만 표시되며, 코드에 직접 적지 않고 .env 환경변수에 분리 보관해야 합니다. 캡처·블로그·단톡방 공유는 절대 금지이며 유출 시 즉시 폐기(Revoke)해야 합니다.', analogy: '주방 뒷문(API)에 들어갈 때 찍는 개인 명의 사원증 겸 법인카드입니다.', use: 'OpenRouter · LG K-EXAONE · Google AI Studio 호출(1-4, 5-7)', rel: ['API', '환경변수', 'OpenAI 호환 API'] },
-        'OpenAI 호환 API': { short: 'OpenAI API와 동일한 요청 형식을 지원해 base_url·키·모델명 3줄만 바꿔 쓰는 사실상 표준 규격', desc: 'OpenRouter, NVIDIA Build, LG K-EXAONE 2.5, 로컬 Ollama 등 수많은 AI 제공처가 OpenAI SDK와 동일한 호출 구조를 지원해, 기존 코드를 고치지 않고도 손쉽게 모델을 교체할 수 있습니다.', analogy: '어느 주유소에 가도 같은 주유구 규격으로 기름을 넣을 수 있는 표준 연결 방식입니다.', use: '무료 AI API 전환 테스트, 클라우드↔로컬 Ollama 전환(1-4, 3-5)', rel: ['API', 'API 키', 'JSON'] },
-        'Rate Limit (429)': { short: '서버 보호와 공정 이용을 위해 분당·일일 API 호출 횟수를 제한하는 규칙(초과 시 HTTP 429)', desc: '무료 AI API나 공용 API는 분당 요청(RPM)이나 일일 요청(RPD) 상한을 둡니다. 한도를 넘기면 서버가 429 Too Many Requests 오류를 반환하므로 재시도 상한과 대기 시간(Backoff)을 두어야 합니다.', analogy: '놀이기구 줄이 과도하게 밀리지 않도록 시간당 입장 인원을 제한하는 출입 통제 규칙입니다.', use: 'OpenRouter 일 50회 한도 관리, 에이전트 무한 재시도 차단(1-4, 5-7)', rel: ['API', 'API 키', 'HTTP/HTTPS'] },
-        '훅(Hooks)': { short: 'AI 에이전트가 파일을 고치거나 명령을 실행하기 전후에 자동으로 강제 실행되는 안전·검증 스크립트', desc: '스킬(SKILL.md)이 AI에게 말로 부탁하는 지침이라면, 훅(Hooks)은 코드가 실행 전후 시점에 반드시 동작하도록 걸어두는 자동 검문소입니다.', analogy: '구두 안내판(스킬)과 달리, 출입문을 통과할 때마다 자동으로 작동하는 보안 게이트와 자동 점검 센서입니다.', use: 'Claude Code .claude/hooks/ 자동 포맷팅·위험 명령 차단(4-3)', rel: ['스킬', 'SKILL.md', '에이전트', 'HITL'] },
-        'SSD 오프로딩': { short: 'GPU VRAM과 RAM에 다 못 올리는 대형 AI 모델 가중치를 NVMe SSD에서 필요할 때 읽어와 실행하는 기법', desc: '메모리가 부족한 일반 Mac·PC에서도 활성 파라미터가 적은 MoE 모델을 GPU·RAM·SSD 3계층으로 나눠 실행하게 돕습니다. 단, SSD 대역폭 한계로 속도는 환경에 따라 달라집니다.', analogy: '책상(VRAM)과 보조 테이블(RAM)에 자주 쓰는 책만 두고, 가끔 필요한 사전은 옆 책장(NVMe SSD)에서 즉시 꺼내 보는 방식입니다.', use: 'Magnitude(GPU+RAM+SSD), Rapid-MLX --ssd-offload(3-2, 3-5)', rel: ['VRAM', 'MoE', '양자화', '추론 엔진'] },
-        'MoE': { short: '질문마다 전체 신경망 대신 관련 전문가 모듈 일부만 활성화해 계산하는 AI 모델 구조', desc: 'Mixture of Experts(혼합 전문가)의 약자입니다. 전체 파라미터 수는 크지만 토큰 1개를 만들 때 실제 계산하는 활성 파라미터가 적어 메모리·속도 효율이 높고 SSD 오프로딩과 궁합이 좋습니다.', analogy: '직원 100명이 있는 회사에서 질문 1개가 들어올 때마다 관련 담당자 3~4명만 출동해 빠르게 답하는 구조입니다.', use: 'Qwen MoE 계열, DeepSeek 등 대형 로컬·클라우드 모델(3-2, 3-3)', rel: ['LLM', 'VRAM', 'SSD 오프로딩'] },
-        '세컨드 브레인': { short: '나의 메모·자료·과거 의사결정 맥락을 한곳에 쌓아두고 AI 검색(RAG)으로 꺼내 쓰는 개인 지식 창고', desc: '머릿속에 흩어진 아이디어와 회의 기록을 마크다운·노션·로컬 폴더에 꾸준히 모아두고, 새 기획을 할 때 AI로 과거 맥락을 바로 찾아 연결하는 워크플로우입니다.', analogy: '언제든 필요한 과거 메모와 결정 이유를 3초 만에 펼쳐 보여주는 나만의 개인 도서관입니다.', use: 'Obsidian + 로컬 RAG(7-3), 주말 AI 자동화 3대장(7-8)', rel: ['RAG', '임베딩', '로컬'] },
-        'A2A': { short: '서로 다른 AI 에이전트끼리 작업과 결과를 주고받는 개방형 협업 통신 표준(Agent2Agent)', desc: 'MCP가 "에이전트 ↔ 도구/파일" 연결 규격이라면, A2A는 서로 다른 프레임워크나 회사가 만든 에이전트끼리 역할을 확인(Agent Card)하고 업무를 위임하는 협업 프로토콜입니다.', analogy: 'MCP가 직원에게 도구를 쥐여 주는 USB-C 포트라면, A2A는 서로 다른 부서 직원끼리 쓰는 공식 업무 협조전 양식입니다.', use: '멀티 에이전트 · AI 사무소 연동(4-5)', rel: ['MCP', '에이전트', '오케스트레이션'] }
+      var QUIZZES = {
+        '1-1': { q: '택배 상자 무게가 10kg 이하이면 PASS, 초과이면 NG를 10,000건 판정해야 합니다. 가장 알맞은 방식은?', opts: ['생성형 AI에게 10,000건을 매번 물어본다', '명확한 기준 숫자이므로 일반 파이썬 if문 코드로 짜고 경계값(10kg·11kg)을 검산한다', 'AI에게 온도를 1.2로 높여 창의적으로 판정시킨다'], ans: 1, exp: '기준 숫자가 명확한 대량 계산·판정은 일반 코드가 가장 일관되고 저렴하며, 부등호(< vs <=) 실수를 막기 위해 경계값 검산이 필수입니다.' },
+        '1-3': { q: '웹 3요소(HTML, CSS, JavaScript)와 UX에 대한 설명으로 가장 정확한 것은?', opts: ['HTML은 기획서 문서이고 CSS=UI, JS=UX다', 'HTML은 뼈대, CSS는 모양(스타일), JS는 동작이며 UX는 이들과 문구·속도를 모두 합친 전체 사용 경험이다', 'CSS를 끄면 버튼 클릭 동작이 멈춘다'], ans: 1, exp: 'CSS는 모양, JavaScript는 동작을 담당하며, UX는 특정 언어 하나가 아니라 전체 사용 경험입니다.' },
+        '1-4': { q: 'AI API를 업무 자동화에 연결하기 전에 가장 먼저 챙겨야 할 안전 수칙 조합은?', opts: ['키를 HTML 프론트 코드에 넣고 무료 티어만 믿고 무제한 실행한다', '발급 직후 .env 금고에 보관 + 월 예산 상한(Hard Cap) + 최대 재시도 횟수 제한 설정', '단톡방에 키를 공유해 팀원들과 함께 쓴다'], ans: 1, exp: 'API 요금은 (사용자 × 요청 × 에이전트 × 재시도) 곱셈으로 폭증할 수 있으므로 .env 격리와 Hard Budget Cap이 필수입니다.' },
+        '1-6': { q: 'GitHub Pages 무료 배포(공개 저장소)와 로컬 Ollama 사용 시 주의사항으로 옳은 것은?', opts: ['GitHub Pages 무료 배포는 소스 코드와 과거 커밋까지 공개되므로 기밀·API 키를 절대 올리지 않는다', 'Ollama는 설치만 하면 어떤 모델 이름을 써도 무조건 외부 통신이 0건이다', 'Private 저장소는 내 PC 하드디스크와 똑같아 사내 1급 기밀을 올려도 된다'], ans: 0, exp: 'GitHub Pages 무료 배포는 공개 저장소 기반이라 과거 커밋까지 노출되며, 기밀 PC의 Ollama는 OLLAMA_NO_CLOUD=1 설정과 cloud 모델 차단이 필수입니다.' },
+        '1-8': { q: '주소창 왼쪽 아이콘에서 HTTPS 연결이 정상으로 표시될 때의 정확한 의미는?', opts: ['국가 기관이 이 회사가 사기 사이트가 아님을 보증한다', '통신 구간이 암호화되고 브라우저 신뢰 CA가 도메인 주인임을 확인했으나, 피싱 여부는 도메인 철자로 직접 확인해야 한다', '비밀번호를 평문으로 보내도 안전하다는 뜻이다'], ans: 1, exp: '피싱 사이트도 무료 HTTPS 인증서를 달 수 있으므로 HTTPS 여부와 별개로 도메인 철자를 꼭 확인해야 합니다.' },
+        '2-3': { q: '긴 키오스크 로그(200줄)를 로컬 AI에 분석시킬 때 가장 좋은 습관은?', opts: ['전체 200줄과 어제 채팅 기록을 한꺼번에 통째로 붙여넣는다', '새 채팅을 열고 파이썬으로 ERROR·WARN 앞뒤 몇 줄만 발췌해 넘긴다', '한글보다 토큰을 많이 쓰도록 띄어쓰기를 잔뜩 넣는다'], ans: 1, exp: '컨텍스트 책상이 넘치거나 가운데 누락(Lost in the Middle)이 생기지 않도록 새 채팅 분리와 오류 주변 줄 발췌가 핵심입니다.' },
+        '2-6': { q: 'AI 환각(지어낸 답)을 줄이기 위한 대책과 Temperature에 대한 설명으로 옳은 것은?', opts: ['Temperature를 0.1로 낮추면 AI가 사실 검증을 수행해 환각이 0%가 된다', '원문 첨부(RAG) + "없으면 확인 불가" 규칙 + 출처 강제 + 사람 대조가 핵심이며, Temperature는 일관성만 조절한다', '유료 모델은 환각이 없으므로 원문 대조가 필요 없다'], ans: 1, exp: 'Temperature는 확률 분포의 변동성(일관성)만 조절할 뿐 사실 여부를 검증하지 않습니다.' },
+        '2-9': { q: '매장 안내문에서 "커피가 너무 써요"(동의어)와 "M-204 가격"(정확한 코드)을 모두 잘 찾으려면?', opts: ['Ctrl+F 키워드 검색만 쓴다', '벡터 의미 검색만 쓴다', '키워드 검색(정확한 코드)과 벡터 검색(문장 의미)을 합친 하이브리드 검색을 쓴다'], ans: 2, exp: '벡터 검색은 동의어에 강하지만 1자리 코드 차이에 약할 수 있어, 키워드+벡터 하이브리드가 실무 정석입니다.' },
+        '3-1': { q: '클라우드 AI의 보안 약관 3개념에 대한 설명으로 옳은 것은?', opts: ['"모델 학습 제외(Opt-out)"를 켜면 서버 로그에 내 입력이 1초도 남지 않는다', '학습 제외(Opt-out)·임시 보존(Retention)·즉시 삭제(ZDR)는 서로 다른 개념이므로 1급 기밀은 로컬/사내 서버만 허용한다', '로컬 AI를 깔면 PC 분실·악성코드·cloud 모델 오사용까지 자동으로 막아준다'], ans: 1, exp: '학습 제외를 켜도 오남용 감시용 임시 보존 기간이 있을 수 있으며, 1급 대외비는 로컬 AI(OLLAMA_NO_CLOUD=1)나 사내 서버가 원칙입니다.' },
+        '3-2': { q: '내 PC GPU VRAM이 12GB일 때 14B Q4_K_M 모델(파일 약 8.7GB)에 32K 긴 문서를 넣으면 느려지는 이유는?', opts: ['파일 크기 외에 긴 대화 기억(KV Cache)과 런타임 메모리가 더해져 VRAM을 초과해 메인 RAM으로 오프로드되기 때문이다', '파일 크기가 12GB보다 작으므로 절대 느려질 수 없다', 'VRAM 용량만 크면 GPU 대역폭과 무관하게 속도가 똑같다'], ans: 0, exp: '필요 VRAM은 모델 가중치 + KV Cache + 런타임 합산이며, 실제 생성 속도는 GPU 메모리 대역폭(GB/s)에 크게 좌우됩니다.' },
+        '3-6': { q: '회사 1급 대외비(거래처 단가·배합비)와 유료 ISO 규격 원문의 AI 입력 원칙으로 옳은 것은?', opts: ['거래처 이름만 [고객A]로 마스킹하면 개인 ChatGPT에 올려도 완벽히 안전하다', '1급은 로컬/사내 서버만 허용(예외 시 보안팀 서면 승인)하며, 유료 ISO 규격 원문도 저작권·약관 확인 전 무단 입력을 피한다', 'ISO 규격은 국제 표준이므로 누구나 무료 AI에 올려 재가공해도 된다'], ans: 1, exp: '마스킹은 보조 수단일 뿐 문맥 역추정 한계가 있으며, ISO 규격은 저작권·온라인 열람 약관이 적용됩니다.' },
+        '4-3': { q: '로컬 MCP 서버에 사내 폴더를 연결하고 Claude·ChatGPT(클라우드 모델)에서 질문했을 때 맞는 설명은?', opts: ['MCP 서버가 내 PC에서 도므로 사내 문서 내용은 외부로 나가지 않는다', 'AI 두뇌가 클라우드 모델이므로 MCP가 읽은 문서 내용이 외부 AI 서버로 전송된다 — 기밀은 LM Studio 등 로컬 모델에만 연결해야 한다', 'SKILL.md에 "외부 전송 금지"라고 적으면 네트워크가 자동으로 차단된다'], ans: 1, exp: '로컬 MCP라도 연결된 AI 모델이 클라우드면 읽은 데이터가 외부로 전송됩니다!' },
+        '4-5': { q: '여러 코딩 에이전트(Orca 등)를 병렬 실행할 때 같은 파일을 덮어써 깨지는 문제를 막는 Git 기능은?', opts: ['git worktree (브랜치별 독립 작업 폴더 분리)', 'git push --force', '무한 재수정 루프 허용'], ans: 0, exp: 'git worktree로 브랜치별 독립 폴더를 열어 주어야 병렬 코딩 에이전트끼리 파일 충돌이 나지 않습니다.' },
+        '4-6': { q: 'Docker로 띄운 n8n에서 내 윈도우 PC에 켜 둔 Ollama에 연결하려 할 때 적어야 할 주소는?', opts: ['http://localhost:11434', 'http://host.docker.internal:11434', 'https://ollama.com/cloud'], ans: 1, exp: 'Docker 컨테이너 안에서 localhost는 n8n 컨테이너 자신을 가리키므로 host.docker.internal 주소를 써야 호스트 PC의 Ollama와 연결됩니다.' },
+        '4-8': { q: '외부 메일 발송 승인 관문(HITL)에서 담당자가 휴가 중이라 승인 시간이 초과되었을 때 올바른 기본 동작은?', opts: ['업무가 밀리지 않게 자동으로 메일을 발송한다', '절대 자동 실행하지 않고 보류(Hold) 상태를 유지한다', '임시보관함 원본을 자동 삭제한다'], ans: 1, exp: '비가역·외부 노출 작업은 타임아웃 시 반드시 보류(Fail-Safe)로 설계해야 대형 사고를 막습니다.' },
+        '5-3': { q: 'VS Code PowerShell에서 .venv 활성화 시 "스크립트를 실행할 수 없으므로..." 빨간 오류가 날 때 해결법은?', opts: ['가상환경을 포기하고 전역 PC에 모든 패키지를 깐다', 'Set-ExecutionPolicy -Scope CurrentUser RemoteSigned 1회 실행 또는 cmd 터미널(activate.bat)을 사용한다', '.venv 폴더를 통째로 GitHub에 올린다'], ans: 1, exp: 'RemoteSigned 허용 또는 Command Prompt(cmd)의 activate.bat을 쓰면 안전하게 가상환경을 켤 수 있습니다.' },
+        '6-6': { q: '개인 학습 웹앱을 GitHub Pages 무료 배포로 올리기 전 체크할 사항으로 틀린 것은?', opts: ['최상위 파일명이 소문자 index.html인지 확인한다', 'JS 수정 시 캐시 혼용을 막기 위해 ?v=날짜 버전을 갱신한다', 'robots noindex 메타 태그를 넣으면 보안 잠금이 되므로 사내 기밀을 올려도 안전하다'], ans: 2, exp: 'noindex는 검색 엔진 수집만 줄일 뿐 보안 잠금이 아닙니다. 주소와 공개 저장소를 알면 누구나 열람할 수 있습니다.' },
+        '7-1': { q: '엑셀 시험 데이터에 빈칸(NaN)과 "미측정" 문자열, 그리고 우연히 수치가 같은 정상 시편 2개가 섞여 있을 때 가장 안전한 처리는?', opts: ['drop_duplicates()로 중복을 지우고 단순 < 12.0 비교로 통과시킨다', '필수 열 확인 후 빈칸은 "확인필요", 문자열은 "형식오류"로 분리하고 중복 의심 행은 삭제 대신 별도 파일로 분리 저장한다', '에러가 나지 않게 빈칸과 문자열을 모두 0으로 덮어쓴다'], ans: 1, exp: '빈칸이 PASS로 통과하거나 정상 시편이 삭제되지 않도록 예외와 중복을 모두 별도로 분리해 사람이 확인해야 합니다.' }
       };
-<!-- ... existing code ... -->
-              '<button type="button" class="pill-btn" onclick="openTerm(\'RAG\')">용어 사전 (56개)</button>' +
-<!-- ... existing code ... -->
-  <script src="./units/ch1.js?v=20261228d"></script>
-  <script src="./units/ch2.js?v=20261228d"></script>
-  <script src="./units/ch3.js?v=20261228d"></script>
-  <script src="./units/ch4.js?v=20261228d"></script>
-  <script src="./units/ch5.js?v=20261228d"></script>
-  <script src="./units/ch6.js?v=20261228d"></script>
-  <script src="./units/ch7.js?v=20261228d"></script>
-  <script src="./units/videos.js?v=20261228d"></script>
-<!-- ... existing code ... -->
+
+      // =======================================================================
+      // 5. APPLICATION STATE & WIKI API
+      // =======================================================================
+      var state = {
+        view: 'home',
+        unitId: null,
+        sbTab: 'curriculum',
+        search: '',
+        toolFilter: 'all',
+        toolExpanded: false,
+        completed: Object.assign({}, readJson('wiki_done_units', {}), readJson('wiki_completed_v2', {})) /* 예전 완료 기록도 이어받기 */,
+        quizPicked: {},
+        labStates: {},
+        openChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true },
+        theme: readJson('wiki_theme_v2', 'dark'),
+        scale: readJson('wiki_scale_v2', 1)
+      };
+
+      var WIKI = {
+        UNITS: {},
+        esc: esc,
+        safeInline: safeInline,
+        showToast: showToast,
+        copyText: copyText,
+        registerUnit: function (id, def) {
+          WIKI.UNITS[id] = def;
+        },
+        getLabState: function (uid) {
+          if (!state.labStates[uid]) {
+            var u = WIKI.UNITS[uid];
+            if (u && typeof u.initialState === 'function') {
+              state.labStates[uid] = u.initialState();
+            } else if (u && u.initialState) {
+              state.labStates[uid] = JSON.parse(JSON.stringify(u.initialState));
+            } else {
+              state.labStates[uid] = {};
+            }
+          }
+          return state.labStates[uid];
+        },
+        renderJumpBar: renderJumpBar,
+        renderHeroSection: renderHeroSection,
+        renderToolDirectory: renderToolDirectory,
+        renderArticleFooter: renderArticleFooter,
+        renderMain: renderMain
+      };
+      window.WIKI = WIKI;
+
+      // =======================================================================
+      // 6. SHARED RENDERERS (HERO · JUMP BAR · TOOLS · YOUTUBE · QUIZ · FOOTER)
+      // =======================================================================
+      function renderJumpBar(cmpLabel) {
+        return '<nav class="jump-bar" aria-label="단원 내 빠른 이동">' +
+          '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-diagram\')">도식</button>' +
+          '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-compare\')">' + esc(cmpLabel || '비교 & 오해') + '</button>' +
+          '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-lab\')">체험하기</button>' +
+          '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-tools\')">추천 도구 · 요약</button>' +
+          '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-videos\')">유튜브 영상</button>' +
+        '</nav>';
+      }
+
+      // 7장 실습별 목표와 연결 단원 (need: 먼저, real: 실제 자료 넣기 전, ref: 막힐 때)
+      var GOALS = {
+        '7-1': { goal: '엑셀 여러 개를 한 파일로 합치고 기준 미달·빈칸 행을 표시한다', need: ['1-1', '5-1', '5-2', '5-3', '5-6'], ref: ['6-5'] },
+        '7-2': { goal: '회의 메모를 결정사항·할 일·미정 표로 환각 없이 정리한다', need: ['2-4', '2-6', '3-6'], real: ['3-1', '3-2', '3-5'], ref: ['2-3', '4-8'] },
+        '7-3': { goal: '내 문서 10개에 질문하면 문서 이름·쪽수 출처와 함께 답이 나온다', need: ['2-6', '2-7', '3-1', '3-2', '3-5', '3-6', '3-7'], ref: ['2-3', '2-8', '2-9', '3-3', '3-4'] },
+        '7-4': { goal: '변경 전후 그림의 차이를 표시하고 비교표 초안을 원본과 대조한다', need: ['2-4', '2-5', '2-6', '3-6', '7-1'], real: ['3-1', '3-2', '3-5'], ref: ['3-7'] },
+        '7-5': { goal: '긴 로그에서 오류 주변 줄만 발췌해 원인 후보 표로 정리한다', need: ['2-3', '2-4', '2-6', '3-6', '4-3', '7-1'], real: ['3-1', '3-2', '3-5'], ref: ['6-5'] },
+        '7-6': { goal: '메일 첨부파일을 중복·덮어쓰기 없이 날짜·발신자 폴더에 저장한다', need: ['3-6', '4-7', '4-8', '7-1'], real: ['3-1', '3-2', '3-5'], ref: ['4-6', '5-7'] },
+        '7-7': { goal: '자동화 1개의 전후 시간(검수 포함)을 실측해 정직한 효과를 계산한다', need: ['4-8'], ref: ['6-7'] }
+      };
+
+      function renderPathRow(label, ids) {
+        if (!ids || !ids.length) return '';
+        return '<p style="margin-top:8px;"><strong>' + label + '</strong></p>' +
+          '<div class="btn-row" style="margin-top:6px;">' + ids.map(function (id) {
+            var l = ALL_LESSONS.find(function (x) { return x.id === id; });
+            return '<button type="button" class="path-btn" style="text-align:left;" onclick="openUnit(\'' + id + '\')">' +
+              id + ' ' + esc(l ? l.title : '') + (state.completed[id] ? ' ✓' : '') + '</button>';
+          }).join('') + '</div>';
+      }
+
+      function renderPathBox(id) {
+        if (id === '7-8') return '';
+        var g = GOALS[id];
+        var html = '';
+        if (g) {
+          html = '<p><strong>완성 목표:</strong> ' + esc(g.goal) + '</p>' +
+            renderPathRow('먼저 볼 단원', g.need) +
+            renderPathRow('실제 업무 자료를 AI에 넣기 전에 볼 단원 (로컬 보안)', g.real) +
+            renderPathRow('막힐 때 볼 단원', g.ref);
+        } else {
+          var need = [], ref = [];
+          Object.keys(GOALS).forEach(function (k) {
+            if (GOALS[k].need.concat(GOALS[k].real || []).indexOf(id) !== -1) need.push(k);
+            else if (GOALS[k].ref.indexOf(id) !== -1) ref.push(k);
+          });
+          html = renderPathRow('이 내용을 꼭 쓰는 7장 실습', need) +
+            renderPathRow('이 내용이 도움이 되는 7장 실습', ref) ||
+            '<p>7장 핵심 실습에 꼭 필수는 아닌 참고 단원입니다. 필요할 때 사전처럼 찾아보세요.</p>';
+        }
+        return '<div class="tip-box path-box" style="margin-top:16px;border-left:3px solid var(--green);">' + html + '</div>';
+      }
+
+      function renderHeroSection(u, headline, sub, heroRows, terms) {
+        var mod = WIKI.UNITS[u.id] || {};
+        var analogyHtml = mod.analogy
+          ? '<div class="analogy-card"><div class="analogy-tag">' + esc(mod.analogy.tag) + '</div><div class="analogy-text">' + safeInline(mod.analogy.text) + '</div></div>'
+          : '';
+        var rowsHtml = (heroRows && heroRows.length)
+          ? '<div class="hero-points">' + heroRows.map(function (r) {
+              return '<div class="hero-pt"><div class="hero-pt-k">' + safeInline(r.k) + '</div><div class="hero-pt-v">' + r.v + '</div></div>';
+            }).join('') + '</div>'
+          : '';
+        var termsHtml = (terms && terms.length)
+          ? '<div class="term-row"><span style="font-size:12px;font-weight:700;color:var(--text-3);">핵심 용어:</span>' +
+            terms.map(function (t) {
+              return '<button type="button" class="term-chip" onclick="openTerm(\'' + esc(t).replace(/'/g, "\\'") + '\')">' + esc(t) + '</button>';
+            }).join('') + '</div>'
+          : '';
+        return '<header class="hero-block">' +
+          '<div class="eyebrow">CHAPTER 0' + u.ch + ' · ' + esc(u.chTitle) + ' · ' + esc(u.id) + (u.mode ? ' · ' + esc(u.mode) : '') + '</div>' +
+          '<h1 class="hero-title">' + headline + '</h1>' +
+          '<p class="hero-sub">' + safeInline(sub) + '</p>' +
+          analogyHtml +
+          rowsHtml +
+          termsHtml +
+          renderPathBox(u.id) +
+        '</header>';
+      }
+
+      function renderToolCard(t) {
+        return '<div class="tool-card">' +
+          '<div class="tool-top">' +
+            '<div><div class="tool-cat">' + esc(t.cat) + '</div><div class="tool-name">' + esc(t.name) + '</div></div>' +
+            '<div class="tool-badges">' + (t.badges || []).map(function (b) { return '<span class="t-badge">' + esc(b) + '</span>'; }).join('') + '</div>' +
+          '</div>' +
+          '<div class="tool-desc">' + safeInline(t.desc) + '</div>' +
+          '<div class="tool-meta">' +
+            (t.when ? '<div><strong style="color:var(--text-1);">언제 쓰나:</strong> ' + safeInline(t.when) + '</div>' : '') +
+            (t.start ? '<div><strong style="color:var(--blue);">시작 방법:</strong> ' + safeInline(t.start) + '</div>' : '') +
+            (t.tip ? '<div><strong style="color:var(--amber);">실무 팁:</strong> ' + safeInline(t.tip) + '</div>' : '') +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderToolDirectory(uid) {
+        var mod = WIKI.UNITS[uid];
+        var list = (mod && mod.tools) ? mod.tools : [];
+        if (!list.length) return '<div class="card-panel"><div class="panel-heading">추천 도구</div><p style="font-size:13.5px;color:var(--text-2);">등록된 도구가 없습니다.</p></div>';
+
+        function isMix(t) {
+          return t.tier === 'mix' || (t.tier !== 'paid' && /무료 플랜|무료 한도|무료 체험|무료 티어|조건부|요금제|유료|주간 한도/.test((t.badges || []).join(' ')));
+        }
+        var freeList = list.filter(function (t) { return t.tier !== 'paid' && !isMix(t); });
+        var mixList = list.filter(isMix);
+        var paidList = list.filter(function (t) { return t.tier === 'paid'; });
+        var f = state.toolFilter;
+
+        var html = '<div class="card-panel">' +
+          '<div class="panel-heading"><span>상황별 추천 도구 (' + list.length + '종)</span><span style="font-size:11.5px;color:var(--text-3);font-weight:600;">요금·한도는 2026-12 기준 · 도입 전 공식 확인</span></div>' +
+          '<div class="tool-filter-row">' +
+            '<button type="button" class="tool-filter-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setToolFilter(\'all\')">전체 (' + list.length + ')</button>' +
+            '<button type="button" class="tool-filter-btn ' + (f === 'free' ? 'active' : '') + '" onclick="setToolFilter(\'free\')">완전 무료 (' + freeList.length + ')</button>' +
+            '<button type="button" class="tool-filter-btn ' + (f === 'mix' ? 'active' : '') + '" onclick="setToolFilter(\'mix\')">무료로 시작 가능 (' + mixList.length + ')</button>' +
+            '<button type="button" class="tool-filter-btn ' + (f === 'paid' ? 'active' : '') + '" onclick="setToolFilter(\'paid\')">유료 · 확장 후보 (' + paidList.length + ')</button>' +
+          '</div>';
+
+        if (f === 'all' && !state.toolExpanded && list.length > 1) {
+          html += '<div class="tool-tier-head"><span style="color:var(--green);">지금 이것 1개만 (입문 1순위)</span><span>선택 피로 방지 기본 보기</span></div>' +
+            '<div class="tool-stack">' + renderToolCard(list[0]) + '</div>' +
+            '<div style="margin-top:12px;"><button type="button" class="pill-btn" style="width:100%;justify-content:center;" onclick="toggleToolExpand()">나머지 ' + (list.length - 1) + '개 도구 더 보기 (무료 시작 ' + mixList.length + ' · 유료 ' + paidList.length + ') ↓</button></div>';
+        } else {
+          if ((f === 'all' || f === 'free') && freeList.length) {
+            html += '<div class="tool-tier-head"><span style="color:var(--green);">완전 무료 · 오픈소스 (' + freeList.length + '종)</span><span>입문 · 로컬 우선</span></div>' +
+              '<div class="tool-stack">' + freeList.map(renderToolCard).join('') + '</div>';
+          }
+          if ((f === 'all' || f === 'mix') && mixList.length) {
+            html += '<div class="tool-tier-head"><span style="color:var(--blue);">무료로 시작 가능 · 더 쓰면 유료 (' + mixList.length + '종)</span><span>한도는 공식 요금표 확인</span></div>' +
+              '<div class="tool-stack">' + mixList.map(renderToolCard).join('') + '</div>';
+          }
+          if ((f === 'all' || f === 'paid') && paidList.length) {
+            html += '<div class="tool-tier-head"><span style="color:var(--amber);">유료 · 확장 후보 (' + paidList.length + '종)</span><span>구독 · 종량제 · 기업 계약</span></div>' +
+              '<div class="tool-stack">' + paidList.map(renderToolCard).join('') + '</div>';
+          }
+          if (f === 'all' && list.length > 1) {
+            html += '<div style="margin-top:12px;"><button type="button" class="pill-btn" style="width:100%;justify-content:center;" onclick="toggleToolExpand()">1순위 도구만 간결하게 접기 ↑</button></div>';
+          }
+        }
+        return html + '</div>';
+      }
+
+      function fmtSec(sec) {
+        var s = Math.max(0, parseInt(sec, 10) || 0);
+        var h = Math.floor(s / 3600);
+        var m = Math.floor((s % 3600) / 60);
+        var r = s % 60;
+        var mm = h > 0 ? String(m).padStart(2, '0') : String(m);
+        var ss = String(r).padStart(2, '0');
+        return (h > 0 ? h + ':' : '') + mm + ':' + ss;
+      }
+
+      function renderYouTubeSection(uid) {
+        var mod = WIKI.UNITS[uid];
+        var vids = (mod && mod.videos) ? mod.videos : [];
+        if (!vids.length) return '';
+        return '<section id="sec-videos" class="section-block">' +
+          '<div class="eyebrow">RECOMMENDED VIDEOS · 원제목 유지 · 구간 바로 재생</div>' +
+          '<h2 class="sec-title">함께 보면 이해가 빨라지는 추천 유튜브 영상</h2>' +
+          '<div class="yt-grid">' +
+            vids.map(function (v) {
+              var url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + (v.start ? '&t=' + v.start + 's' : '');
+              var rangeTag = (v.start != null || v.end != null)
+                ? (v.start ? fmtSec(v.start) : '0:00') + ' ~ ' + (v.end ? fmtSec(v.end) : '끝')
+                : '';
+              var lvCol = v.level === '대표' ? 'var(--green)' : (v.level === '심화' ? 'var(--amber)' : 'var(--blue)');
+              return '<a class="yt-card" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
+                '<div class="yt-meta">' +
+                  (v.level ? '<span style="color:' + lvCol + ';">[' + esc(v.level) + ']</span>' : '') +
+                  '<span style="color:var(--text-3);">' + esc(v.ch || 'YouTube') + '</span>' +
+                  (rangeTag ? '<span class="t-badge">볼 구간 ' + esc(rangeTag) + '</span>' : '') +
+                  (v.lang === 'en' ? '<span class="t-badge" style="color:var(--amber);">영어 영상</span>' : '') +
+                '</div>' +
+                '<div class="yt-title">' + esc(v.title) + '</div>' +
+                (v.note ? '<div class="yt-note">' + esc(v.note) + '</div>' : '') +
+                '<div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:auto;">유튜브에서 바로 보기 ↗</div>' +
+              '</a>';
+            }).join('') +
+          '</div>' +
+        '</section>';
+      }
+
+      function renderQuizSection(uid) {
+        var q = QUIZZES[uid];
+        if (!q) return '';
+        var picked = state.quizPicked[uid];
+        return '<section class="quiz-card">' +
+          '<div class="eyebrow" style="margin-bottom:4px;">QUICK CHECK · 상황 판단 확인 문제</div>' +
+          '<div style="font-size:15.5px;font-weight:700;line-height:1.5;">' + esc(q.q) + '</div>' +
+          '<div class="quiz-opts">' +
+            q.opts.map(function (opt, idx) {
+              var cls = 'quiz-opt';
+              if (picked != null) {
+                if (idx === q.ans) cls += ' correct';
+                else if (idx === picked) cls += ' wrong';
+              }
+              return '<button type="button" class="' + cls + '" onclick="answerQuiz(\'' + uid + '\',' + idx + ')">' + (idx + 1) + '. ' + esc(opt) + '</button>';
+            }).join('') +
+          '</div>' +
+          (picked != null
+            ? '<div class="tip-box" style="margin-top:12px;border-left:3px solid ' + (picked === q.ans ? 'var(--green)' : 'var(--amber)') + ';"><strong>' + (picked === q.ans ? '정답입니다! ' : '다시 확인해 보세요! ') + '</strong>' + esc(q.exp) + '</div>'
+            : '') +
+        '</section>';
+      }
+
+      function renderArticleFooter(u) {
+        var idx = ALL_LESSONS.findIndex(function (x) { return x.id === u.id; });
+        var prev = idx > 0 ? ALL_LESSONS[idx - 1] : null;
+        var next = idx >= 0 && idx < ALL_LESSONS.length - 1 ? ALL_LESSONS[idx + 1] : null;
+        var isDone = !!state.completed[u.id];
+        return renderYouTubeSection(u.id) +
+          renderQuizSection(u.id) +
+          '<footer class="article-footer">' +
+            '<div class="btn-row">' +
+              (prev ? '<button type="button" class="pill-btn" onclick="openUnit(\'' + prev.id + '\')">← ' + esc(prev.id) + ' ' + esc(prev.title) + '</button>' : '<button type="button" class="pill-btn" onclick="openHome()">← 홈으로</button>') +
+            '</div>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="pill-btn ' + (isDone ? '' : 'primary') + '" style="' + (isDone ? 'border-color:var(--green);color:var(--green);' : '') + '" onclick="toggleComplete(\'' + u.id + '\')">' + (isDone ? '✓ 학습 완료됨 (해제)' : '이 단원 완료 표시') + '</button>' +
+              (next ? '<button type="button" class="pill-btn primary" onclick="openUnit(\'' + next.id + '\')">다음: ' + esc(next.id) + ' ' + esc(next.title) + ' →</button>' : '<button type="button" class="pill-btn primary" onclick="openHome()">전체 목차로 →</button>') +
+            '</div>' +
+          '</footer>';
+      }
+
+      // =======================================================================
+      // 7. HOME VIEW & FALLBACK UNIT VIEW
+      // =======================================================================
+      function renderHome() {
+        var loadedCnt = ALL_LESSONS.filter(function (l) { return !!WIKI.UNITS[l.id]; }).length;
+        var doneCnt = ALL_LESSONS.filter(function (l) { return !!state.completed[l.id]; }).length;
+        var glossCnt = Object.keys(GLOSSARY).length;
+
+        return '<section class="hero-block">' +
+          '<div class="eyebrow">PERSONAL IT · AI ENCYCLOPEDIA · 7 CHAPTERS · 57 UNITS · 2026-12 EDITION</div>' +
+          '<h1 class="hero-title">기밀은 내 PC 안에서 지키고,<br/>반복 업무는 파이썬과 AI에 맡기는 실전 백과사전</h1>' +
+          '<p class="hero-sub">1~6장은 쉬운 카페·택배 예시로 IT·AI·로컬·에이전트·개발 도구의 핵심 원리를 익히고, 7장은 실제 업무에 바로 이어지는 엑셀·문서·도면·로그·Outlook 통합 자동화 시스템(<code>run_all.py</code>)을 직접 완성합니다.</p>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="pill-btn primary" onclick="openUnit(\'7-1\')">추천 1순위: 7-1 엑셀 자동 정리부터 시작 →</button>' +
+            '<button type="button" class="pill-btn" onclick="openUnit(\'1-1\')">1-1 기초부터 차근차근 보기</button>' +
+            '<button type="button" class="pill-btn" onclick="openTerm(\'RAG\')">용어 사전 (' + glossCnt + '개)</button>' +
+          '</div>' +
+          (loadedCnt < ALL_LESSONS.length
+            ? '<div class="tip-box" style="margin-top:16px;border-left:3px solid var(--amber);"><strong>모듈 로드 안내:</strong> 현재 브라우저에서 ' + loadedCnt + ' / ' + ALL_LESSONS.length + '개 단원 모듈이 로드되었습니다. (단독 HTML 미리보기 환경에서는 외부 <code>units/ch1.js~ch7.js</code> 파일이 함께 열리지 않을 수 있으며, GitHub Pages 또는 로컬 폴더에 <code>index.html</code>과 <code>units/</code> 폴더를 함께 두면 57개 단원 전체가 정상 표시됩니다.)</div>'
+            : '<div class="tip-box" style="margin-top:16px;border-left:3px solid var(--green);"><strong>전체 모듈 로드 완료:</strong> 7개 챕터 · 57개 단원 · 용어 사전 ' + glossCnt + '개 · 학습 완료 ' + doneCnt + ' / 57</div>') +
+        '</section>' +
+
+        '<section class="section-block">' +
+          '<div class="eyebrow">4-STAGE SELF-STUDY PATH · 내 목표에 맞는 추천 학습 경로</div>' +
+          '<h2 class="sec-title">처음이시라면 아래 4가지 코스 중 하나를 골라 바로 시작하세요</h2>' +
+          '<div class="home-grid">' +
+            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 1 · 문서·요약 입문</div><div style="font-size:15.5px;font-weight:800;">회의록 · 보고서 초안</div><div style="font-size:13px;color:var(--text-2);">프롬프트 10선 → 환각 방지 → 3칸 회의록 초안 완성</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'2-4\')">2-4</button><button type="button" class="path-btn" onclick="openUnit(\'2-6\')">2-6</button><button type="button" class="path-btn" onclick="openUnit(\'7-2\')">7-2</button></div></div>' +
+            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 2 · PC 자동화</div><div style="font-size:15.5px;font-weight:800;">파이썬 엑셀 · 통합 실행</div><div style="font-size:13px;color:var(--text-2);">VS Code → 터미널 → 가상환경 → 엑셀 판정 → run_all.py</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'5-1\')">5-1</button><button type="button" class="path-btn" onclick="openUnit(\'5-3\')">5-3</button><button type="button" class="path-btn" onclick="openUnit(\'7-1\')">7-1</button><button type="button" class="path-btn" onclick="openUnit(\'7-8\')">7-8</button></div></div>' +
+            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 3 · 사내 기밀 로컬 AI</div><div style="font-size:15.5px;font-weight:800;">오프라인 로컬 AI · RAG</div><div style="font-size:13px;color:var(--text-2);">VRAM 계산 → Ollama/LM Studio → 보안 → 로컬 문서 RAG</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'3-1\')">3-1</button><button type="button" class="path-btn" onclick="openUnit(\'3-5\')">3-5</button><button type="button" class="path-btn" onclick="openUnit(\'3-6\')">3-6</button><button type="button" class="path-btn" onclick="openUnit(\'7-3\')">7-3</button></div></div>' +
+            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 4 · 에이전트 · AI 사무소</div><div style="font-size:15.5px;font-weight:800;">MCP · 멀티 에이전트 · 자동화</div><div style="font-size:13px;color:var(--text-2);">내 MCP 제작 → AI 사무소 → 작업 스케줄러/n8n → HITL</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'4-3\')">4-3</button><button type="button" class="path-btn" onclick="openUnit(\'4-4\')">4-4</button><button type="button" class="path-btn" onclick="openUnit(\'4-5\')">4-5</button><button type="button" class="path-btn" onclick="openUnit(\'4-6\')">4-6</button></div></div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="section-block">' +
+          '<div class="eyebrow">3-SECOND SECURITY CHECK · 자료 입력 전 3초 보안 판단표</div>' +
+          '<div class="card-panel">' +
+            '<table class="cmp-table">' +
+              '<thead><tr><th>자료 등급</th><th>예시</th><th>허용 AI 환경</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong style="color:var(--red);">1급 대외비</strong></td><td>거래처 단가, 배합비, 도면, 고객·직원 개인정보</td><td><strong>내 PC 로컬 AI (<code>OLLAMA_NO_CLOUD=1</code>) 또는 사내 서버만</strong> (예외 시 보안팀 서면 승인)</td></tr>' +
+                '<tr><td><strong style="color:var(--amber);">2급 사내 한정</strong></td><td>장애 로그, 일반 회의 메모</td><td>이름·이메일 마스킹 후 회사 정책 허용 환경 사용</td></tr>' +
+                '<tr><td><strong style="color:var(--green);">3급 공개 자료</strong></td><td>공개 안내문, 파이썬 문법, 가상 연습 자료</td><td>일반 클라우드 AI 활용 가능 (학습 제외 권장 · 유료 ISO 규격 원문 제외)</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="section-block">' +
+          '<div class="eyebrow">ALL 7 CHAPTERS · 전체 57개 단원 바로가기</div>' +
+          '<h2 class="sec-title">챕터별 학습 지도</h2>' +
+          '<div class="home-ch-grid">' +
+            CURRICULUM.map(function (c) {
+              var chDone = c.lessons.filter(function (l) { return !!state.completed[l.id]; }).length;
+              return '<button type="button" class="ch-card" onclick="openUnit(\'' + c.lessons[0].id + '\')">' +
+                '<div style="display:flex;justify-content:space-between;width:100%;align-items:center;">' +
+                  '<span class="eyebrow" style="margin:0;">CHAPTER 0' + c.ch + '</span>' +
+                  '<span class="t-badge">' + chDone + ' / ' + c.lessons.length + ' 완료</span>' +
+                '</div>' +
+                '<div style="font-size:17px;font-weight:800;color:var(--text-1);">' + esc(c.title) + '</div>' +
+                '<div style="font-size:13px;color:var(--text-2);line-height:1.55;">' + esc(c.desc) + '</div>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+        '</section>';
+      }
+
+      // 용어 전용 화면: 보던 단원(returnTo)을 기억했다가 버튼으로 되돌아간다
+      function readReturnTo() {
+        try { return JSON.parse(sessionStorage.getItem('wiki_return_to')) || null; } catch (e) { return null; }
+      }
+      function saveReturnTo(val) {
+        state.returnTo = val;
+        try { sessionStorage.setItem('wiki_return_to', JSON.stringify(val)); } catch (e) {}
+      }
+      function termButton(k) {
+        return '<button type="button" class="term-chip" onclick="openTerm(\'' + esc(k).replace(/'/g, "\\'") + '\')">' + esc(k) + '</button>';
+      }
+      function renderTerm(name) {
+        var g = GLOSSARY[name];
+        var back = state.returnTo && ALL_LESSONS.find(function (x) { return x.id === state.returnTo.uid; });
+        var backBtn = '<button type="button" class="pill-btn primary" onclick="backFromTerm()">← ' +
+          (back ? esc(back.id + ' ' + back.title) + ' 단원으로 돌아가기' : '홈으로 가기') + '</button>';
+        var units = ((g.use || '').match(/\d-\d+/g) || []).filter(function (id, i, arr) {
+          return arr.indexOf(id) === i && ALL_LESSONS.some(function (x) { return x.id === id; });
+        });
+        var rel = (g.rel || []).filter(function (r) { return !!GLOSSARY[r]; });
+        return '<div class="btn-row" style="margin-bottom:18px;">' + backBtn + '</div>' +
+          '<header class="hero-block">' +
+            '<div class="eyebrow">GLOSSARY · 용어 사전</div>' +
+            '<h1 class="hero-title">' + esc(name) + '</h1>' +
+            '<div class="tip-box" style="border-left:3px solid var(--blue);"><strong>한 줄 정리:</strong> ' + safeInline(g.short) + '</div>' +
+          '</header>' +
+          '<section class="card-panel" style="margin-top:16px;"><div class="panel-heading">쉽게 풀어 보기</div><p style="font-size:15px;line-height:1.75;">' + safeInline(g.desc) + '</p></section>' +
+          (g.analogy ? '<div class="analogy-card" style="margin-top:16px;"><div class="analogy-tag">생활 비유</div><div class="analogy-text">' + safeInline(g.analogy) + '</div></div>' : '') +
+          (g.use ? '<section class="card-panel" style="margin-top:16px;"><div class="panel-heading">어디에 쓰나</div><p style="font-size:14.5px;line-height:1.7;">' + safeInline(g.use) + '</p>' +
+            (units.length ? '<div class="btn-row" style="margin-top:10px;">' + units.map(function (id) {
+              var l = ALL_LESSONS.find(function (x) { return x.id === id; });
+              return '<button type="button" class="path-btn" style="text-align:left;" onclick="openUnit(\'' + id + '\')">' + id + ' ' + esc(l.title) + '</button>';
+            }).join('') + '</div>' : '') + '</section>' : '') +
+          (rel.length ? '<section class="card-panel" style="margin-top:16px;"><div class="panel-heading">함께 보면 좋은 용어</div><div class="btn-row">' + rel.map(termButton).join('') + '</div></section>' : '') +
+          '<footer class="article-footer"><div class="btn-row">' + backBtn + '</div></footer>';
+      }
+
+      function renderUnitFallback(u) {
+        return '<section class="hero-block">' +
+          '<div class="eyebrow">CHAPTER 0' + u.ch + ' · ' + esc(u.chTitle) + ' · ' + esc(u.id) + '</div>' +
+          '<h1 class="hero-title">' + esc(u.title) + '</h1>' +
+          '<div class="tip-box" style="border-left:3px solid var(--amber);">' +
+            '<strong>단원 모듈(<code>units/ch' + u.ch + '.js</code>)이 아직 로드되지 않았습니다.</strong><br/>' +
+            'GitHub 저장소나 로컬 폴더에 <code>index.html</code>과 같은 위치의 <code>units/ch' + u.ch + '.js</code> 파일이 업로드되어 있는지 확인한 뒤 강력 새로고침(<code>Ctrl + Shift + R</code>)해 주세요.' +
+          '</div>' +
+        '</section>' + renderArticleFooter(u);
+      }
+
+      // =======================================================================
+      // 8. SIDEBAR & MAIN RENDER LOOP
+      // =======================================================================
+      function renderSidebar() {
+        var glossKeys = Object.keys(GLOSSARY);
+        var glossTab = document.getElementById('sbTabGloss');
+        if (glossTab) glossTab.textContent = '용어 사전 (' + glossKeys.length + ')';
+
+        var doneCnt = ALL_LESSONS.filter(function (l) { return !!state.completed[l.id]; }).length;
+        var pct = Math.round((doneCnt / ALL_LESSONS.length) * 100);
+        var pTxt = document.getElementById('sbProgText');
+        var pFill = document.getElementById('sbProgFill');
+        if (pTxt) pTxt.textContent = doneCnt + ' / ' + ALL_LESSONS.length + ' (' + pct + '%)';
+        if (pFill) pFill.style.width = pct + '%';
+
+        var box = document.getElementById('sbScroll');
+        if (!box) return;
+        var q = (state.search || '').trim().toLowerCase();
+
+        if (state.sbTab === 'glossary') {
+          var matched = glossKeys.filter(function (k) {
+            if (!q) return true;
+            var g = GLOSSARY[k];
+            return k.toLowerCase().indexOf(q) !== -1 || (g.short || '').toLowerCase().indexOf(q) !== -1 || (g.desc || '').toLowerCase().indexOf(q) !== -1;
+          });
+          if (!matched.length) {
+            box.innerHTML = '<div style="padding:18px;font-size:13px;color:var(--text-3);">검색 결과가 없습니다.</div>';
+            return;
+          }
+          box.innerHTML = matched.map(function (k) {
+            return '<button type="button" class="sb-gloss-item' + (state.view === 'term' && state.termName === k ? ' active' : '') + '" onclick="openTerm(\'' + esc(k).replace(/'/g, "\\'") + '\')">' +
+              '<span class="sb-gloss-name">' + esc(k) + '</span>' +
+              '<span class="sb-gloss-short">' + esc(GLOSSARY[k].short) + '</span>' +
+            '</button>';
+          }).join('');
+          return;
+        }
+
+        var html = CURRICULUM.map(function (c) {
+          var lessons = c.lessons.filter(function (l) {
+            if (!q) return true;
+            return l.id.toLowerCase().indexOf(q) !== -1 || l.title.toLowerCase().indexOf(q) !== -1 || c.title.toLowerCase().indexOf(q) !== -1;
+          });
+          if (q && !lessons.length) return '';
+          var isOpen = q ? true : !!state.openChapters[c.ch];
+          return '<div class="sb-ch">' +
+            '<button type="button" class="sb-ch-head" onclick="toggleChapter(' + c.ch + ')">' +
+              '<span><span class="sb-ch-num">CH0' + c.ch + '</span>' + esc(c.title) + '</span>' +
+              '<span style="font-size:11px;color:var(--text-3);">' + (isOpen ? '▾' : '▸') + '</span>' +
+            '</button>' +
+            (isOpen
+              ? '<div class="sb-lessons">' + lessons.map(function (l) {
+                  var active = state.view === 'unit' && state.unitId === l.id;
+                  var done = !!state.completed[l.id];
+                  return '<button type="button" class="sb-item ' + (active ? 'active' : '') + '" onclick="openUnit(\'' + l.id + '\')">' +
+                    '<span style="display:flex;align-items:baseline;min-width:0;"><span class="sb-item-id">' + esc(l.id) + '</span><span style="overflow:hidden;text-overflow:ellipsis;">' + esc(l.title) + '</span></span>' +
+                    (done ? '<span class="sb-done-dot" title="완료"></span>' : '') +
+                  '</button>';
+                }).join('') + '</div>'
+              : '') +
+          '</div>';
+        }).join('');
+
+        box.innerHTML = html || '<div style="padding:18px;font-size:13px;color:var(--text-3);">검색 결과가 없습니다.</div>';
+      }
+
+      function renderMain() {
+        var el = document.getElementById('mainContent');
+        if (!el) return;
+        try {
+          if (state.view === 'unit' && state.unitId) {
+            var u = ALL_LESSONS.find(function (x) { return x.id === state.unitId; });
+            if (!u) {
+              state.view = 'home';
+              el.innerHTML = renderHome();
+            } else {
+              var mod = WIKI.UNITS[u.id];
+              var rawHtml = (mod && typeof mod.render === 'function')
+                ? mod.render(u, WIKI)
+                : renderUnitFallback(u);
+              el.innerHTML = formatInlineBackticks(rawHtml);
+            }
+          } else if (state.view === 'term' && GLOSSARY[state.termName]) {
+            el.innerHTML = renderTerm(state.termName);
+          } else {
+            el.innerHTML = renderHome();
+          }
+        } catch (err) {
+          el.innerHTML = '<div class="tip-box" style="border-left:3px solid var(--red);"><strong>화면 렌더링 중 오류가 발생했습니다:</strong><br/>' + esc(err && err.message ? err.message : String(err)) + '</div>';
+        }
+        renderSidebar();
+      }
+
+      // =======================================================================
+      // 9. NAVIGATION, MODALS & GLOBAL HANDLERS
+      // =======================================================================
+      function applyRouteFromHash() {
+        var h = (location.hash || '').replace(/^#/, '');
+        try { h = decodeURIComponent(h); } catch (e) {}
+        if (h.indexOf('term/') === 0 && Object.prototype.hasOwnProperty.call(GLOSSARY, h.slice(5))) {
+          state.view = 'term';
+          state.termName = h.slice(5);
+          state.returnTo = state.returnTo || readReturnTo();
+          renderMain();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+        if (h.indexOf('unit/') === 0) {
+          var uid = h.slice(5);
+          if (ALL_LESSONS.some(function (x) { return x.id === uid; })) {
+            // 용어 화면에서 보던 단원으로 돌아온 경우: 읽던 위치와 도구 목록 상태를 그대로 유지
+            var resume = state.view === 'term' && state.returnTo && state.returnTo.uid === uid ? state.returnTo : null;
+            state.view = 'unit';
+            state.unitId = uid;
+            if (!resume) {
+              state.toolFilter = 'all';
+              state.toolExpanded = false;
+            }
+            renderMain();
+            window.scrollTo({ top: resume ? resume.y : 0, behavior: 'instant' });
+            return;
+          }
+        }
+        state.view = 'home';
+        state.unitId = null;
+        renderMain();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      window.openHome = function () {
+        toggleSidebar(false);
+        if (location.hash) {
+          location.hash = '';
+        } else {
+          state.view = 'home';
+          state.unitId = null;
+          renderMain();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      };
+
+      window.openUnit = function (uid) {
+        toggleSidebar(false);
+        var targetHash = '#unit/' + encodeURIComponent(uid);
+        if (location.hash !== targetHash) {
+          location.hash = targetHash;
+        } else {
+          state.view = 'unit';
+          state.unitId = uid;
+          state.toolFilter = 'all';
+          state.toolExpanded = false;
+          renderMain();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      };
+
+      window.jumpTo = function (id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      window.wikiAct = function (uid, action) {
+        var mod = WIKI.UNITS[uid];
+        if (!mod || !mod.handlers || typeof mod.handlers[action] !== 'function') return;
+        var args = Array.prototype.slice.call(arguments, 2);
+        var labState = WIKI.getLabState(uid);
+        mod.handlers[action].apply(null, [labState, WIKI].concat(args));
+      };
+
+      window.openNodePopup = function (uid, idx) {
+        var mod = WIKI.UNITS[uid];
+        var item = mod && mod.popups && mod.popups[idx];
+        if (!item) return;
+        document.getElementById('modalStep').textContent = item.step || '';
+        document.getElementById('modalTitle').textContent = item.title || '';
+        document.getElementById('modalDesc').innerHTML = safeInline(item.desc || '');
+        document.getElementById('modalEx').innerHTML = '<strong>이해 포인트:</strong> ' + safeInline(item.ex || '');
+        document.getElementById('modalRel').innerHTML = '';
+        showModal();
+      };
+
+      window.openTerm = function (name) {
+        if (!Object.prototype.hasOwnProperty.call(GLOSSARY, name)) {
+          showToast('"' + name + '" 용어 정보를 찾지 못했습니다.');
+          return;
+        }
+        toggleSidebar(false);
+        if (state.view === 'unit') saveReturnTo({ uid: state.unitId, y: window.scrollY });
+        else if (state.view === 'home') saveReturnTo(null);
+        location.hash = '#term/' + encodeURIComponent(name);
+      };
+
+      window.backFromTerm = function () {
+        if (state.returnTo) openUnit(state.returnTo.uid);
+        else openHome();
+      };
+
+      // 팝업을 열 때 방문 기록을 1칸 쌓아, 뒤로가기를 누르면 단원 이동 대신 팝업만 닫히게 한다
+      function isModalOpen() {
+        return document.getElementById('modalBackdrop').classList.contains('open');
+      }
+      function hideModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+      function showModal() {
+        if (isModalOpen()) return;
+        document.getElementById('modalBackdrop').classList.add('open');
+        if (!(history.state && history.state.wikiModal)) {
+          try { history.pushState({ wikiModal: true }, ''); } catch (e) {}
+        }
+      }
+      window.closeModal = function () {
+        if (!isModalOpen()) return;
+        hideModal();
+        if (history.state && history.state.wikiModal) history.back();
+      };
+
+      window.setToolFilter = function (f) {
+        state.toolFilter = f;
+        state.toolExpanded = true;
+        renderMain();
+      };
+
+      window.toggleToolExpand = function () {
+        state.toolExpanded = !state.toolExpanded;
+        renderMain();
+      };
+
+      window.answerQuiz = function (uid, idx) {
+        state.quizPicked[uid] = idx;
+        renderMain();
+      };
+
+      window.toggleComplete = function (uid) {
+        state.completed[uid] = !state.completed[uid];
+        writeJson('wiki_completed_v2', state.completed);
+        showToast(state.completed[uid] ? uid + ' 단원을 완료했습니다!' : uid + ' 단원 완료 표시를 해제했습니다.');
+        renderMain();
+      };
+
+      window.toggleChapter = function (ch) {
+        state.openChapters[ch] = !state.openChapters[ch];
+        renderSidebar();
+      };
+
+      window.setSbTab = function (tab) {
+        state.sbTab = tab;
+        document.getElementById('sbTabCur').classList.toggle('active', tab === 'curriculum');
+        document.getElementById('sbTabGloss').classList.toggle('active', tab === 'glossary');
+        renderSidebar();
+      };
+
+      window.onSearchInput = function (val) {
+        state.search = val;
+        renderSidebar();
+      };
+
+      window.toggleSidebar = function (force) {
+        var sb = document.getElementById('sidebar');
+        var bd = document.getElementById('sbBackdrop');
+        if (!sb || !bd) return;
+        var next = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+        sb.classList.toggle('open', next);
+        bd.classList.toggle('open', next);
+      };
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        var btn = document.getElementById('themeBtn');
+        if (btn) btn.textContent = state.theme === 'dark' ? '라이트' : '다크';
+      }
+
+      window.toggleTheme = function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        writeJson('wiki_theme_v2', state.theme);
+        applyTheme();
+      };
+
+      function applyScale() {
+        document.documentElement.style.setProperty('--scale', String(state.scale));
+      }
+
+      window.setFontScale = function (delta) {
+        state.scale = Math.max(0.84, Math.min(1.24, Math.round((state.scale + delta) * 100) / 100));
+        writeJson('wiki_scale_v2', state.scale);
+        applyScale();
+        showToast('글자 크기: ' + Math.round(state.scale * 100) + '%');
+      };
+
+      window.addEventListener('popstate', hideModal);
+      window.addEventListener('hashchange', applyRouteFromHash);
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      applyTheme();
+      applyScale();
+
+      // 외부 챕터 모듈 스크립트 로드가 모두 끝난 시점에 최초 화면 렌더링
+      window.addEventListener('DOMContentLoaded', applyRouteFromHash);
+    })();
+  </script>
+
+  <!-- CHAPTER MODULES & YOUTUBE VIDEO OVERRIDE (v=20261228f) -->
+  <script src="./units/ch1.js?v=20261229a"></script>
+  <script src="./units/ch2.js?v=20261229a"></script>
+  <script src="./units/ch3.js?v=20261229a"></script>
+  <script src="./units/ch4.js?v=20261229a"></script>
+  <script src="./units/ch5.js?v=20261229a"></script>
+  <script src="./units/ch6.js?v=20261229a"></script>
+  <script src="./units/ch7.js?v=20261229a"></script>
+  <script src="./units/videos.js?v=20261229a"></script>
+</body>
+</html>

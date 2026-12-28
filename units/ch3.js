@@ -407,6 +407,158 @@
   });
 
   // ===========================================================================
+  // UNIT 3-3: 오픈소스·오픈웨이트 모델 생태계 (2026-12 기준 Qwen 3.x/4 · Gemma 4 · Llama · DeepSeek)
+  // ===========================================================================
+  var MODEL_MATRIX_3_3 = {
+    v8: {
+      label: '8 GB VRAM (입문 · 경량 PC)',
+      text: 'Qwen 3.5~3.8 (소형 4B~8B) · Gemma 4 (소형)',
+      code: 'Qwen 3.5~3.8 Coder 소형',
+      vision: 'Gemma 4 / Qwen VL 소형 (Ollama Library vision 배지 확인)',
+      license: 'Apache 2.0 중심 — 상업·사내 이용에 비교적 자유로우나 모델 카드 원문 재확인 필수',
+      note: '빠른 한국어 요약·분류·가벼운 로컬 RAG(7-3)에 알맞습니다.'
+    },
+    v16: {
+      label: '12 ~ 16 GB VRAM (실무 표준)',
+      text: 'Qwen 3.5~3.8 (중형 14B급) · Gemma 4 (중형)',
+      code: 'Qwen 3.5~3.8 Coder 14B급',
+      vision: 'Qwen VL / Gemma 4 Vision 중형',
+      license: 'Apache 2.0 중심 — 14B Q4_K_M 기준 가중치 약 8.7GB(총 약 11GB 필요)',
+      note: '한국어 보고서 초안(7-2), 로그 요약(7-5), 코드 보조까지 균형이 가장 좋은 구간입니다.'
+    },
+    v24: {
+      label: '24 ~ 32 GB VRAM (고성능 개인 · Mac 32GB)',
+      text: 'Qwen 3.8 (27B~32B급) · Qwen 4 MoE 계열 · Gemma 4 (대형)',
+      code: 'Qwen 3.8 / 4 Coder 중대형',
+      vision: 'Qwen VL 대형 (확대 도면·표 분석에 유리)',
+      license: 'Apache 2.0 중심 (※ 32GB Mac에서 48GB급 대형 MoE는 3-2 SSD 오프로딩 참고)',
+      note: '복잡한 다단계 추론, 로컬 멀티 에이전트(4-5), 표 분석 품질이 크게 올라갑니다.'
+    },
+    v48: {
+      label: '48 ~ 64 GB+ VRAM (팀 공용 사내 서버)',
+      text: 'Qwen 3.x/4 대형 · Llama 3.3/4 대형 · DeepSeek 계열',
+      code: 'Qwen / DeepSeek 대형 코딩·추론 모델',
+      vision: '대형 멀티모달 VLM + Docling 전처리 병행',
+      license: 'Llama는 커스텀 약관(월간 활성 사용자 상한 등), Qwen·DeepSeek은 모델별 MIT/Apache 2.0 확인 필수',
+      note: '3-8 사내 서버(vLLM · Open WebUI)로 팀원 여러 명이 동시 접속해 쓰기에 적합합니다.'
+    }
+  };
+
+  W.registerUnit('3-3', {
+    analogy: {
+      tag: '3-3 역할 비유 · 재료·조리법까지 다 공개한 "완전 오픈소스" vs 완성된 소스 통만 무료 공개한 "오픈웨이트"',
+      text: '무료로 내려받아 내 PC에서 돌릴 수 있다고 모두 같은 "오픈소스"가 아닙니다. 학습 데이터·코드까지 공개한 완전 오픈소스와 가중치 파일만 공개한 오픈웨이트의 차이를 알고, 사내 도입 전 라이선스를 확인해야 합니다.'
+    },
+    videos: [
+      { id: 'hVGziS-JFs8', title: '오픈 웨이트 vs 오픈소스 AI: 무료 다운로드가 진짜 오픈소스가 아닌 이유', ch: '네오바이트 AI · 4분' },
+      { id: 'q7cqgL3LlAM', title: '고작 27B로 이정도나 된다고? 로컬 AI 리뷰 (QWEN 3.8 27B)', ch: '소울시커 Soul Seeker · 7분' }
+    ],
+    popups: [
+      { step: '개념 1 · 정확한 용어', title: '오픈소스(Open Source) vs 오픈웨이트(Open Weights)', desc: '대부분의 인기 로컬 모델(Qwen, Gemma, Llama 등)은 학습 데이터와 전체 학습 코드 대신 <strong>학습이 끝난 가중치 파일(Weights)만 공개한 "오픈웨이트"</strong> 모델입니다.', ex: '케이크 비유: 밀가루 출처·오븐 레시피 전체 공개(오픈소스)가 아니라, 완성된 맛있는 소스 통(가중치)을 자유롭게 쓰게 나눠 주는 방식입니다.' },
+      { step: '개념 2 · 라이선스 3대 유형', title: 'Apache 2.0 · MIT vs 커스텀 약관 vs 비상업(NC)', desc: '<strong>Apache 2.0 / MIT</strong>는 사내·상업 이용에 가장 자유롭습니다. 반면 <strong>Llama 계열</strong>은 커스텀 라이선스(대규모 서비스 상한 등), 일부 연구용 모델은 <strong>비상업(CC-BY-NC)</strong> 제한이 걸려 있으므로 회사 업무 전 라이선스 파일을 꼭 읽으세요.', ex: '실무 체크: Hugging Face 모델 페이지 오른쪽 상단 `License` 배지를 클릭해 원문 조건을 1분만 확인하세요.' },
+      { step: '개념 3 · 2026-12 모델 세대 지도', title: 'Dense(밀집) 모델 vs MoE(혼합 전문가) 모델', desc: '일반 Dense 모델은 질문마다 파라미터 전체를 쓰지만, <strong>Qwen 4 MoE · DeepSeek 같은 MoE 모델</strong>은 관련 전문가 모듈 일부만 활성화해 속도·메모리 효율을 높입니다.', ex: '수명 주의: 모델 세대는 몇 달마다 바뀌므로 특정 단일 모델명을 암기하지 말고 VRAM 체급별 공식 라이브러리(Ollama · Hugging Face)에서 최신판을 고르세요.' },
+      { step: '개념 4 · 모델 ≠ 실행 도구', title: '모델(Qwen·Gemma)과 추론 엔진(Ollama·LM Studio) 구분', desc: 'Qwen 4나 Gemma 4는 답을 만드는 <strong>AI 모델(두뇌)</strong>이고, Ollama·LM Studio·vLLM·Magnitude는 그 모델을 불러와 실행하는 <strong>추론 엔진(플레이어)</strong>입니다.', ex: '주의: 실행 도구(Ollama)가 MIT 오픈소스여도 그 위에 올려 쓰는 개별 모델의 라이선스는 별도입니다!' }
+    ],
+    tools: [
+      mkTool('오픈웨이트 모델 공식 라이브러리', 'Ollama Library (`ollama.com/library`)', ['입문 1순위', '완전 무료', '웹 조회'],
+        '내 VRAM 체급에 맞는 최신 오픈웨이트 모델과 `vision`(이미지)·`tools`(함수 호출)·`thinking`(추론) 지원 배지를 한눈에 확인합니다.',
+        '3-5에서 Ollama로 내려받을 최신 로컬 모델 이름과 용량(GB)을 고를 때',
+        '기밀 PC에서는 반드시 이름에 `cloud`가 없는 로컬 다운로드 태그만 고르세요.',
+        '같은 모델명이라도 `:8b`, `:14b`, `:32b` 태그에 따라 필요한 VRAM이 크게 달라집니다.'),
+      mkTool('전 세계 AI 모델·라이선스 원천 저장소', 'Hugging Face Model Hub', ['실무 표준', '완전 무료', '웹 조회'],
+        '모델 제작사가 직접 올린 공식 가중치, `LICENSE` 원문, 벤치마크, GGUF 배포본을 확인하는 표준 저장소입니다.',
+        '사내 업무 도입 전 특정 오픈웨이트 모델의 상업 이용 허용 여부와 원문 약관을 검증할 때',
+        '모델 카드 상단의 `License` 배지와 공식 조직(Qwen, google, meta-llama 등) 인증 마크를 확인하세요.',
+        '출처 불명의 개인 재업로드 파일보다 공식 조직이나 검증된 배포본을 선택하는 것이 보안상 안전합니다.'),
+      mkTool('한국어 · 다국어 오픈웨이트 대표 계열', 'Qwen 3.x / 4 · Gemma 4 (Apache 2.0 중심)', ['한국어 추천', '오픈웨이트 무료', '윈도우 실행 가능'],
+        '2026-12 기준 한국어 요약·문서 정리·코딩·로컬 VLM 실무에서 가장 널리 쓰이는 대표 오픈웨이트 모델 계열입니다. (모델별 세부 라이선스 확인 필수)',
+        '내 PC GPU에서 한국어 문서 요약(7-2)과 로컬 RAG(7-3)를 안정적으로 돌릴 모델을 고를 때',
+        '8~16GB VRAM은 8B~14B급, 24~32GB VRAM은 27B~32B급 또는 MoE 계열로 직접 3~5개 업무 질문을 비교해 보세요.',
+        '새 세대가 수시로 나오므로 "특정 버전 1개 고집"보다 내 업무 테스트 질문 5개로 직접 비교하는 습관이 좋습니다.'),
+      mkTool('유료 · 관리형 오픈웨이트 API 호스팅', 'Together AI / Fireworks AI / DeepInfra', ['확장 후보', '종량제 API', '외부 통신'],
+        '내 PC에 고가 GPU를 사기 전에 Qwen 4·Llama·DeepSeek 대형 오픈웨이트 모델을 저렴한 토큰 단가로 테스트해 볼 수 있는 클라우드 API입니다.',
+        '기밀이 없는 가상 자료로 32B~70B+ 대형 오픈웨이트 모델 품질을 미리 비교해 볼 때',
+        '외부 클라우드 서버로 전송되므로 회사 기밀 문서는 절대 넣지 말고, 도입 전 데이터 미보존(ZDR) 정책을 확인하세요.', 'paid')
+    ],
+    initialState: { vram: 'v16', task: 'text' },
+    handlers: {
+      setVram: function (s, wiki, k) { s.vram = k; wiki.renderMain(); },
+      setTask: function (s, wiki, t) { s.task = t; wiki.renderMain(); }
+    },
+    render: function (u, wiki) {
+      var s = wiki.getLabState('3-3');
+      var cur = MODEL_MATRIX_3_3[s.vram] || MODEL_MATRIX_3_3.v16;
+      var picked = s.task === 'code' ? cur.code : (s.task === 'vision' ? cur.vision : cur.text);
+      return buildUnitPage(u, wiki, {
+        headline: '무료 다운로드라고 모두 같은 오픈소스가 아닙니다 —<br/>"오픈웨이트 라이선스"와 "내 VRAM 체급" 2가지를 먼저 확인하세요.',
+        sub: '오픈소스와 오픈웨이트의 정확한 차이, 사내 업무 투입 전 꼭 확인해야 할 라이선스 조건, 그리고 2026-12 기준 VRAM 체급별 대표 로컬 모델 선택 기준을 정리합니다.',
+        heroRows: [
+          { k: '오픈소스 ≠ 오픈웨이트', v: '인기 로컬 모델 대부분은 가중치 파일만 공개한 <strong>오픈웨이트</strong>입니다. 무료 다운로드 가능 여부와 <strong>회사·상업 이용 허용 여부</strong>는 반드시 따로 확인하세요.' },
+          { k: '실행 엔진(Ollama) 라이선스 ≠ 모델 라이선스', v: 'Ollama가 MIT 무료라도 그 위에서 실행하는 개별 모델(Apache 2.0 · Llama 커스텀 · 비상업 NC)의 이용 조건은 각각 별도입니다.' },
+          { k: '2026-12 체급별 선택 원칙', v: '특정 단일 모델명을 외우기보다 <strong>내 PC VRAM 체급 + 한국어·도구 호출(tools)·비전(vision) 지원 여부</strong>를 보고 업무 질문 5개로 직접 비교해 고릅니다.' }
+        ],
+        terms: ['오픈웨이트', '추론 엔진', 'MoE', 'VRAM'],
+        diagTitle: '내 PC와 회사 규정에 맞는 로컬 오픈웨이트 모델을 고르는 4단계',
+        diagSub: '내 VRAM 확인 → 용도(텍스트·코딩·비전) 결정 → 공식 라이선스 검토 → 업무 질문 5개로 직접 비교 순으로 선택합니다.',
+        svgNodes: [
+          { top: '1. 하드웨어 확인', mono: '8 / 16 / 24 / 48GB+', title: 'VRAM 체급 파악', sub: '3-2 작업관리자 확인' },
+          { top: '2. 기능 배지 확인', mono: 'text · code · vision', title: '용도별 후보 선정', sub: 'Qwen · Gemma · Llama' },
+          { top: '3. 약관 1분 검증', mono: 'Apache 2.0 / MIT / NC', title: '라이선스 확인', sub: '비상업(NC) 사내 금지', col: 'var(--amber)', soft: 'var(--amber-soft)' },
+          { top: '4. 내 업무 실측', mono: '가상 질문 5개 대조', title: '최종 모델 확정', sub: '3-5 Ollama/LM Studio' }
+        ],
+        cmpTitle: '2026-12 기준 VRAM 체급별 오픈웨이트 모델 참고표 (세대 갱신 시 이 표만 수정)',
+        cmpHead: ['VRAM 체급', '대표 오픈웨이트 계열 (2026-12 기준)', '라이선스 · 특징'],
+        cmpRows: [
+          ['8GB급 (경량)', 'Qwen 3.5~3.8 (소형) · Gemma 4 (소형)', 'Apache 2.0 중심 · 빠른 요약·분류·가벼운 로컬 RAG'],
+          ['16GB급 (표준)', 'Qwen 3.5~3.8 (중형 14B급) · Gemma 4 (중형)', 'Apache 2.0 중심 · 한국어 보고서 초안·코드 보조 균형'],
+          ['24GB~32GB급', 'Qwen 3.8 (27B~32B급) · Qwen 4 MoE 계열 · Gemma 4 (대형)', 'Apache 2.0 중심 · 고난도 추론·VLM (메모리 부족 시 3-2 SSD 오프로딩 참고)'],
+          ['48GB~64GB+ (서버)', 'Llama 3.3/4 대형 · Qwen 3.x/4 대형 · DeepSeek 계열', 'Llama 커스텀 약관 / Apache 2.0 · 사내 공용 팀 서버용']
+        ],
+        qas: [
+          ['Q. "오픈소스 AI"라고 뉴스에 나오면 회사 업무에 아무 조건 없이 써도 되나요?', '<strong>반드시 라이선스 원문을 확인하세요!</strong> 뉴스에서는 오픈웨이트를 통칭해 오픈소스라고 부르는 경우가 많습니다. 일부 연구용 모델은 <strong>비상업(Non-Commercial)</strong> 조건이 걸려 있어 사내 업무에 쓰면 약관 위반이 될 수 있습니다. <strong>Apache 2.0이나 MIT</strong> 라이선스가 가장 안전합니다.'],
+          ['Q. 한국어 성능이 가장 좋은 로컬 모델은 무엇인가요?', '2026-12 기준으로는 <strong>Qwen 3.x/4 계열과 Gemma 4 계열</strong>이 한국어 요약·표 정리에서 고른 평가를 받습니다. 단, 세대가 매우 빠르게 바뀌므로 고정된 소문을 믿기보다 <strong>7-2 회의록 연습 메모 같은 내 실제 질문 3~5개를 후보 모델 2개에 직접 넣어 비교</strong>하는 것이 가장 정확합니다.']
+        ],
+        labDesc: '교육용 모델 체급 선택기입니다. 내 PC VRAM 체급과 주 용도(문서 요약 · 코딩 · 이미지/도면 VLM)를 눌러 알맞은 오픈웨이트 계열과 라이선스 체크포인트를 확인해 보세요.',
+        summary: [
+          '대부분의 로컬 AI 모델은 가중치만 공개한 <strong>오픈웨이트</strong>이며, 사내 업무 투입 전 <strong>Apache 2.0 / MIT / 커스텀 / 비상업(NC)</strong> 라이선스를 반드시 확인해야 합니다.',
+          '<strong>모델(Qwen·Gemma)</strong>과 <strong>추론 엔진(Ollama·LM Studio)</strong>은 별개이며 라이선스도 따로 확인해야 합니다.',
+          '특정 모델명을 외우기보다 <strong>내 VRAM 체급에 맞는 최신 후보 2개를 업무 질문 5개로 직접 비교</strong>해 선택하세요.'
+        ],
+        refs: [
+          { name: 'Ollama 공식 모델 라이브러리', url: 'https://ollama.com/library' },
+          { name: 'Hugging Face Model Hub', url: 'https://huggingface.co/models' },
+          { name: 'Open Source Initiative (오픈소스 AI 정의)', url: 'https://opensource.org/ai' }
+        ]
+      },
+        '<div class="lab-grid">' +
+          '<div class="lab-card">' +
+            '<div class="lab-head"><span>내 VRAM 체급 &amp; 주 용도 선택</span><span style="color:var(--blue);">MODEL FINDER</span></div>' +
+            '<div class="lab-body">' +
+              '<div><div class="field-lbl">1. 내 PC GPU VRAM 체급</div><div class="btn-row">' +
+                Object.keys(MODEL_MATRIX_3_3).map(function (k) {
+                  return '<button type="button" class="opt-btn ' + (s.vram === k ? 'active' : '') + '" onclick="wikiAct(\'3-3\',\'setVram\',\'' + k + '\')">' + wiki.esc(MODEL_MATRIX_3_3[k].label) + '</button>';
+                }).join('') +
+              '</div></div>' +
+              '<div><div class="field-lbl">2. 주된 실무 용도</div><div class="btn-row">' +
+                '<button type="button" class="opt-btn ' + (s.task === 'text' ? 'active' : '') + '" onclick="wikiAct(\'3-3\',\'setTask\',\'text\')">한국어 문서 요약 · RAG</button>' +
+                '<button type="button" class="opt-btn ' + (s.task === 'code' ? 'active' : '') + '" onclick="wikiAct(\'3-3\',\'setTask\',\'code\')">파이썬 · 코딩 보조</button>' +
+                '<button type="button" class="opt-btn ' + (s.task === 'vision' ? 'active' : '') + '" onclick="wikiAct(\'3-3\',\'setTask\',\'vision\')">표 · 도면 확대 VLM</button>' +
+              '</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lab-card">' +
+            '<div class="lab-head"><span>추천 오픈웨이트 계열 (2026-12 기준)</span><span style="color:var(--green);">CANDIDATES</span></div>' +
+            '<div class="lab-body">' +
+              '<pre class="code-pre">[추천 모델 계열]\n' + wiki.esc(picked) + '\n\n[라이선스 확인 포인트]\n' + wiki.esc(cur.license) + '\n\n[실무 활용 안내]\n' + wiki.esc(cur.note) + '</pre>' +
+              '<div class="tip-box"><strong>안전 설치 팁:</strong> Ollama Library에서 모델을 고를 때 기밀 PC는 이름에 <code>cloud</code>가 없는 로컬 태그만 내려받고, <code>OLLAMA_NO_CLOUD=1</code>을 함께 설정하세요.</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+  });
+
+  // ===========================================================================
   // UNIT 3-4: 양자화(GGUF·4bit) 쉽게 이해하기 (P0-12 FP16=16비트 부동소수점, P1-5/P1-7 정성 평가, GPT P0-4 보안 한계)
   // ===========================================================================
   var QUANT_LEVELS_3_4 = {
@@ -500,13 +652,13 @@
           { top: '단일 파일 패키징', mono: 'GGUF / Safetensors', title: '3. 안전한 출처 확인', sub: '공식 저장소·최신 엔진' },
           { top: '일반 PC 실행', mono: '14B Q4 ≈ 8.7 GB', title: '4. 내 GPU 적재', sub: 'KV Cache 여유 포함' }
         ],
-        cmpTitle: '2026-12 기준 VRAM 체급별 오픈웨이트 모델 참고표 (세대 갱신 시 이 표만 수정)',
-        cmpHead: ['VRAM 체급', '대표 오픈웨이트 계열 (2026-12 기준)', '라이선스 · 특징'],
+        cmpTitle: 'FP16 vs Q8_0 vs Q4_K_M vs Q2_K 양자화 등급 비교 (14B 모델 가중치 기준 대략값)',
+        cmpHead: ['양자화 등급', '14B 가중치 크기 (대략값)', '품질 경향 · 권장 용도'],
         cmpRows: [
-          ['8GB급 (경량)', 'Qwen 3.5~3.8 (소형) · Gemma 4 (소형)', 'Apache 2.0 중심 · 빠른 요약·분류·가벼운 로컬 RAG'],
-          ['16GB급 (표준)', 'Qwen 3.5~3.8 (중형 14B급) · Gemma 4 (중형)', 'Apache 2.0 중심 · 한국어 보고서 초안·코드 보조 균형'],
-          ['24GB~32GB급', 'Qwen 3.8 (27B~32B급) · Qwen 4 MoE 계열 · Gemma 4 (대형)', 'Apache 2.0 중심 · 고난도 추론·VLM (메모리 부족 시 3-2 SSD 오프로딩 참고)'],
-          ['48GB~64GB+ (서버)', 'Llama 3.3/4 대형 · Qwen 3.x/4 대형 · DeepSeek 계열', 'Llama 커스텀 약관 / Apache 2.0 · 사내 공용 팀 서버용']
+          ['FP16 (16비트 원본)', '약 28.0 GB', '압축 없는 원본 기준 · 서버 대형 GPU용'],
+          ['Q8_0 (8비트)', '약 14.8 GB', '원본에 매우 근접 · 24GB 이상 VRAM 여유가 넉넉할 때'],
+          ['Q4_K_M (4비트 표준)', '약 8.7 GB (3-2와 일치)', '품질 손실이 비교적 작다고 알려진 실무 기본 균형점 (직접 검증 권장)'],
+          ['Q2_K (2비트 극단)', '약 5.3 GB', '한국어·논리 저하 뚜렷 · 차라리 한 체급 작은 모델의 Q4_K_M 권장']
         ],
         qas: [
           ['Q. 인터넷에 "Q4_K_M은 지능을 96% 보존한다"는 표가 많던데 정확한가요?', '<strong>출처와 측정 기준이 없는 어림 표현입니다!</strong> 양자화 손실은 모델 크기, 아키텍처, 한국어·코딩·추론 작업 종류마다 다르게 나타납니다. 고정 퍼센트를 믿지 말고 내 실제 업무 질문 3~5개로 Q4와 Q8 결과를 직접 비교해 보세요.'],

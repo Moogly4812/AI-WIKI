@@ -22,6 +22,236 @@
   }
 
   // ===========================================================================
+  // UNIT 1-1: 컴퓨터와 코드·알고리즘의 원리 (E-1 택배 상자 무게 판정 · P0-23/27/28/P1-26 반영)
+  // ===========================================================================
+  var BOX_LIMITS_1_1 = {
+    small:  { label: '소형 상자 (최대 5kg)',  max: 5,  hint: '작은 소품·서류 배송용' },
+    medium: { label: '중형 상자 (최대 10kg)', max: 10, hint: '일반 택배·카페 원두 1박스' },
+    large:  { label: '대형 상자 (최대 20kg)', max: 20, hint: '대량 식자재·무거운 장비용' }
+  };
+
+  function evalBox1_1(boxKey, weight) {
+    var b = BOX_LIMITS_1_1[boxKey] || BOX_LIMITS_1_1.medium;
+    var w = Number(weight);
+    var pass = w <= b.max;
+    return {
+      b: b,
+      w: w,
+      pass: pass,
+      verdict: pass ? 'PASS (발송 가능)' : 'NG (더 큰 상자 필요)',
+      code:
+        '# 명확한 기준 숫자는 AI 대신 일반 if문 코드가 가장 정확합니다!\n' +
+        'box_type = "' + boxKey + '"   # ' + b.label + '\n' +
+        'max_limit_kg = ' + b.max + '\n' +
+        'parcel_weight_kg = ' + w + '\n\n' +
+        'if parcel_weight_kg <= max_limit_kg:\n' +
+        '    result = "PASS (발송 가능)"\n' +
+        'else:\n' +
+        '    result = "NG (더 큰 상자 필요)"\n\n' +
+        '# 실행 결과 -> ' + (pass ? 'PASS (발송 가능)' : 'NG (더 큰 상자 필요)')
+    };
+  }
+
+  W.registerUnit('1-1', {
+    analogy: {
+      tag: '1-1 역할 비유 · 요리사(컴퓨터)에게 건네는 정확한 "레시피(코드)"와 "조리 순서(알고리즘)"',
+      text: '컴퓨터는 눈치가 없어 "적당히 판단해 줘"를 알아듣지 못합니다. 판단 절차(알고리즘)를 정해진 문법(코드)으로 적어 주면 1초에 수만 건의 택배 무게 판정도 실수 없이 똑같이 반복해 줍니다.'
+    },
+    videos: [
+      { id: 'ZeD8yNMYe-o', title: '코딩이란? 프로그래밍 언어? 알고리즘? 기초 개념 정리해드립니다 (ft. 샌드위치 코딩)', ch: '조코딩 JoCoding · 10분' }
+    ],
+    popups: [
+      { step: '01 · 입력 (Input)', title: '작업에 필요한 원재료 값 받기', desc: '사용자가 고른 택배 상자 종류(소형·중형·대형)와 저울에 잰 무게(예: 8kg)처럼 판단에 필요한 숫자나 글자를 입력받습니다.', ex: '레시피 비유: 요리를 시작하기 전에 계량컵으로 재어 둔 재료의 양입니다.' },
+      { step: '02 · 알고리즘 (Algorithm)', title: '조건 분기(`if / else`)와 반복 절차', desc: '입력값을 어떤 순서와 기준(`무게 <= 한도`)으로 비교해 결론을 낼지 정한 논리 절차입니다. 코딩 언어보다 이 절차를 먼저 종이에 적는 습관이 핵심입니다.', ex: '레시피 비유: "소금이 10g 초과면 물을 더 넣는다"처럼 헷갈리지 않는 단계별 판단 규칙입니다.' },
+      { step: '03 · 코드 (Code · 실행 문서)', title: '컴퓨터가 바로 실행하는 문법 텍스트', desc: '사람이 정한 알고리즘을 Python, JavaScript 같은 프로그래밍 언어 문법에 맞춰 적어 둔 실행 파일(`.py`, `.html`)입니다.', ex: '주의: 코드 자체는 일관되지만 기준 기호(`<` vs `<=`)를 잘못 적으면 틀린 답이 나오므로 경계값 검산이 필수입니다.' },
+      { step: '04 · 출력 (Output)', title: 'PASS / NG 판정 결과 반환', desc: '판정 결과를 화면에 띄우거나 엑셀 파일(`output/판정결과.xlsx`, 7-1)에 저장해 사람이 바로 확인할 수 있게 돌려줍니다.', ex: 'AI와의 역할 분담: 기준 숫자가 명확한 계산·판정은 일반 코드, 문장 요약·초안 정리는 AI에게 맡깁니다.' }
+    ],
+    tools: [
+      mkTool('입문 표준 코드 편집기', 'Visual Studio Code (VS Code)', ['입문 1순위', '완전 무료', '윈도우 실행 가능'],
+        '전 세계 입문자와 개발자가 가장 많이 쓰는 무료 코드 편집기입니다. Python, HTML, Markdown, Git을 하나의 창에서 깔끔하게 다룹니다.',
+        '7장 파이썬 자동화와 6장 웹앱 제작을 시작할 기본 작업실을 설치할 때',
+        'code.visualstudio.com 설치 후 한국어 언어팩과 Python(Microsoft) 확장부터 깔아 보세요(5-1 상세).',
+        '처음에는 단축키 `Ctrl + Shift + P`(명령 팔레트) 하나만 기억해도 거의 모든 기능을 찾을 수 있습니다.'),
+      mkTool('업무 자동화 1순위 언어', 'Python (① 권장: Python install manager)', ['입문 1순위', '오픈소스 무료', '윈도우 실행 가능'],
+        '엑셀 정리(7-1), 그림 비교(7-4), 로그 발췌(7-5)까지 비전공자가 가장 배우기 쉬운 자동화 표준 언어입니다.',
+        '윈도우 PC에 파이썬을 처음 설치하고 7장 실습을 준비할 때',
+        '① 권장: python.org의 공식 **Python install manager**를 설치한 뒤 터미널에서 `py --version`으로 확인하세요. ② 예전 개별 설치 파일(.exe)을 쓸 때만 첫 화면의 `Add python.exe to PATH` 체크를 꼭 켜세요.',
+        '프로젝트마다 패키지 버전이 꼬이지 않게 5-3 가상환경(`.venv`)과 함께 쓰는 것이 정석입니다.'),
+      mkTool('파이썬 전문 통합 개발 환경', '통합 PyCharm (30일 체험 후 기본 기능 무료)', ['무료로 시작 가능', '윈도우 실행 가능'],
+        '기존 Community와 Professional이 **통합 PyCharm**으로 합쳐졌습니다. 설치 후 30일 프로 체험이 끝나도 파이썬 편집·실행·디버깅 등 기본 핵심 기능은 계속 무료로 쓸 수 있습니다.',
+        '파이썬 전용 자동 완성·리팩토링 기능이 강력한 전용 편집기를 써 보고 싶을 때',
+        '초보 단계에서는 가벼운 VS Code로 시작하고, 파이썬 프로젝트가 커질 때 통합 PyCharm을 비교해 보세요.',
+        '가상환경(`.venv`) 자동 생성 기능이 편리해 초보자가 환경 설정을 덜 헤매는 장점이 있습니다.', 'mix'),
+      mkTool('구글 AI 코딩 도구 (구 Gemini Code Assist 이전)', 'Google Antigravity (개인 무료 · 주간 한도)', ['무료로 시작 가능', '외부 통신', '윈도우 실행 가능'],
+        '기존 개인용 무료 Gemini Code Assist는 2026년 6월 중단되었으며, 개인용 코딩 지원은 **Google Antigravity** 제품군(개인 무료 · 주간 한도)으로 이전되었습니다.',
+        '비기밀 연습 코드에서 구글 AI 코딩 보조를 체험해 보고 싶을 때',
+        '무료 한도와 지원 조건은 수시로 바뀌므로 도입 전 공식 안내를 확인하고, 기밀 폴더에서는 로컬 Ollama + Cline(3-5)을 쓰세요.',
+        'AI가 써 준 코드는 반드시 실행 결과와 경계값(예: 딱 10kg일 때 PASS인지)을 직접 검산하세요.', 'mix'),
+      mkTool('유료 · 대표 AI 코드 자동완성', 'GitHub Copilot Pro (2026-06 사용량 · AI 크레딧 기반)', ['확장 후보', '구독·사용량 기반', '외부 통신'],
+        'VS Code 안에서 주석만 적으면 다음 파이썬·자바스크립트 코드를 실시간 제안해 줍니다. (※ 2026년 6월부터 정액 무제한이 아니라 **사용량·AI 크레딧 기반**으로 운영되므로 공식 요금표를 확인하세요)',
+        '비기밀 코딩 작업량이 많아 자동완성 속도를 높이고 싶을 때',
+        '무료 티어 한도로 먼저 체험해 보고, 회사 기밀 코드에는 사내 보안 승인 여부를 먼저 확인하세요.', 'paid')
+    ],
+    initialState: { box: 'medium', weight: 8 },
+    handlers: {
+      setBox: function (s, wiki, b) { s.box = b; wiki.renderMain(); },
+      setWeight: function (s, wiki, val) {
+        s.weight = Math.max(1, Math.min(25, parseInt(val, 10) || 1));
+        var r = evalBox1_1(s.box, s.weight);
+        var wEl = document.getElementById('lab11Weight');
+        var vEl = document.getElementById('lab11Verdict');
+        var cEl = document.getElementById('lab11Code');
+        if (wEl) wEl.textContent = s.weight + ' kg';
+        if (vEl) {
+          vEl.textContent = r.verdict;
+          vEl.style.color = r.pass ? 'var(--green)' : 'var(--red)';
+        }
+        if (cEl) cEl.textContent = r.code;
+      }
+    },
+    render: function (u, wiki) {
+      var s = wiki.getLabState('1-1');
+      var r = evalBox1_1(s.box, s.weight);
+      return (
+        wiki.renderJumpBar('비교 & 오해') +
+        wiki.renderHeroSection(
+          u,
+          '알고리즘은 문제를 푸는 "단계별 판단 절차",<br/>코드는 컴퓨터가 바로 실행하도록 적은 "정확한 레시피"입니다.',
+          'AI 시대에도 기본 코드와 알고리즘 원리를 알아야 하는 이유는 분명합니다. 기준 숫자가 명확한 계산·판정은 AI보다 일반 코드가 훨씬 일관되고 저렴하며, AI가 짜 준 코드가 맞는지 검산하는 눈이 생기기 때문입니다.',
+          [
+            { k: '알고리즘 vs 코드', v: '<strong>알고리즘</strong>은 "상자 한도(10kg)보다 무거우면 큰 상자로 바꾼다"는 논리 절차이고, <strong>코드</strong>는 그 절차를 파이썬 문법으로 적은 실행 파일입니다.' },
+            { k: '일반 코드 vs AI 역할 분담', v: '무게 판정·엑셀 합계(7-1)처럼 <strong>기준이 명확한 일은 일반 코드</strong>, 회의록 요약(7-2)·글 다듬기처럼 <strong>문맥이 필요한 일은 AI</strong>에게 맡깁니다.' },
+            { k: '경계값 검산 습관', v: '컴퓨터는 시킨 대로만 실행합니다. 한도가 10kg일 때 <code>&lt;</code>와 <code>&lt;=</code>를 헷갈리면 10kg가 오판되므로 반드시 <strong>경계값(10kg · 11kg)</strong>으로 검산하세요.' }
+          ],
+          ['코드', '알고리즘', '파이프라인', '가상환경']
+        ) +
+
+        '<section id="sec-diagram" class="section-block">' +
+          '<div class="eyebrow">GRAPHIC ILLUSTRATION</div>' +
+          '<h2 class="sec-title">입력값이 알고리즘(if문 코드)을 거쳐 PASS/NG 판정으로 나오는 4단계</h2>' +
+          '<div class="diag-box">' +
+            '<div class="diag-top"><span style="font-size:14px;color:var(--text-2);">입력 → 조건 비교(알고리즘) → 문법 실행(코드) → 판정 출력의 기본 흐름입니다.</span><span class="hint-pill">각 블록을 클릭하면 설명 팝업이 열립니다</span></div>' +
+            '<svg class="diag-svg" viewBox="0 0 1000 300">' +
+              '<path class="flow-line" d="M 224 148 L 274 148" stroke="var(--blue)" stroke-width="2.5"/>' +
+              '<path class="flow-line" d="M 472 148 L 522 148" stroke="var(--amber)" stroke-width="2.5"/>' +
+              '<path class="flow-line" d="M 722 148 L 772 148" stroke="var(--green)" stroke-width="2.5"/>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-1\',0)">' +
+                '<rect x="24" y="56" width="198" height="184" rx="20" fill="var(--card)" stroke="var(--blue)" stroke-width="1.8"/>' +
+                '<rect x="44" y="82" width="158" height="50" rx="10" fill="var(--blue-soft)"/>' +
+                '<text x="123" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)">중형 상자 · 8kg</text>' +
+                '<text x="123" y="122" text-anchor="middle" font-size="10.8" font-family="var(--font-mono)" fill="var(--text-2)">Input Data</text>' +
+                '<text x="123" y="178" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">1. 입력 (재료)</text>' +
+                '<text x="123" y="201" text-anchor="middle" font-size="12" fill="var(--text-2)">상자 종류 · 실측 무게</text>' +
+              '</g>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-1\',1)">' +
+                '<rect x="278" y="56" width="192" height="184" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>' +
+                '<rect x="298" y="82" width="152" height="50" rx="10" fill="var(--amber-soft)"/>' +
+                '<text x="374" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">무게 &lt;= 한도?</text>' +
+                '<text x="374" y="122" text-anchor="middle" font-size="10.8" font-family="var(--font-mono)" fill="var(--text-2)">if / else 분기</text>' +
+                '<text x="374" y="178" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">2. 알고리즘</text>' +
+                '<text x="374" y="201" text-anchor="middle" font-size="12" fill="var(--text-2)">판단 기준 · 순서 설계</text>' +
+              '</g>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-1\',2)">' +
+                '<rect x="526" y="56" width="194" height="184" rx="20" fill="var(--card)" stroke="var(--blue)" stroke-width="1.8"/>' +
+                '<rect x="546" y="82" width="154" height="50" rx="10" fill="#111114"/>' +
+                '<text x="623" y="104" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#0A84FF">if weight &lt;= 10:</text>' +
+                '<text x="623" y="122" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#30D158">  return "PASS"</text>' +
+                '<text x="623" y="178" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">3. 코드 실행</text>' +
+                '<text x="623" y="201" text-anchor="middle" font-size="12" fill="var(--text-2)">Python · JavaScript</text>' +
+              '</g>' +
+              '<g class="svg-node" onclick="openNodePopup(\'1-1\',3)">' +
+                '<rect x="776" y="56" width="200" height="184" rx="20" fill="var(--card)" stroke="var(--green)" stroke-width="1.8"/>' +
+                '<rect x="798" y="82" width="156" height="50" rx="10" fill="var(--green-soft)"/>' +
+                '<text x="876" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">PASS / NG 출력</text>' +
+                '<text x="876" y="122" text-anchor="middle" font-size="10.8" fill="var(--text-2)">화면 · 엑셀 자동 저장</text>' +
+                '<text x="876" y="178" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--green)">4. 결과 확인</text>' +
+                '<text x="876" y="201" text-anchor="middle" font-size="12" fill="var(--text-2)">경계값 3건 직접 검산</text>' +
+              '</g>' +
+            '</svg>' +
+          '</div>' +
+        '</section>' +
+
+        '<section id="sec-compare" class="section-block">' +
+          '<div class="eyebrow">COMPARE &amp; Q&amp;A</div>' +
+          '<h2 class="sec-title">일반 코드(알고리즘) vs AI(LLM) 언제 무엇을 쓰나요?</h2>' +
+          '<div class="two-col">' +
+            '<div class="card-panel">' +
+              '<table class="cmp-table">' +
+                '<thead><tr><th>구분</th><th>일반 코드 (Python · JS)</th><th>생성형 AI (LLM)</th></tr></thead>' +
+                '<tbody>' +
+                  '<tr><td>잘하는 일</td><td>숫자 계산, 기준 초과 판정, 파일 수백 개 병합</td><td>회의록 요약, 문장 다듬기, 코드 초안 작성</td></tr>' +
+                  '<tr><td>일관성</td><td>같은 입력이면 매번 100% 같은 결과</td><td>확률 생성이라 표현이 달라지거나 환각 가능</td></tr>' +
+                  '<tr><td>실무 황금 조합</td><td colspan="2"><strong>AI에게 파이썬 코드를 짜 달라고 부탁 → 사람이 경계값 검산 → 실제 계산은 파이썬이 처리!</strong> (7-1 핵심)</td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="qa-stack">' +
+              '<div class="qa-item"><div class="qa-q">Q. AI가 코드를 다 짜 주는데 문법을 일일이 다 외워야 하나요?</div><div class="qa-a"><strong>외울 필요 없습니다!</strong> 단, <code>if</code> 조건문에서 기준값(10kg)과 부등호(<code>&lt;=</code> vs <code>&lt;</code>)가 내 의도와 맞는지 읽고, 경계값 몇 개를 직접 넣어 검산할 줄 알면 충분합니다.</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. 윈도우에서 파이썬 설치할 때 꼭 PATH 체크를 해야 하나요?</div><div class="qa-a"><strong>설치 방식에 따라 다릅니다!</strong> ① 권장 방식인 공식 <strong>Python install manager</strong>를 쓰면 <code>py --version</code>으로 바로 인식됩니다. ② 기존 개별 설치 파일(<code>.exe</code>)을 쓸 때만 첫 화면 아래 <code>Add python.exe to PATH</code>를 꼭 체크하세요.</div></div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section id="sec-lab" class="section-block">' +
+          '<div class="eyebrow">INTERACTIVE LAB · 교육용 시뮬레이션 (택배 상자 무게 판정)</div>' +
+          '<h2 class="sec-title">체험하기</h2>' +
+          '<p class="sec-desc">택배 상자 종류(소형 5kg · 중형 10kg · 대형 20kg)를 고르고 무게 슬라이더(1~25kg)를 움직여 보세요. 중형 상자에서 <strong>10kg(PASS)</strong>과 <strong>11kg(NG)</strong> 경계에서 코드 판정이 바뀌는 원리를 확인할 수 있습니다.</p>' +
+          '<div class="lab-grid">' +
+            '<div class="lab-card">' +
+              '<div class="lab-head"><span>택배 상자 &amp; 무게 설정</span><span id="lab11Weight" style="color:var(--blue);">' + s.weight + ' kg</span></div>' +
+              '<div class="lab-body">' +
+                '<div>' +
+                  '<div class="field-lbl">1. 택배 상자 종류 (무게 한도)</div>' +
+                  '<div class="btn-row">' +
+                    Object.keys(BOX_LIMITS_1_1).map(function (k) {
+                      return '<button type="button" class="opt-btn ' + (s.box === k ? 'active' : '') + '" onclick="wikiAct(\'1-1\',\'setBox\',\'' + k + '\')">' + wiki.esc(BOX_LIMITS_1_1[k].label) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="field-lbl">2. 포장한 물건 무게 조절 (1 kg ~ 25 kg)</div>' +
+                  '<input type="range" min="1" max="25" value="' + s.weight + '" style="width:100%;accent-color:var(--blue);" oninput="wikiAct(\'1-1\',\'setWeight\',this.value)" />' +
+                  '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-top:4px;"><span>1 kg</span><span>10 kg (중형 한도)</span><span>25 kg</span></div>' +
+                '</div>' +
+                '<div class="tip-box"><strong>선택한 상자 안내:</strong> ' + wiki.esc(r.b.label) + ' — ' + wiki.esc(r.b.hint) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lab-card">' +
+              '<div class="lab-head"><span>실시간 파이썬 판정 코드</span><span id="lab11Verdict" style="color:' + (r.pass ? 'var(--green)' : 'var(--red)') + ';">' + wiki.esc(r.verdict) + '</span></div>' +
+              '<div class="lab-body">' +
+                '<pre id="lab11Code" class="code-pre">' + wiki.esc(r.code) + '</pre>' +
+                '<div class="tip-box"><strong>7-1 연결:</strong> 엑셀 9행의 판매수량·평점을 한꺼번에 판정하는 7-1 파이썬 코드도 똑같은 <code>if / else</code> 규칙을 반복문으로 돌린 것입니다!</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section id="sec-tools" class="section-block">' +
+          '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
+          '<h2 class="sec-title">상황별 추천 도구 (완전 무료 · 무료 시작 · 유료) &amp; 핵심 요약</h2>' +
+          '<div class="tools-grid">' +
+            wiki.renderToolDirectory('1-1') +
+            '<div class="card-panel">' +
+              '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
+              '<ul class="sum-list">' +
+                '<li><span class="sum-num">1</span><span><strong>알고리즘</strong>은 문제를 푸는 단계별 판단 절차, <strong>코드</strong>는 컴퓨터가 실행할 수 있게 적은 레시피입니다.</span></li>' +
+                '<li><span class="sum-num">2</span><span>기준 숫자가 명확한 계산·판정은 AI가 아니라 <strong>일반 파이썬 코드</strong>가 일관되고 저렴합니다.</span></li>' +
+                '<li><span class="sum-num">3</span><span>코드가 잘 돌더라도 조건식 실수가 있을 수 있으므로 반드시 <strong>경계값(예: 10kg·11kg)</strong>으로 직접 검산하세요.</span></li>' +
+              '</ul>' +
+              renderRefs([
+                { name: 'Python 공식 Windows 설치 안내', url: 'https://docs.python.org/3/using/windows.html' },
+                { name: 'JetBrains 통합 PyCharm 안내', url: 'https://www.jetbrains.com/pycharm/' },
+                { name: 'GitHub Copilot 공식 요금·크레딧 안내', url: 'https://github.com/features/copilot/plans' }
+              ], wiki) +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+        wiki.renderArticleFooter(u)
+      );
+    }
+  });
+
+  // ===========================================================================
   // UNIT 1-4: API와 JSON 데이터 통신 (E-3 카페 메뉴 + 2026 무료 AI API · 구독 vs API · OpenAI 호환 3줄 교체)
   // ===========================================================================
   var MENUS_DB_1_4 = {
@@ -751,197 +981,7 @@
     }
   });
 
-  // ===========================================================================
-  // UNIT 1-4: API와 JSON 데이터 통신 (E-3 카페 메뉴 조회 GET /api/menus/M-101)
-  // ===========================================================================
-  var MENUS_DB_1_4 = {
-    'M-101': { menu_code: 'M-101', name: '아메리카노', category: '커피', price: 4500, status: '판매 중' },
-    'M-204': { menu_code: 'M-204', name: '딸기라떼', category: '음료', price: 6500, status: '계절 한정' },
-    'M-309': { menu_code: 'M-309', name: '치즈케이크', category: '디저트', price: 7000, status: '판매 중' }
-  };
-
-  W.registerUnit('1-4', {
-    analogy: {
-      tag: '1-4 역할 비유 · 카페 주문 시스템',
-      text: '손님(화면)이 메뉴를 주문하면 직원(API)이 주방(서버)에 전달하고, 주방은 칸마다 이름표가 붙은 표준 트레이(JSON)에 담아 안전하게 내어줍니다.'
-    },
-    videos: [
-      { id: 'NfJFZ6TgWeI', title: '2편) IT 필수 지식 API, 동기/비동기, JSON/XML', ch: '기술노트 with 알렉 · 17분' },
-      { id: '1ID6pfTViXo', title: 'JSON은 자바스크립트 문법이 아닙니다 (2:33 ~ 7:00)', ch: '코딩애플 · 7분' }
-    ],
-    popups: [
-      { step: '01 · 홀의 손님', title: '클라이언트 (화면 · 주문 앱)', desc: '사용자가 "메뉴 M-101 조회" 버튼을 누르면 서버로 보낼 요청을 준비합니다.', ex: '카페 주문 비유: 테이블에 앉아 원하는 메뉴 정보를 확인하고 주문하는 손님입니다.' },
-      { step: '02 · 주문 직원', title: 'API 창구 (약속된 요청 주소)', desc: '정해진 주소(`GET /api/menus/M-101`)로 안전하게 주문을 전달하는 공식 창구입니다.', ex: '카페 주문 비유: 손님이 주방에 함부로 들어가지 않고 직원(API)을 통하기 때문에 안전과 보안이 지켜집니다.' },
-      { step: '03 · 안쪽 주방', title: '서버 · 데이터베이스', desc: '권한을 확인한 뒤 창고(DB)에서 해당 메뉴의 이름·가격·판매 상태를 꺼냅니다.', ex: '카페 주문 비유: 재료 창고(DB)에서 해당 메뉴 정보를 꺼내 주문대로 준비하는 안쪽 주방입니다.' },
-      { step: '04 · 표준 트레이', title: 'JSON 응답 데이터', desc: '`{"menu_code":"M-101","name":"아메리카노","price":4500}`처럼 이름표와 값 쌍으로 포장해 화면으로 돌려줍니다.', ex: '카페 주문 비유: 칸마다 이름표가 붙은 표준 트레이여서 어느 프로그램이 받아도 헷갈리지 않습니다.' }
-    ],
-    tools: [
-      mkTool('VS Code 내장 API 테스트', 'Thunder Client', ['입문 추천', '무료 플랜', '윈도우 실행 가능'],
-        'VS Code 안에서 바로 API 주소(URL)를 호출해 JSON 응답 결과를 깔끔하게 확인하는 가벼운 테스트 확장입니다.',
-        '코드를 짜다가 이 API 주소가 정상 응답을 주는지 빠르게 확인하고 싶을 때',
-        'VS Code에서 Thunder Client 설치 → 번개 아이콘 → New Request에 주소를 넣고 Send를 누르세요.',
-        '가벼운 테스트에 편리하며, 로컬 전용 파일 저장이 필요하면 아래 Bruno를 고려하세요.'),
-      mkTool('로컬 보안형 API 툴', 'Bruno / Hoppscotch', ['보안 유리', '오픈소스 무료', '윈도우 실행 가능'],
-        '외부 클라우드 동기화 없이 내 PC 로컬 폴더에만 API 테스트 파일을 저장하는 오픈소스 도구입니다.',
-        '사내 보안망 환경에서 API 키나 사내 서버 주소가 외부 클라우드로 동기화되면 안 될 때',
-        'Bruno를 설치해 내 컴퓨터 폴더를 Collection으로 지정하면 요청 파일이 로컬 텍스트로 안전하게 남습니다.',
-        'Git으로 백업할 때도 비밀번호·API 키는 환경변수 파일로 분리해 제외하세요.'),
-      mkTool('팀 표준 API 클라이언트', 'Postman / Insomnia', ['실무 표준', '무료 플랜', '윈도우 실행 가능'],
-        'API 주소, 인증 키(Header), 요청 본문(Body)을 폴더별로 정리해 두고 테스트하는 대표 API 클라이언트입니다.',
-        '여러 API 호출 규칙을 모아두고 파이썬(`requests`)·JS(`fetch`) 코드로 변환해 쓰고 싶을 때',
-        '요청 성공 후 오른쪽 "Code snippet"으로 파이썬 호출 코드를 자동 생성해 참고하세요.',
-        '사내 기밀 API 테스트 시 클라우드 동기화(Sync) 설정을 먼저 확인하세요.'),
-      mkTool('JSON 구조 시각화 · 정렬', 'VS Code 정렬 (`Shift + Alt + F`) / JSON Crack', ['입문 추천', '무료', '윈도우 실행 가능'],
-        '한 줄로 뭉쳐 있는 JSON을 깔끔하게 들여쓰기하거나 계층 트리 그림으로 펼쳐 보여줍니다.',
-        '복잡한 API 응답이나 MCP 설정 파일에서 쉼표(,) 하나가 빠져 에러가 났을 때',
-        '사내 기밀 정보가 든 JSON은 웹사이트에 올리지 말고 VS Code 안에서 `Shift + Alt + F`로 로컬 정렬하세요.',
-        '공개 JSON 구조만 눈으로 보고 싶을 때 jsoncrack.com을 활용하세요.'),
-      mkTool('명령줄 즉시 호출', 'curl (윈도우 기본 내장)', ['기본 내장', '무료', '윈도우 실행 가능'],
-        '터미널에서 한 줄 명령으로 서버 API나 로컬 Ollama 서버를 찔러보고 응답을 확인하는 기본 도구입니다.',
-        '내 PC 로컬 AI 서버(`localhost:11434`)가 정상 작동 중인지 확인할 때',
-        '터미널에 `curl https://jsonplaceholder.typicode.com/todos/1`을 입력해 JSON 응답을 바로 볼 수 있습니다.',
-        '4장 AI 문서의 `curl` 예제를 읽을 줄 알면 대부분의 API 문서를 이해할 수 있습니다.'),
-      mkTool('연습용 무료 공개 API', 'JSONPlaceholder', ['실습 추천', '무료', '외부 통신'],
-        'API 키 없이 누구나 무료로 게시글·사용자·할 일 JSON 데이터를 받아 연습할 수 있는 공개 테스트 API입니다.',
-        '실제 업무 데이터를 건드리기 전에 API 호출과 JSON 파싱을 처음 연습해 볼 때',
-        '브라우저 주소창에 `jsonplaceholder.typicode.com/users/1`을 쳐보면 실제 JSON 응답이 바로 열립니다.',
-        'GET 방식 공개 API는 브라우저 주소창만으로도 JSON 구조를 눈으로 익히기 좋습니다.'),
-      mkTool('인기 유료 · 팀 API 플랫폼', 'Postman Basic/Pro / RapidAPI', ['인기 유료 TOP', '월 구독', '외부 통신'],
-        '팀 공용 API 테스트 자동화(Postman Pro)나 외부 상용 API 마켓(RapidAPI)을 제공합니다.',
-        '팀 단위로 다수 API 테스트를 공유하거나 외부 상용 API를 구독해 붙일 때',
-        '유료 API 연결 시에는 반드시 월 호출 한도 알림(Billing Alert)을 먼저 설정하세요.', 'paid')
-    ],
-    initialState: { menu: 'M-101' },
-    handlers: {
-      setMenu: function (s, wiki, m) { s.menu = m; wiki.renderMain(); }
-    },
-    render: function (u, wiki) {
-      var s = wiki.getLabState('1-4');
-      var cur = MENUS_DB_1_4[s.menu] || MENUS_DB_1_4['M-101'];
-
-      return (
-        wiki.renderJumpBar('비교 & 오해') +
-        wiki.renderHeroSection(
-          u,
-          'API는 홀과 주방을 잇는 주문 직원,<br/>JSON은 이름표가 붙은 표준 트레이입니다.',
-          '사용자 화면(손님)이 필요한 데이터를 요청할 때, 안쪽 서버(주방)와 안전하게 주문을 주고받기 위해 사용하는 두 가지 표준 약속입니다.',
-          [
-            { k: 'API = 주문 직원 (공식 창구)', v: '손님이 주방에 함부로 들어가지 않고, 직원을 통해 정해진 주소(`GET /api/menus/M-101`)로 안전하게 데이터를 요청합니다.' },
-            { k: 'JSON = 표준 서빙 트레이', v: '`{"menu_code":"M-101","name":"아메리카노","price":4500}`처럼 칸마다 이름표를 붙여 어느 프로그램이든 헷갈리지 않고 읽습니다.' },
-            { k: 'AI 도구 호출(4-2) · MCP(4-3)와의 연결', v: 'AI가 외부 앱과 대화하는 Tool Calling과 MCP 커넥터도 내부적으로는 바로 이 API와 JSON 형식으로 통신합니다.' }
-          ],
-          ['API', 'JSON', 'HTTP/HTTPS', '서버', '클라이언트']
-        ) +
-
-        '<section id="sec-diagram" class="section-block">' +
-          '<div class="eyebrow">GRAPHIC ILLUSTRATION</div>' +
-          '<h2 class="sec-title">홀(클라이언트)과 주방(서버)을 왕복하는 API · JSON 흐름</h2>' +
-          '<div class="diag-box">' +
-            '<div class="diag-top"><span style="font-size:14px;color:var(--text-2);">위쪽 화살표는 주문 요청(API), 아래쪽 화살표는 포장 응답(JSON)입니다.</span><span class="hint-pill">각 일러스트를 클릭하면 설명 팝업이 열립니다</span></div>' +
-            '<svg class="diag-svg" viewBox="0 0 1000 300">' +
-              '<path class="flow-line" d="M 225 112 L 385 112 M 580 112 L 735 112" stroke="var(--blue)" stroke-width="2.6"/>' +
-              '<path class="flow-line" d="M 735 196 L 580 196 M 385 196 L 225 196" stroke="var(--green)" stroke-width="2.6"/>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-4\',0)">' +
-                '<rect x="28" y="64" width="194" height="176" rx="22" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.6"/>' +
-                '<rect x="52" y="90" width="146" height="44" rx="10" fill="var(--blue-soft)"/>' +
-                '<text x="125" y="117" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--blue)">메뉴 M-101 조회</text>' +
-                '<text x="125" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text-1)">1. 홀의 손님</text>' +
-                '<text x="125" y="200" text-anchor="middle" font-size="12.5" fill="var(--text-2)">클라이언트 (화면)</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-4\',1)">' +
-                '<rect x="388" y="42" width="192" height="96" rx="18" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>' +
-                '<text x="484" y="76" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--amber)">2. 주문 직원 (API)</text>' +
-                '<text x="484" y="102" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--text-2)">GET /api/menus/M-101</text>' +
-                '<text x="484" y="122" text-anchor="middle" font-size="11.5" fill="var(--text-3)">주문 전달 →</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-4\',3)">' +
-                '<rect x="388" y="162" width="192" height="106" rx="18" fill="var(--card)" stroke="var(--green)" stroke-width="1.8"/>' +
-                '<text x="484" y="194" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--green)">4. 표준 트레이 (JSON)</text>' +
-                '<rect x="406" y="206" width="156" height="44" rx="8" fill="#111114"/>' +
-                '<text x="484" y="225" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#30D158">{"code":"M-101",</text>' +
-                '<text x="484" y="241" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#F5F5F7"> "price":4500}</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'1-4\',2)">' +
-                '<rect x="740" y="64" width="228" height="176" rx="22" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.6"/>' +
-                '<ellipse cx="854" cy="100" rx="44" ry="12" fill="var(--card-2)" stroke="var(--blue)" stroke-width="1.6"/>' +
-                '<path d="M810 100v42c0 7 20 12 44 12s44-5 44-12v-42" fill="none" stroke="var(--blue)" stroke-width="1.6"/>' +
-                '<path d="M810 121c0 7 20 12 44 12s44-5 44-12" fill="none" stroke="var(--blue)" stroke-width="1.2" opacity="0.6"/>' +
-                '<text x="854" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text-1)">3. 주방 · 창고</text>' +
-                '<text x="854" y="210" text-anchor="middle" font-size="12.5" fill="var(--text-2)">서버 · 데이터베이스</text>' +
-              '</g>' +
-            '</svg>' +
-          '</div>' +
-        '</section>' +
-
-        '<section id="sec-compare" class="section-block">' +
-          '<div class="eyebrow">COMPARE &amp; Q&amp;A</div>' +
-          '<h2 class="sec-title">API와 JSON, 자주 헷갈리는 핵심 비교</h2>' +
-          '<div class="two-col">' +
-            '<div class="card-panel">' +
-              '<table class="cmp-table">' +
-                '<thead><tr><th>구분</th><th>카페 비유</th><th>실제 역할</th></tr></thead>' +
-                '<tbody>' +
-                  '<tr><td>API</td><td>주문 직원 (공식 창구)</td><td>주소(URL)와 방식(GET/POST)으로 대화</td></tr>' +
-                  '<tr><td>JSON</td><td>이름표 붙은 표준 트레이</td><td>중괄호 `{}` 안에 `"키":"값"`으로 포장</td></tr>' +
-                  '<tr><td>API 키</td><td>직원 전용 주방 출입증</td><td>허가된 사용자만 호출하게 막는 보안 열쇠</td></tr>' +
-                '</tbody>' +
-              '</table>' +
-            '</div>' +
-            '<div class="qa-stack">' +
-              '<div class="qa-item"><div class="qa-q">Q. JSON은 자바스크립트에서만 쓰나요?</div><div class="qa-a"><strong>아닙니다!</strong> 이름만 자바스크립트에서 유래했을 뿐, 파이썬·엑셀·AI 설정 파일 등 거의 모든 프로그램이 표준 트레이처럼 씁니다.</div></div>' +
-              '<div class="qa-item"><div class="qa-q">Q. API 키를 코드에 그대로 적으면 안 되나요?</div><div class="qa-a">외부에 유출되면 다른 사람이 내 요금으로 AI를 쓸 수 있으므로 반드시 <strong>환경변수(`.env`, 5-7)</strong>에 따로 보관해야 합니다.</div></div>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-
-        '<section id="sec-lab" class="section-block">' +
-          '<div class="eyebrow">INTERACTIVE LAB · 교육용 시뮬레이션 (연습용 가상 자료)</div>' +
-          '<h2 class="sec-title">체험하기</h2>' +
-          '<p class="sec-desc">왼쪽에서 카페 메뉴코드를 눌러 API에 요청을 보내고, 오른쪽에 돌아오는 표준 JSON 응답(이름·가격·판매 상태)을 확인해 보세요.</p>' +
-          '<div class="lab-grid">' +
-            '<div class="lab-card">' +
-              '<div class="lab-head"><span>카페 메뉴 API 요청 보내기</span><span style="color:var(--blue);">REQUEST</span></div>' +
-              '<div class="lab-body">' +
-                '<div class="btn-row">' +
-                  Object.keys(MENUS_DB_1_4).map(function (m) {
-                    return '<button type="button" class="opt-btn ' + (s.menu === m ? 'active' : '') + '" onclick="wikiAct(\'1-4\',\'setMenu\',\'' + m + '\')">' + m + ' (' + MENUS_DB_1_4[m].name + ')</button>';
-                  }).join('') +
-                '</div>' +
-                '<pre class="code-pre">GET https://api.cafe-demo.example/api/menus/' + cur.menu_code + '\nAuthorization: Bearer ********</pre>' +
-                '<div class="tip-box"><strong>확인 포인트:</strong> 요청 주소 끝의 메뉴코드만 바뀌어도 주방(서버)이 정확히 그 메뉴의 JSON 트레이를 골라 내려줍니다(4-2 Tool Calling과 바로 연결됩니다!).</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="lab-card">' +
-              '<div class="lab-head"><span>서버 JSON 응답 결과</span><span style="color:var(--green);">200 OK</span></div>' +
-              '<div class="lab-body">' +
-                '<pre class="code-pre">' + wiki.esc(JSON.stringify(cur, null, 2)) + '</pre>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-
-        '<section id="sec-tools" class="section-block">' +
-          '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
-          '<h2 class="sec-title">상황별 추천 도구 (무료 최우선 · 인기 유료) &amp; 핵심 요약</h2>' +
-          '<div class="tools-grid">' +
-            wiki.renderToolDirectory('1-4') +
-            '<div class="card-panel">' +
-              '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
-              '<ul class="sum-list">' +
-                '<li><span class="sum-num">1</span><span><strong>API</strong>는 홀과 주방 사이를 안전하게 잇는 주문 직원(공식 창구)입니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span><strong>JSON</strong>은 키와 값 이름표를 붙여 보내는 공통 데이터 포장 규격입니다.</span></li>' +
-                '<li><span class="sum-num">3</span><span>4장의 AI 함수 호출(Tool Calling)과 MCP 커넥터도 내부적으로는 API와 JSON으로 통신합니다.</span></li>' +
-              '</ul>' +
-              renderRefs([
-                { name: 'MDN: JSON으로 작업하기', url: 'https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/JSON' }
-              ], wiki) +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-        wiki.renderArticleFooter(u)
-      );
-    }
-  });
+  // (※ UNIT 1-4는 위쪽에 최신 2026 무료 AI API · OpenAI 호환 3줄 교체 확장판으로 단일 등록됨)
 
   // ===========================================================================
   // UNIT 1-5: 프론트엔드 vs 백엔드 구조 (P0-18 비밀번호 해시 정정, E-4 손님 주문 저장)

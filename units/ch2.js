@@ -976,18 +976,17 @@
           '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
           '<h2 class="sec-title">상황별 추천 도구 (완전 무료 · 무료 시작 · 유료) &amp; 핵심 요약</h2>' +
           '<div class="tools-grid">' +
-            wiki.renderToolDirectory('2-5') +
+            wiki.renderToolDirectory('2-4') +
             '<div class="card-panel">' +
               '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
               '<ul class="sum-list">' +
-                '<li><span class="sum-num">1</span><span><strong>VLM</strong>은 비전 인코더(눈) + 프로젝터(통역사) + LLM(두뇌)을 결합해 사진·표·메뉴판·화면 캡처를 문맥까지 이해합니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span>큰 그림 전체를 넣으면 작은 숫자를 오독하기 쉬우므로 <strong>핵심 구역 고해상도 확대(Crop) + 원본 육안 대조</strong>가 필수입니다.</span></li>' +
-                '<li><span class="sum-num">3</span><span>실제 회사 기밀 도면은 반드시 <strong>로컬 VLM(3-3 · 3-5)</strong>만 쓰고, 음악·음성 립싱크 멀티모달은 <strong>출연자 동의와 상업 약관</strong>을 확인하세요.</span></li>' +
+                '<li><span class="sum-num">1</span><span><strong>프롬프트</strong>는 마법 주문이 아니라 <strong>역할 · 맥락 · 출력 형식 · 금지 규칙</strong> 4칸으로 적는 업무 지시서입니다.</span></li>' +
+                '<li><span class="sum-num">2</span><span>긴 설명보다 원하는 형식의 <strong>예시 1줄(Few-Shot)</strong>과 <strong>"없으면 확인 불가(미정)"</strong> 규칙이 훨씬 잘 통합니다.</span></li>' +
+                '<li><span class="sum-num">3</span><span>잘 통하는 업무별 프롬프트는 매번 다시 치지 말고 4-3의 <strong>`SKILL.md`</strong>로 저장해 재사용하세요.</span></li>' +
               '</ul>' +
               renderRefs([
-                { name: 'Google Gemini 이미지 이해 공식 문서', url: 'https://ai.google.dev/gemini-api/docs/image-understanding' },
-                { name: 'Ollama Vision 모델 공식 안내', url: 'https://docs.ollama.com/capabilities/vision' },
-                { name: 'ElevenLabs Lipsync 공식 발표 (2026-12)', url: 'https://elevenlabs.io/blog/eleven-lipsync' }
+                { name: 'Claude Console 프롬프트 도구 (platform.claude.com)', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-tools' },
+                { name: 'Google Gemini 프롬프트 설계 가이드', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies' }
               ], wiki) +
             '</div>' +
           '</div>' +
@@ -1373,15 +1372,15 @@
 
         '<section id="sec-tools" class="section-block">' +
           '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
-          '<h2 class="sec-title">상황별 추천 도구 (무료 최우선 · 인기 유료) &amp; 핵심 요약</h2>' +
+          '<h2 class="sec-title">상황별 추천 도구 (완전 무료 · 무료 시작 · 유료) &amp; 핵심 요약</h2>' +
           '<div class="tools-grid">' +
-            wiki.renderToolDirectory('2-6') +
+            wiki.renderToolDirectory('2-5') +
             '<div class="card-panel">' +
               '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
               '<ul class="sum-list">' +
-                '<li><span class="sum-num">1</span><span><strong>환각</strong>은 LLM이 모르는 질문에도 그럴듯한 단어로 빈칸을 채우려다 생기는 구조적 현상입니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span><strong>원문 첨부(RAG) + 확인 불가 규칙 + 출처 강제</strong>는 환각을 줄이는 데 도움이 됩니다. 중요한 수치는 원문과 대조하세요.</span></li>' +
-                '<li><span class="sum-num">3</span><span>Temperature는 일관성만 조절하며, 남의 문서 입력과 AI 생성물 외부 배포 시 <strong>저작권과 사실 여부</strong>를 반드시 확인하세요.</span></li>' +
+                '<li><span class="sum-num">1</span><span><strong>VLM</strong>은 비전 인코더(눈) + 프로젝터(통역사) + LLM(두뇌)을 결합해 사진·표·메뉴판·화면 캡처를 문맥까지 이해합니다.</span></li>' +
+                '<li><span class="sum-num">2</span><span>큰 그림 전체를 넣으면 작은 숫자를 오독하기 쉬우므로 <strong>핵심 구역 고해상도 확대(Crop) + 원본 육안 대조</strong>가 필수입니다.</span></li>' +
+                '<li><span class="sum-num">3</span><span>실제 회사 기밀 도면은 반드시 <strong>로컬 VLM(3-3 · 3-5)</strong>만 쓰고, 음악·음성 립싱크 멀티모달은 <strong>출연자 동의와 상업 약관</strong>을 확인하세요.</span></li>' +
               '</ul>' +
               renderRefs([
                 { name: 'Google Gemini 이미지 이해 공식 문서', url: 'https://ai.google.dev/gemini-api/docs/image-understanding' },

@@ -1643,11 +1643,21 @@
     '    if not files:\n' +
     '        return "- 엑셀 자료 없음"\n' +
     '    df = pd.concat([pd.read_excel(p).assign(원본파일=p.name) for p in files], ignore_index=True)\n\n' +
-    '    def judge(row):\n' +
-    '        if any(pd.isna(row[c]) for c in RULES):\n' +
+    '    missing = [c for c in RULES if c not in df.columns]\n' +
+    '    if missing:\n' +
+    '        return f"- [확인 필요] 엑셀에 필요한 열이 없음: {missing}"\n\n' +
+    '    # 7-1과 같은 방식: 빈칸과 숫자 아닌 글자("미측정" 등)를 나눠서 판정\n' +
+    '    raw = df[list(RULES)].astype("string").apply(lambda c: c.str.strip())\n' +
+    '    nums = raw.apply(pd.to_numeric, errors="coerce")\n' +
+    '    blank = raw.isna() | raw.eq("")\n' +
+    '    bad = (~blank & nums.isna()) | nums.isin([float("inf"), -float("inf")])\n\n' +
+    '    def judge(idx):\n' +
+    '        if bad.loc[idx].any():\n' +
+    '            return "형식오류(숫자 아님)"\n' +
+    '        if blank.loc[idx].any():\n' +
     '            return "확인필요(빈칸)"\n' +
-    '        return "기준미달" if any(row[c] < v for c, v in RULES.items()) else "정상"\n\n' +
-    '    df["판정"] = df.apply(judge, axis=1)\n' +
+    '        return "기준미달" if any(nums.loc[idx, c] < v for c, v in RULES.items()) else "정상"\n\n' +
+    '    df["판정"] = [judge(i) for i in df.index]\n' +
     '    df.to_excel(OUT / "판정결과.xlsx", index=False)\n' +
     '    lines = [f"- 파일 {len(files)}개, {len(df)}행 확인"]\n' +
     '    lines += [f"- {name}: {n}건" for name, n in df["판정"].value_counts().items()]\n' +
@@ -1711,8 +1721,11 @@
     'cd /d "%~dp0"\n' +
     'set PYTHONUTF8=1\n' +
     '".venv\\Scripts\\python.exe" run_all.py >> run_log.txt 2>&1\n' +
-    'echo 완료되었습니다. 결과는 output\\업무보고_초안.md와 run_log.txt를 확인하세요.\n' +
-    'pause';
+    'set RC=%ERRORLEVEL%\n' +
+    'if "%RC%"=="0" echo [OK] Done. Check the output folder.\n' +
+    'if not "%RC%"=="0" echo [FAILED] Check run_log.txt in this folder.\n' +
+    'timeout /t 15\n' +
+    'exit /b %RC%';
 
   var ROADMAP_ITEMS_7_8 = [
     { key: 's1', title: '1단계 · 기초 & 첫 파이썬 자동화 (7-1)', desc: 'VS Code·가상환경(.venv)을 세팅하고 7-1 엑셀 병합·빈칸 판정을 직접 실행해 검산했다.' },
@@ -1858,6 +1871,7 @@
           '<details>' +
             '<summary style="cursor:pointer;font-weight:700;font-size:14px;padding:4px 0;">더블클릭 · 4-6 작업 스케줄러용 실행.bat 보기</summary>' +
             '<pre class="code-pre" style="margin-top:8px;">' + wiki.esc(RUN_BAT_7_8) + '</pre>' +
+            '<div class="tip-box" style="margin-top:8px;"><strong>결과 읽는 법:</strong> <code>[OK]</code>가 나오면 성공이니 <code>output</code> 폴더를 열어 보고, <code>[FAILED]</code>가 나오면 실패이니 <code>run_log.txt</code> 맨 아래의 오류를 확인하세요. 창은 15초 뒤 저절로 닫힙니다. (한글 깨짐을 막으려고 창 안내는 영어로 적었습니다)</div>' +
           '</details>' +
         '</div>' +
         '<div class="card-panel" style="margin-bottom:22px;padding:18px 20px;border:1px solid var(--border);border-radius:18px;background:var(--card);">' +

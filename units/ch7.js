@@ -1860,6 +1860,20 @@
             '<pre class="code-pre" style="margin-top:8px;">' + wiki.esc(RUN_BAT_7_8) + '</pre>' +
           '</details>' +
         '</div>' +
+        '<div class="card-panel" style="margin-bottom:22px;padding:18px 20px;border:1px solid var(--border);border-radius:18px;background:var(--card);">' +
+          '<div class="eyebrow" style="margin-bottom:6px;">WEEKEND PROJECTS · 실무 이후 확장해 보는 개인 AI 자동화 3대장</div>' +
+          '<h3 style="font-size:17px;font-weight:700;margin-bottom:10px;">7장 졸업 과제 이후 주말에 만들어 볼 수 있는 대표 프로젝트 3가지</h3>' +
+          '<div style="overflow-x:auto;">' +
+            '<table class="cmp-table" style="font-size:13.2px;">' +
+              '<thead><tr><th>프로젝트</th><th>핵심 기능</th><th>바로 연결되는 우리 백과사전 단원</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong>1. AI 운영체제 대시보드</strong></td><td>이메일·일정·할 일을 한 화면에 모아 놓친 업무를 자동 요약</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'4-7\')">4-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'6-7\')">6-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'7-6\')">7-6</button></td></tr>' +
+                '<tr><td><strong>2. AI 세컨드 브레인 (개인 지식 창고)</strong></td><td>메모·회의 기록·과거 의사결정 맥락을 쌓아두고 새 기획 때 검색</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'2-7\')">2-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'7-3\')">7-3</button> (Obsidian + 로컬 RAG)</td></tr>' +
+                '<tr><td><strong>3. 콘텐츠 · 반응 분석 에이전트</strong></td><td>조회수·댓글·피드백을 분석해 다음 주제와 초안 추천 (게시는 사람 승인!)</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'4-3\')">4-3</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'4-8\')">4-8</button> (스킬 팩 + HITL)</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
         '<div class="lab-grid">' +
           '<div class="lab-card">' +
             '<div class="lab-head"><span>나만의 5단계 AI 업무 시스템 체크리스트</span><div class="btn-row"><span style="color:var(--blue);font-weight:700;">달성률 ' + pct + '% (' + doneCnt + '/5)</span><button type="button" class="pill-btn" style="padding:2px 8px;font-size:11px;" onclick="wikiAct(\'7-8\',\'resetRoadmap\')">초기화</button></div></div>' +

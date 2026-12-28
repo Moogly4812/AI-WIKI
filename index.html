@@ -831,7 +831,7 @@
         </div>
         <div class="sb-tabs">
           <button type="button" id="sbTabCur" class="active" onclick="setSbTab('curriculum')">목차 (57)</button>
-          <button type="button" id="sbTabGloss" onclick="setSbTab('glossary')">용어 사전 (48)</button>
+          <button type="button" id="sbTabGloss" onclick="setSbTab('glossary')">용어 사전 (53)</button>
         </div>
       </div>
       <div class="sb-body" id="sbBody"></div>
@@ -888,13 +888,13 @@
         chev: svgIcon('<polyline points="9 6 15 12 9 18"/>', 15),
         sun: svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>', 18),
         moon: svgIcon('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>', 18),
-        menu: svgIcon('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>', 19),
-        search: svgIcon('<circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/>', 15),
-        bulb: svgIcon('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>', 18),
-        target: svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>', 18),
-        shield: svgIcon('<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/>', 18),
-        play: svgIcon('<polygon points="8 5 19 12 8 19 8 5" fill="currentColor" stroke="none"/>', 20),
-        close: svgIcon('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', 19)
+        '오픈웨이트': { short: '학습이 끝난 AI 모델의 가중치 파일을 공개해 누구나 내려받아 실행할 수 있게 한 모델', desc: '학습 데이터와 전체 학습 코드까지 공개하는 완전 오픈소스와 구분됩니다. 무료 다운로드 가능 여부와 별개로 모델별 상업 이용 라이선스를 확인해야 합니다.', analogy: '비밀 조리법 전체 대신 완성된 소스 통을 무료로 나눠 주는 방식이며, 가게에서 팔아도 되는지 표시(라이선스)를 꼭 봐야 합니다.', use: 'Gemma 4(Apache 2.0), Qwen 3.x/4, Llama(3-3)', rel: ['추론 엔진', '양자화', '로컬'] },
+        'OAuth': { short: '비밀번호를 직접 넘기지 않고 허가된 범위의 출입증(토큰)만 발급하는 표준 인증 방식', desc: '외부 앱(Google Drive, Notion, GitHub 등)을 AI 커넥터에 연결할 때 계정 비밀번호 대신 읽기·쓰기 범위가 제한된 임시 토큰을 발급합니다.', analogy: '집 현관 열쇠(비밀번호)를 통째로 주지 않고, 거실만 열 수 있는 기간 한정 방문 카드를 발급하는 방식입니다.', use: '원격 MCP 커넥터 로그인, GitHub·Google 계정 연동(4-4)', rel: ['API', 'MCP', '커넥터'] },
+        '훅(Hooks)': { short: 'AI 에이전트가 파일을 고치거나 명령을 실행하기 전후에 자동으로 강제 실행되는 안전·검증 스크립트', desc: '스킬(SKILL.md)이 AI에게 말로 부탁하는 지침이라면, 훅(Hooks)은 코드가 실행 전후 시점에 반드시 동작하도록 걸어두는 자동 검문소입니다.', analogy: '구두 안내판(스킬)과 달리, 출입문을 통과할 때마다 자동으로 작동하는 보안 게이트와 자동 점검 센서입니다.', use: 'Claude Code .claude/hooks/ 자동 포맷팅·위험 명령 차단(4-3)', rel: ['스킬', 'SKILL.md', '에이전트', 'HITL'] },
+        'SSD 오프로딩': { short: 'GPU VRAM과 RAM에 다 못 올리는 대형 AI 모델 가중치를 NVMe SSD에서 필요할 때 읽어와 실행하는 기법', desc: '메모리가 부족한 일반 Mac·PC에서도 활성 파라미터가 적은 MoE 모델을 GPU·RAM·SSD 3계층으로 나눠 실행하게 돕습니다. 단, SSD 대역폭 한계로 속도는 환경에 따라 달라집니다.', analogy: '책상(VRAM)과 보조 테이블(RAM)에 자주 쓰는 책만 두고, 가끔 필요한 사전은 옆 책장(NVMe SSD)에서 즉시 꺼내 보는 방식입니다.', use: 'Magnitude(GPU+RAM+SSD), Rapid-MLX --ssd-offload(3-2, 3-5)', rel: ['VRAM', 'MoE', '양자화', '추론 엔진'] },
+        'MoE': { short: '질문마다 전체 신경망 대신 관련 전문가 모듈 일부만 활성화해 계산하는 AI 모델 구조', desc: 'Mixture of Experts(혼합 전문가)의 약자입니다. 전체 파라미터 수는 크지만 토큰 1개를 만들 때 실제 계산하는 활성 파라미터가 적어 메모리·속도 효율이 높고 SSD 오프로딩과 궁합이 좋습니다.', analogy: '직원 100명이 있는 회사에서 질문 1개가 들어올 때마다 관련 담당자 3~4명만 출동해 빠르게 답하는 구조입니다.', use: 'Qwen MoE 계열, DeepSeek 등 대형 로컬·클라우드 모델(3-2, 3-3)', rel: ['LLM', 'VRAM', 'SSD 오프로딩'] },
+        '세컨드 브레인': { short: '나의 메모·자료·과거 의사결정 맥락을 한곳에 쌓아두고 AI 검색(RAG)으로 꺼내 쓰는 개인 지식 창고', desc: '머릿속에 흩어진 아이디어와 회의 기록을 마크다운·노션·로컬 폴더에 꾸준히 모아두고, 새 기획을 할 때 AI로 과거 맥락을 바로 찾아 연결하는 워크플로우입니다.', analogy: '언제든 필요한 과거 메모와 결정 이유를 3초 만에 펼쳐 보여주는 나만의 개인 도서관입니다.', use: 'Obsidian + 로컬 RAG(7-3), 주말 AI 자동화 3대장(7-8)', rel: ['RAG', '임베딩', '로컬'] },
+        'A2A': { short: '서로 다른 AI 에이전트끼리 작업과 결과를 주고받는 개방형 협업 통신 표준(Agent2Agent)', desc: 'MCP가 "에이전트 ↔ 도구/파일" 연결 규격이라면, A2A는 서로 다른 프레임워크나 회사가 만든 에이전트끼리 역할을 확인(Agent Card)하고 업무를 위임하는 협업 프로토콜입니다.', analogy: 'MCP가 직원에게 도구를 쥐여 주는 USB-C 포트라면, A2A는 서로 다른 부서 직원끼리 쓰는 공식 업무 협조전 양식입니다.', use: '멀티 에이전트 · AI 사무소 연동(4-5)', rel: ['MCP', '에이전트', '오케스트레이션'] }
       };
 
       // =======================================================================
@@ -2014,7 +2014,7 @@
             '<div class="btn-row" style="margin-top:22px;">' +
               '<button type="button" class="pill-btn primary" onclick="openUnit(\'7-1\')">추천 첫 실습 · 7-1 엑셀 자동 정리 →</button>' +
               '<button type="button" class="pill-btn" onclick="openUnit(\'1-1\')">1-1 기초부터 순서대로 보기</button>' +
-              '<button type="button" class="pill-btn" onclick="openTerm(\'RAG\')">용어 사전 (48개)</button>' +
+              '<button type="button" class="pill-btn" onclick="openTerm(\'RAG\')">용어 사전 (53개)</button>' +
             '</div>' +
           '</section>' +
 
@@ -2253,14 +2253,14 @@
   <!-- =========================================================================
        CHAPTER MODULES (units/ch1.js ~ ch7.js, videos.js) — A-19 캐시 방지 버전
        ========================================================================= -->
-  <script src="./units/ch1.js?v=20261228b"></script>
-  <script src="./units/ch2.js?v=20261228b"></script>
-  <script src="./units/ch3.js?v=20261228b"></script>
-  <script src="./units/ch4.js?v=20261228b"></script>
-  <script src="./units/ch5.js?v=20261228b"></script>
-  <script src="./units/ch6.js?v=20261228b"></script>
-  <script src="./units/ch7.js?v=20261228b"></script>
-  <script src="./units/videos.js?v=20261228b"></script>
+  <script src="./units/ch1.js?v=20261228c"></script>
+  <script src="./units/ch2.js?v=20261228c"></script>
+  <script src="./units/ch3.js?v=20261228c"></script>
+  <script src="./units/ch4.js?v=20261228c"></script>
+  <script src="./units/ch5.js?v=20261228c"></script>
+  <script src="./units/ch6.js?v=20261228c"></script>
+  <script src="./units/ch7.js?v=20261228c"></script>
+  <script src="./units/videos.js?v=20261228c"></script>
   <script>
     if (window.WIKI && typeof window.WIKI.boot === 'function') {
       window.WIKI.boot();

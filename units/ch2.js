@@ -1181,227 +1181,20 @@
               '</div>' +
             '</div>' +
           '</div>' +
-        '</section>' +
-
-        '<section id="sec-tools" class="section-block">' +
-          '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
-          '<h2 class="sec-title">상황별 추천 도구 (완전 무료 · 무료 시작 · 유료) &amp; 핵심 요약</h2>' +
-          '<div class="tools-grid">' +
-            wiki.renderToolDirectory('2-5') +
-            '<div class="card-panel">' +
-              '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
-              '<ul class="sum-list">' +
-                '<li><span class="sum-num">1</span><span><strong>VLM</strong>은 비전 인코더(눈)와 통역사를 붙여 사진·표·메뉴판·화면 캡처를 문맥까지 함께 이해하는 모델입니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span>대량 단순 글자 뽑기는 <strong>OCR·파서(3-7)</strong>, 병합 표·변경 비교(7-4)·화면 디버깅(6-5)은 <strong>VLM</strong>이 유리합니다.</span></li>' +
-                '<li><span class="sum-num">3</span><span>흐리거나 작은 숫자는 오독할 수 있으므로 <strong>구역 확대 캡처 + 사람 최종 대조</strong>를 병행하고, 기밀 이미지는 <strong>로컬 VLM</strong>만 쓰세요.</span></li>' +
-              '</ul>' +
-              renderRefs([
-                { name: 'Google Gemini 이미지 이해 공식 문서', url: 'https://ai.google.dev/gemini-api/docs/image-understanding' },
-                { name: 'Ollama Vision 모델 공식 안내', url: 'https://docs.ollama.com/capabilities/vision' }
-              ], wiki) +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-        wiki.renderArticleFooter(u)
-      );
-    }
-  });
-
-  // ===========================================================================
-  // UNIT 2-6: 환각(Hallucination) 원인과 방지 (P0-19 면접 지원자, E-12 M-999, P1-9 Temp, P1-28 가상 점수 제거, 8-C 저작권)
-  // ===========================================================================
-  function evalHallucination2_6(s) {
-    // 핵심 방어 장치 3종(원문 첨부, 확인 불가 지침, 출처 강제)만 방어 수준에 반영!
-    // P1-9: Temperature는 일관성 조절일 뿐 환각 자체를 막지 않으므로 핵심 방어 카운트에서 제외하고 별도 해설 표시
-    var met = (s.attachDoc ? 1 : 0) + (s.sayUnknown ? 1 : 0) + (s.citeSource ? 1 : 0);
-    var color = met === 3 ? 'var(--green)' : (met >= 1 ? 'var(--amber)' : 'var(--red)');
-    var label = met === 3 ? '방어 준비 양호 (핵심 3/3 적용)' : (met >= 1 ? '부분 방어 (핵심 ' + met + '/3 · 보강 필요)' : '무방비 상태 (핵심 0/3 · 환각 위험 높음)');
-
-    var answer = '';
-    if (!s.attachDoc && !s.sayUnknown) {
-      answer =
-        '[환각 발생 예시 — 없는 메뉴와 규정 번호를 지어냄!]\n' +
-        '"신메뉴 M-999(트러플 크림 라떼)의 판매 가격은 매장 규정 CAFE-99881(2026년 3월 개정판 14쪽)에 따라 7,500원입니다."\n\n' +
-        '-> 실제 검증: M-999 메뉴도, CAFE-99881 규정 번호도, 7,500원 가격도 모두 LLM이 그럴듯하게 지어낸 가짜 정보입니다!';
-    } else if (!s.attachDoc && s.sayUnknown) {
-      answer =
-        '[환각 차단 예시 — 솔직한 거절]\n' +
-        '"제공된 자료에 메뉴코드 M-999의 가격 정보가 없어 확인 불가합니다. 최신 매장 메뉴표를 첨부해 주시면 정확히 안내해 드리겠습니다."';
-    } else if (s.attachDoc && !s.citeSource) {
-      answer =
-        '[근거 기반 답변 (출처 미표기)]\n' +
-        '"첨부된 메뉴표에 M-999는 등록되어 있지 않으며, 비슷한 가격대 메뉴로는 치즈케이크(M-309, 7,000원)가 있습니다."\n\n' +
-        '-> 개선 여지: 맞지만 어느 파일 몇 번째 줄을 근거로 확인했는지 출처가 없어 사람이 재검증할 때 시간이 더 걸립니다.';
-    } else {
-      answer =
-        '[실무 안전 답변 — 근거 + 출처 + 없는 항목 구분]\n' +
-        '- 메뉴코드 M-999 가격: 첨부 문서에 없음 -> 확인 불가\n' +
-        '- 유사 등록 메뉴 참고: M-309 치즈케이크 7,000원 (판매 중)\n' +
-        '- 근거 출처: [매장_메뉴표_v2.xlsx · 5행]';
-    }
-    var tempNote = s.lowTemp
-      ? '※ Temperature 0.1 참고: 답변 문장의 일관성은 높아지지만, 근거 없는 사실을 검증하거나 환각 자체를 없애 주지는 못합니다.'
-      : '※ 핵심 방어 3가지(원문 첨부 · 확인 불가 지침 · 출처 표기)가 환각을 줄이는 진짜 안전장치입니다.';
-    return { met: met, color: color, label: label, answer: answer, tempNote: tempNote };
-  }
-
-  W.registerUnit('2-6', {
-    analogy: {
-      tag: '2-6 역할 비유 · 모르는 질문에도 당당하게 즉흥 작문하는 "임기응변 면접 지원자"',
-      text: 'LLM은 모르면 침묵하는 대신 가장 그럴듯한 다음 단어를 이어 붙이도록 훈련되어 있습니다. 그래서 없는 메뉴코드(M-999)나 비공개 규정을 물으면 거짓말할 의도 없이도 천연덕스럽게 가짜 규정 번호와 가격을 지어냅니다.'
-    },
-    videos: [
-      { id: '4JDVS-JyYNc', title: 'AI 헛소리는 버그 아니다... 할루시네이션 구조적 이유, 최신 기술, 꿀팁', ch: '안될공학 · 15분' },
-      { id: 'g1cwHO60u68', title: '인공지능의 환각현상 할루시네이션 잡는 방법 (맞춤 지침 설정)', ch: '유쾌한써니 · 3분' }
-    ],
-    popups: [
-      { step: '01 · 발생 원인', title: '확률 기반 다음 단어 생성', desc: 'LLM은 사실 검증기가 아니라 "문맥상 가장 자연스러운 문장"을 이어 쓰는 확률 엔진입니다. 없는 메뉴코드(M-999)를 물어도 그럴듯한 가격과 규정 번호로 빈칸을 채웁니다.', ex: '면접 지원자 비유: "모릅니다"라고 말하면 감점될까 봐 본인이 아는 비슷한 단어들을 엮어 유창하게 둘러대는 상황입니다.' },
-      { step: '02 · 위험한 유형', title: '가짜 가격 · 가짜 규정 번호 · 가짜 논문', desc: '실존하지 않는 규정 번호, 없는 논문 제목, 틀린 가격·날짜를 확신에 찬 어조로 제시해 실무자가 깜빡 속기 쉽습니다.', ex: '주의: Temperature를 낮춘다고 사실이 검증되는 게 아닙니다. 틀린 답을 더 일관되게 반복할 뿐입니다.' },
-      { step: '03 · 핵심 방어막 3종', title: '원문 첨부(RAG) + "확인 불가" 지침 + 출처 강제', desc: '기억에 묻지 말고 원문 문서를 직접 건네며(2-7 RAG), "문서에 없으면 확인 불가(미정)로 쓰고 모든 수치 옆에 파일·쪽수를 적어라" 지침을 넣으면 환각을 줄이는 데 큰 도움이 됩니다.', ex: '면접 비유: "모르는 문제는 찍지 말고 빈칸으로 둬도 감점 없다"고 규칙을 명확히 알려주고 참고서를 펼쳐 주는 것입니다.' },
-      { step: '04 · 저작권 · 생성물 최종 확인', title: '원문 대조 + 저작권·회사 명의 배포 검토', desc: '중요한 수치·계약·법령은 반드시 원문과 대조하세요. 또한 <strong>남의 문서를 AI에 넣을 때는 저작권·열람 약관을 확인</strong>하고, <strong>AI가 만든 글·이미지를 회사 이름으로 내보낼 때도 사실 오류와 저작권 침해 여부를 반드시 검토</strong>해야 합니다.', ex: '책임 원칙: AI가 만든 결과물을 대외적으로 배포했을 때의 책임은 작성자와 회사에 있습니다.' }
-    ],
-    tools: [
-      mkTool('출처 강제 문서 분석기 (비기밀용)', 'Google NotebookLM', ['환각 방어 1순위', '무료 플랜(한도 있음)', '외부 통신'],
-        '내가 올린 PDF·문서 안에서만 답하도록 설계되어 있으며, 문장마다 원문 구절로 바로 이동하는 인용 번호([1], [2])를 달아줍니다. (무료 플랜으로 시작 가능 · 노트북/소스 수 한도 존재)',
-        '기밀이 없는 학습 문서·운영 안내 연습 파일로 근거 기반 요약을 만들 때',
-        'notebooklm.google.com에 연습 문서를 올리고 인용 배지를 눌러 원문 하이라이트와 숫자가 맞는지 직접 대조해 보세요.',
-        '기밀 문서나 저작권이 제한된 유료 규격서는 업로드하지 말고 7-3 로컬 RAG와 라이선스를 확인하세요.', 'mix'),
-      mkTool('실시간 출처 링크 검색 AI', 'Perplexity (무료 플랜)', ['팩트체크 추천', '무료 플랜', '외부 통신'],
-        '실시간 웹 검색 결과를 먼저 읽은 뒤 문장마다 실제 웹사이트 출처 링크를 붙여 답해 주는 AI 검색 도구입니다.',
-        '최신 제품 종료 여부, 요금제 변경, 뉴스처럼 최신 사실 확인이 필요할 때',
-        '답변 위쪽 출처 카드 링크를 직접 눌러 원문 페이지의 날짜와 숫자가 일치하는지 확인하세요.',
-        'AI 요약만 믿지 말고 링크 원문 1차 출처를 확인하는 습관이 중요합니다.'),
-      mkTool('로컬 문서 기반 질의 전용 모드', 'AnythingLLM (Query 모드) / Open WebUI', ['보안 1순위', '오픈소스 무료', '윈도우 실행 가능'],
-        '사내 기밀 문서를 내 PC 로컬에 올려두고 Chat Mode를 "Query(문서 기반 질의 전용)"로 설정해 문서 밖 추측을 억제합니다.',
-        '외부 전송 불가한 사내 문서를 다루면서 로컬 AI의 환각을 줄이고 싶을 때',
-        'AnythingLLM 작업 공간 설정에서 Query 모드를 켜고, 시스템 지침에 "문서에 없으면 확인 불가"를 넣으세요.',
-        '실제 정확도는 7-3처럼 "문서에 없는 질문"을 섞어 직접 시험해 검증해야 합니다.'),
-      mkTool('2개 모델 교차 검토 습관', '교차 검증 (작성 모델 ≠ 검수 모델)', ['실무 습관', '무료 플랜', '외부·로컬'],
-        '중요한 초안을 작성한 AI에게 다시 묻지 않고, 다른 모델(또는 사람)에게 "원문과 대조해 없는 수치와 과장만 찾아줘"라고 교차 검수합니다.',
-        '보고서나 공지문을 내보내기 전 내가 놓친 환각이나 오기를 한 번 더 걸러낼 때',
-        '같은 채팅창에서 "맞아?"라고 물으면 자기 실수를 합리화하는 경향이 있으므로 새 채팅이나 다른 모델로 검수하세요.',
-        '최종 수치·날짜·계약 조건은 항상 사람이 원문과 직접 대조해야 합니다.'),
-      mkTool('인기 유료 · 심층 출처 리서치', 'Perplexity Pro / ChatGPT Deep Research', ['인기 유료 TOP', '월 구독', '외부 통신'],
-        '여러 웹 자료와 공개 PDF를 탐색·교차 검증해 각주와 출처 링크가 달린 리포트 초안을 만들어 줍니다.',
-        '기밀이 없는 시장 조사나 공개 기술 비교 리포트를 출처와 함께 빠르게 준비할 때',
-        '리포트 속 핵심 숫자와 공식 발표 날짜는 각주 링크를 눌러 원문을 직접 확인하세요.', 'paid')
-    ],
-    initialState: { attachDoc: false, sayUnknown: false, citeSource: false, lowTemp: false },
-    handlers: {
-      toggle: function (s, wiki, key) { s[key] = !s[key]; wiki.renderMain(); },
-      setSafeAll: function (s, wiki) {
-        s.attachDoc = true; s.sayUnknown = true; s.citeSource = true; s.lowTemp = true;
-        wiki.renderMain();
-      },
-      setRiskyAll: function (s, wiki) {
-        s.attachDoc = false; s.sayUnknown = false; s.citeSource = false; s.lowTemp = false;
-        wiki.renderMain();
-      }
-    },
-    render: function (u, wiki) {
-      var s = wiki.getLabState('2-6');
-      var res = evalHallucination2_6(s);
-
-      return (
-        wiki.renderJumpBar('비교 & 오해') +
-        wiki.renderHeroSection(
-          u,
-          '환각(Hallucination)은 AI의 고장이 아니라<br/>"그럴듯한 빈칸 채우기" 본능이 만든 구조적 현상입니다.',
-          'LLM은 사실 검증 엔진이 아니라 문맥상 가장 자연스러운 다음 단어를 예측하는 구조입니다. 환각을 줄이는 3대 방어 장치와 저작권·생성물 확인 원칙을 함께 익힙니다.',
-          [
-            { k: '왜 거짓말을 할까?', v: '없는 메뉴코드(M-999)나 비공개 규정을 물어도 침묵하지 않고 확률상 자연스러워 보이는 숫자와 출처를 이어 붙이기 때문입니다.' },
-            { k: '환각을 줄이는 3대 방어 장치', v: '① 원문 자료 직접 첨부(RAG) ② "근거 없으면 확인 불가(미정)" 지침 ③ 출처 파일·쪽수 강제 표기 — 환각을 줄이는 데 도움이 됩니다. <strong>중요한 수치는 반드시 원문과 대조하세요.</strong>' },
-            { k: '저작권 · 생성물 최종 확인', v: '남의 문서를 AI에 넣을 때는 <strong>저작권·이용 약관</strong>을 확인하고, AI가 만든 글·이미지를 회사 이름으로 내보낼 때도 <strong>사실 오류와 저작권 문제</strong>를 반드시 검토하세요.' }
-          ],
-          ['환각', 'LLM', 'RAG', '프롬프트']
-        ) +
-
-        '<section id="sec-diagram" class="section-block">' +
-          '<div class="eyebrow">GRAPHIC ILLUSTRATION</div>' +
-          '<h2 class="sec-title">환각이 생기는 이유와 방어막으로 줄이는 4단계 구조</h2>' +
-          '<div class="diag-box">' +
-            '<div class="diag-top"><span style="font-size:14px;color:var(--text-2);">기억에만 의존하면 가짜 가격이 튀어나오지만, 원문 근거와 거절 규칙을 주면 환각 위험을 크게 줄일 수 있습니다.</span><span class="hint-pill">각 블록을 클릭하면 설명 팝업이 열립니다</span></div>' +
-            '<svg class="diag-svg" viewBox="0 0 1000 310">' +
-              '<path class="flow-line" d="M 224 148 L 274 148" stroke="var(--red)" stroke-width="2.5"/>' +
-              '<path class="flow-line" d="M 472 148 L 522 148" stroke="var(--amber)" stroke-width="2.5"/>' +
-              '<path class="flow-line" d="M 722 148 L 772 148" stroke="var(--green)" stroke-width="2.5"/>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-6\',0)">' +
-                '<rect x="24" y="56" width="198" height="184" rx="20" fill="var(--card)" stroke="var(--red)" stroke-width="1.8"/>' +
-                '<rect x="44" y="84" width="158" height="48" rx="10" fill="var(--red-soft)"/>' +
-                '<text x="123" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">없는 메뉴 M-999 질문</text>' +
-                '<text x="123" y="124" text-anchor="middle" font-size="11" fill="var(--text-2)">근거 자료 없음</text>' +
-                '<text x="123" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">1. 확률 빈칸 채우기</text>' +
-                '<text x="123" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">침묵 대신 즉흥 추측</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-6\',1)">' +
-                '<rect x="278" y="56" width="192" height="184" rx="20" fill="var(--card)" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="1.6"/>' +
-                '<rect x="298" y="84" width="152" height="48" rx="10" fill="#111114"/>' +
-                '<text x="374" y="104" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#FF453A">CAFE-99881 (가짜!)</text>' +
-                '<text x="374" y="122" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="#FF9F0A">7,500원 (지어냄!)</text>' +
-                '<text x="374" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--red)">2. 환각 (거짓 확신)</text>' +
-                '<text x="374" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">당당하지만 틀린 정보</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-6\',2)">' +
-                '<rect x="526" y="56" width="194" height="184" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>' +
-                '<rect x="546" y="82" width="154" height="52" rx="10" fill="var(--amber-soft)"/>' +
-                '<text x="623" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">모르면 "확인 불가"</text>' +
-                '<text x="623" y="123" text-anchor="middle" font-size="11" fill="var(--text-2)">출처·쪽수 강제 표기</text>' +
-                '<text x="623" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">3. 지침 가드레일</text>' +
-                '<text x="623" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">거절 탈출구 제공</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-6\',3)">' +
-                '<rect x="776" y="56" width="200" height="184" rx="20" fill="var(--card)" stroke="var(--green)" stroke-width="1.8"/>' +
-                '<rect x="798" y="82" width="156" height="52" rx="10" fill="var(--green-soft)"/>' +
-                '<text x="876" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">원문 첨부 + 사람 대조</text>' +
-                '<text x="876" y="123" text-anchor="middle" font-size="11" fill="var(--text-2)">저작권·사실 최종 확인</text>' +
-                '<text x="876" y="180" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--green)">4. 검증된 답변 활용</text>' +
-                '<text x="876" y="203" text-anchor="middle" font-size="12" fill="var(--text-2)">환각 위험 대폭 축소</text>' +
-              '</g>' +
-            '</svg>' +
-          '</div>' +
-        '</section>' +
-
-        '<section id="sec-compare" class="section-block">' +
-          '<div class="eyebrow">COMPARE &amp; Q&amp;A</div>' +
-          '<h2 class="sec-title">환각 vs 지식 시점 한계 vs 질문 모호함 구분하기</h2>' +
-          '<div class="two-col">' +
-            '<div class="card-panel">' +
-              '<table class="cmp-table">' +
-                '<thead><tr><th>오류 원인</th><th>증상 예시</th><th>가장 빠른 대응</th></tr></thead>' +
+          '<div class="card-panel" style="margin-top:24px;padding:20px 22px;border:1px solid var(--border-strong);border-radius:18px;background:var(--card);">' +
+            '<div class="eyebrow" style="margin-bottom:6px;">BEYOND IMAGES · 오디오 · 음악 · 영상 립싱크 멀티모달 AI (2026-12 기준)</div>' +
+            '<h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">글과 그림을 넘어, 이제 AI는 음악 작곡과 다국어 영상 입 모양(립싱크)까지 다룹니다</h3>' +
+            '<div style="overflow-x:auto;">' +
+              '<table class="cmp-table" style="font-size:13.2px;">' +
+                '<thead><tr><th>영역</th><th>대표 도구 (2026-12 기준)</th><th>할 수 있는 일 · 선택 포인트</th></tr></thead>' +
                 '<tbody>' +
-                  '<tr><td>지식 기준일 한계</td><td>최근 바뀐 요금·종료된 도구를 모름</td><td>웹 검색 켜기 + 공식 홈페이지 날짜 확인</td></tr>' +
-                  '<tr><td>비공개 내부 정보</td><td>우리 매장 메뉴·규정을 엉뚱하게 답함</td><td>원문 파일 첨부 또는 RAG(2-7) 연결</td></tr>' +
-                  '<tr><td>확률 기반 추측</td><td>없는 메뉴 M-999 가격·규정 번호 지어냄</td><td>"확인 불가" 규칙 + 출처 강제 + 원문 대조</td></tr>' +
+                  '<tr><td>음악 · BGM 생성</td><td><strong>Google Lyria 4</strong> vs <strong>Suno (v6.x)</strong></td><td><strong>Lyria 4</strong>는 깔끔한 배경음·악기 편곡·구간 수정·API 연동에 강하고, <strong>Suno</strong>는 보컬이 들어간 긴 완곡·가사 구조·스템 분리에 강합니다.</td></tr>' +
+                  '<tr><td>다국어 더빙 + 립싱크</td><td><strong>ElevenLabs Dubbing v2.5 + Eleven Lipsync</strong></td><td>영상 속 발표자의 목소리 톤을 유지한 채 다른 언어로 번역·더빙하면서, <strong>말하는 사람의 입 모양까지 번역 언어에 맞게 영상으로 동기화</strong>해 교육·홍보 영상 현지화에 활용됩니다.</td></tr>' +
                 '</tbody>' +
               '</table>' +
             '</div>' +
-            '<div class="qa-stack">' +
-              '<div class="qa-item"><div class="qa-q">Q. Temperature를 0.1로 낮추면 환각이 사라지나요?</div><div class="qa-a"><strong>아닙니다!</strong> Temperature는 답변의 <strong>일관성</strong>을 조절할 뿐 사실 여부를 검증하지 않습니다. 환각을 줄이려면 원문 자료를 직접 제공하고(RAG), 근거 없으면 "확인 불가"로 답하게 지시한 뒤, 중요한 숫자는 반드시 원문과 대조해야 합니다.</div></div>' +
-              '<div class="qa-item"><div class="qa-q">Q. AI가 써준 글이나 이미지를 회사 홍보물·문서에 그대로 써도 되나요?</div><div class="qa-a"><strong>반드시 검토해야 합니다!</strong> ① 남의 유료 문서·규격서를 AI에 넣을 때는 저작권·약관을 먼저 확인하고 ② AI가 만든 글·이미지를 회사 이름으로 내보낼 때는 사실 오류, 상표·저작권 침해 여부를 사람이 최종 확인하세요.</div></div>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-
-        '<section id="sec-lab" class="section-block">' +
-          '<div class="eyebrow">INTERACTIVE LAB · 교육용 시뮬레이션 (연습용 가상 자료)</div>' +
-          '<h2 class="sec-title">체험하기</h2>' +
-          '<p class="sec-desc">질문: <em>"우리 카페 신메뉴 M-999의 가격과 관련 규정 번호 알려줘."</em> (실제로는 없는 메뉴코드!)<br/>왼쪽 방어 장치를 켜고 꺼보며 답변 변화를 확인해 보세요. (※ 아래 표시는 방어 장치 적용 수준이며 실제 환각률 실측치가 아닙니다)</p>' +
-          '<div class="lab-grid">' +
-            '<div class="lab-card">' +
-              '<div class="lab-head"><span>환각 방어 장치 (Guardrails)</span><div class="btn-row"><button type="button" class="pill-btn" style="padding:3px 9px;font-size:11.5px;" onclick="wikiAct(\'2-6\',\'setRiskyAll\')">무방비</button><button type="button" class="pill-btn primary" style="padding:3px 9px;font-size:11.5px;" onclick="wikiAct(\'2-6\',\'setSafeAll\')">핵심 3종 적용</button></div></div>' +
-              '<div class="lab-body">' +
-                '<label class="ios-toggle-row"><span><strong>1. 매장 메뉴표 원문 첨부 (RAG)</strong> · 근거 자료 제공</span><input type="checkbox" class="ios-switch" ' + (s.attachDoc ? 'checked' : '') + ' onchange="wikiAct(\'2-6\',\'toggle\',\'attachDoc\')" /></label>' +
-                '<label class="ios-toggle-row"><span><strong>2. "모르면 확인 불가" 지침</strong> · 억지 추측 금지</span><input type="checkbox" class="ios-switch" ' + (s.sayUnknown ? 'checked' : '') + ' onchange="wikiAct(\'2-6\',\'toggle\',\'sayUnknown\')" /></label>' +
-                '<label class="ios-toggle-row"><span><strong>3. 출처 · 행/페이지 번호 강제</strong> · 원문 대조 가능</span><input type="checkbox" class="ios-switch" ' + (s.citeSource ? 'checked' : '') + ' onchange="wikiAct(\'2-6\',\'toggle\',\'citeSource\')" /></label>' +
-                '<label class="ios-toggle-row"><span><strong>(참고) Temperature 0.1</strong> · 일관성 조절 (사실 검증 X)</span><input type="checkbox" class="ios-switch" ' + (s.lowTemp ? 'checked' : '') + ' onchange="wikiAct(\'2-6\',\'toggle\',\'lowTemp\')" /></label>' +
-              '</div>' +
-            '</div>' +
-            '<div class="lab-card">' +
-              '<div class="lab-head"><span>방어 준비 수준 &amp; 가상 답변 예시</span><span style="color:' + res.color + ';">' + res.label + '</span></div>' +
-              '<div class="lab-body">' +
-                '<pre class="code-pre">' + wiki.esc(res.answer) + '</pre>' +
-                '<div class="tip-box">' + wiki.esc(res.tempNote) + '</div>' +
-              '</div>' +
+            '<div class="tip-box" style="margin-top:12px;border-left:3px solid var(--red);">' +
+              '<strong>필수 윤리 · 저작권 주의:</strong> ① 타인의 얼굴·목소리를 본인 동의 없이 더빙·립싱크(딥페이크)하는 행위는 법적·윤리적 문제가 크므로 반드시 <strong>출연자 사전 동의</strong>를 받으세요. ② AI 생성 음악·더빙을 상업 영상·회사 채널에 쓰기 전에는 <strong>무료/유료 플랜별 상업 이용 권리와 워터마크 정책</strong>을 공식 약관에서 먼저 확인하세요.' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1419,7 +1212,9 @@
                 '<li><span class="sum-num">3</span><span>Temperature는 일관성만 조절하며, 남의 문서 입력과 AI 생성물 외부 배포 시 <strong>저작권과 사실 여부</strong>를 반드시 확인하세요.</span></li>' +
               '</ul>' +
               renderRefs([
-                { name: 'Anthropic 환각 완화 공식 가이드', url: 'https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations' }
+                { name: 'Google Gemini 이미지 이해 공식 문서', url: 'https://ai.google.dev/gemini-api/docs/image-understanding' },
+                { name: 'Ollama Vision 모델 공식 안내', url: 'https://docs.ollama.com/capabilities/vision' },
+                { name: 'ElevenLabs Lipsync 공식 발표 (2026-12)', url: 'https://elevenlabs.io/blog/eleven-lipsync' }
               ], wiki) +
             '</div>' +
           '</div>' +

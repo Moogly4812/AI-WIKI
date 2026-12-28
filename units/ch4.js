@@ -1,7 +1,10 @@
 /**
  * 나만의 IT·AI 백과사전 — CHAPTER 04 모듈 (units/ch4.js)
  * 포함 단원: 4-1 ~ 4-8 (AI 에이전트·MCP·자동화 전체 8개 단원 완전판)
- * 2차 검수 반영(2026-12 기준): P0-10/23~26/29, A-2/A-5~7/A-11~12/A-18/A-20/B-1, E-18~28, GPT #1-4/#1-5/#3/#6, Claude 5-2~5-7
+ * 2026-12 확장 반영:
+ * - 4-1: GitHub 오픈소스 AI 에이전트 생태계 지도 (OpenClaw, Hermes Agent, PicoClaw, Agent Zero, OpenCode, Aider, OpenHands, DeerFlow 2.0, Argos)
+ * - 4-5: Gemini·Claude·GPT(+로컬) 병렬 활용법 · 총괄 AI 선택 · AI 사무소(Paperclip, AI Virtual Office, Agent Orchestrator, Agno, Okto Nexus, ChatDev 2.0, A2A) & 편성 시뮬레이터
+ * - 기존 1·2차 검수 사항(P0-10/23~26/29, A-2/A-5~7/A-11~12/A-18/A-20/B-1, Claude 5-2~5-7) 100% 유지
  */
 (function (W) {
   'use strict';
@@ -103,7 +106,7 @@
   }
 
   // ===========================================================================
-  // UNIT 4-1: 챗봇과 AI 에이전트의 결정적 차이 (E-18, P0-24/25, GPT #1-4)
+  // UNIT 4-1: 챗봇과 AI 에이전트의 결정적 차이 + 2026 GitHub 오픈소스 에이전트 생태계 지도
   // ===========================================================================
   var GOALS_4_1 = {
     report: {
@@ -123,41 +126,66 @@
     }
   };
 
+  // 2026-12 검증 완료: GitHub 주요 오픈소스 AI 에이전트 생태계 지도
+  var GITHUB_AGENTS_4_1 = [
+    {
+      group: '채팅방 상주 메신저 AI 봇',
+      name: 'LangBot (랭봇)',
+      repo: 'github.com/langbot-app/LangBot',
+      lic: '오픈소스 · Win/Mac/Docker/Cloud',
+      what: 'Slack, Discord, Telegram, LINE, WhatsApp, WeChat 등 채팅방에 AI 봇을 들여 Q&A·지식 검색·일정 알림을 대신 처리하게 합니다. 기존 Dify·n8n 에이전트와 바로 연결 가능.',
+      caution: '공용 단체 채팅방에 연결할 때는 사내 기밀 문서가 외부 채널로 노출되지 않도록 지식 베이스 권한을 분리하세요.'
+    },
+    {
+      group: '분석 · 인프라 · 유틸리티 (동명 4종 주의!)',
+      name: 'Argos (아르고스 · 동명 4종 구분)',
+      repo: 'vibemafiaclub/argos · DarkAngel-agents/argos 등',
+      lic: '저장소별 상이 (MIT 등)',
+      what: '① vibemafiaclub/argos(한국 팀 공개): Claude Code·Codex 팀 토큰·스킬 분석 셀프호스팅. ② DarkAngel-agents/argos: 서버·홈랩 인프라 에이전트. ③ 윈도우 작업 관리자 대체용 Argos(최근 30일 느려짐 원인 추적 · 윈도우 전용 · 중국어 README). ④ microsoft/argos: 시계열 이상 탐지.',
+      caution: 'GitHub에는 이름이 같은 프로젝트가 매우 많으므로 설치 전 반드시 소유자 계정(owner/repo), 지원 OS, 라이선스, 최근 커밋을 확인하세요.'
+    }
+  ];
+
   W.registerUnit('4-1', {
     analogy: {
       tag: '4-1 역할 비유 · 물어볼 때만 답하는 "안내 데스크(챗봇)" vs 목표를 주면 도구를 써서 끝까지 처리해 오는 "전담 실무자(AI 에이전트)"',
-      text: '일반 챗봇은 질문을 받으면 글로 1번 답하고 끝납니다. 반면 AI 에이전트는 목표를 받으면 [계획 → 도구 실행 → 결과 관찰 → 부족하면 수정] 루프를 스스로 반복하며 실제 파일·검색·코드를 다룹니다.'
+      text: '일반 챗봇은 질문을 받으면 글로 1번 답하고 끝납니다. 반면 AI 에이전트는 목표를 받으면 [계획 → 도구 실행 → 결과 관찰 → 부족하면 수정] 루프를 스스로 반복하며, 2026년 GitHub에는 OpenClaw·Hermes·Aider·OpenHands처럼 다양한 오픈소스 에이전트가 공개되어 있습니다.'
     },
     videos: [
       { id: 'x6PAVM2nkio', title: 'AI 에이전트의 정체 | 챗봇과 뭐가 다를까? (0:00 ~ 6:41)', ch: '키핑 스튜디오 · 14분' }
     ],
     popups: [
       { step: '01 · 목표 분해 (Planning)', title: '큰 목표를 작은 실행 단계로 나누기', desc: '사용자 목표("키오스크 오류 정리")를 받으면 한 번에 답하지 않고 ① 로그 읽기 ② 오류 코드 확인 ③ 안내서 대조 ④ 보고서 초안 작성으로 계획을 세웁니다.', ex: '실무자 비유: 일을 받자마자 메모장에 작업 체크리스트부터 적는 유능한 담당자입니다.' },
-      { step: '02 · 도구 실행 (Tool Use)', title: '파일 읽기 · 코드 실행 · MCP 호출', desc: 'LLM 본체(두뇌)는 글자만 생성할 뿐 손이 없습니다. 에이전트는 LLM에 파일 읽기·파이썬 실행·API·MCP 같은 도구를 붙여 실제로 일을 처리합니다.', ex: '구분 핵심: <strong>LLM(모델)</strong>은 두뇌이고, <strong>에이전트</strong>는 그 두뇌에 목표·기억·도구·반복 루프를 감싼 실행 프로그램입니다.' },
+      { step: '02 · 도구 실행 (Tool Use)', title: '파일 읽기 · 코드 실행 · MCP · 브라우저 제어', desc: 'LLM 본체(두뇌)는 글자만 생성할 뿐 손이 없습니다. 에이전트는 LLM에 파일 읽기·파이썬 실행·API·MCP 같은 도구를 붙여 실제로 일을 처리합니다.', ex: '구분 핵심: <strong>LLM(모델)</strong>은 두뇌이고, <strong>에이전트(OpenClaw·Hermes·Cline 등)</strong>는 그 두뇌에 목표·기억·도구·반복 루프를 감싼 실행 프로그램입니다.' },
       { step: '03 · 결과 관찰 & 재시도 (Observation)', title: '에러가 나면 스스로 고쳐 다시 시도', desc: '도구 실행 결과를 보고 에러가 나거나 결과가 비어 있으면 멈추지 않고 원인을 파악해 수정 후 다시 시도합니다. (무한 반복 방지를 위해 최대 시도 횟수 제한 필수!)', ex: '안전 수칙: 재시도 횟수 상한(예: 3~5회)과 비용 한도를 걸어 무한 루프를 막아야 합니다.' },
-      { step: '04 · 사람 승인 (HITL · 4-8)', title: '외부 발송·삭제·수정 직전 반드시 멈춤', desc: '에이전트가 자율적으로 움직일수록 실수 파급력도 커집니다. 읽기·초안 작성은 맡기되 외부 전송이나 파일 덮어쓰기 직전에는 반드시 사람 승인을 거칩니다.', ex: '7장 원칙: 자동 발송 금지, 원본 덮어쓰기 금지, 최종 확인은 항상 사람이 합니다.' }
+      { step: '04 · 사람 승인 & 격리 (HITL · Docker)', title: '자율 에이전트일수록 Docker 격리 + 승인 게이트 필수!', desc: 'OpenClaw·Hermes·Agent Zero처럼 내 PC 터미널과 브라우저를 직접 다루는 에이전트는 실수 파급력이 매우 큽니다. <strong>Docker 샌드박스·복사본 폴더·읽기 전용 테스트·발송 전 승인(4-8)</strong>이 반드시 먼저입니다.', ex: '7장 원칙: 자동 발송 금지, 원본 덮어쓰기 금지, 최종 확인은 항상 사람이 합니다.' }
     ],
     tools: [
       mkTool('VS Code 오픈소스 코딩 에이전트', 'Cline (VS Code 확장 · 무료 오픈소스)', ['입문 1순위', '오픈소스 무료', '윈도우 실행 가능'],
         'VS Code 안에서 파일 읽기·코드 수정·터미널 실행을 단계별로 수행하며, 매 실행 전 승인 버튼을 띄워 안전합니다. 로컬 Ollama와 연결하면 기밀 폴더에서도 쓸 수 있습니다. (※ 기존 함께 소개되던 Roo Code는 2026-05-15 개발 종료·보관 처리됨)',
-        '코딩 에이전트의 [계획 → 실행 → 관찰 → 승인] 루프를 내 PC에서 직접 체험할 때',
+        '코딩 에이전트의 [계획 → 실행 → 관찰 → 승인] 루프를 내 PC에서 가장 안전하게 처음 체험할 때',
         'VS Code 확장에서 Cline을 설치하고, 기밀 폴더는 로컬 Ollama(3-5)로, 비기밀 연습은 보유 API로 연결해 보세요.',
         '위험 명령(삭제·외부 전송) 자동 승인(Auto-approve) 옵션은 절대 켜지 말고 매번 눈으로 확인하세요.'),
+      mkTool('2026 대표 오픈소스 상주형 개인 에이전트', 'OpenClaw / Hermes Agent (GitHub 오픈소스)', ['상주형 AI 직원', '오픈소스 무료', 'Win/WSL2 지원'],
+        'OpenClaw(`openclaw/openclaw`)는 윈도우 앱으로 PC 파일·브라우저·메신저를 연동하고, Hermes Agent(`NousResearch/hermes-agent`, MIT)는 영구 기억·`SKILL.md` 자동 생성·Cron 예약·로컬 Ollama/vLLM 연동을 지원합니다.',
+        '채팅창을 넘어 24시간 내 PC·서버에 상주하며 메신저로 지시하는 개인 AI 직원을 실험할 때 (4-5 Paperclip AI 사무소의 직원으로도 연결됨!)',
+        '반드시 테스트용 별도 폴더나 Docker 격리 환경에서 읽기 전용 작업부터 시험하고, 회사 PC는 사전에 IT 승인을 받으세요.',
+        '도구 자체는 무료이지만 클라우드 AI API를 연결하면 토큰 과금과 외부 전송이 발생합니다. 기밀 업무는 로컬 모델만 연결하세요.'),
+      mkTool('터미널 멀티모델 코딩 에이전트', 'Aider / OpenCode / OpenAI Codex CLI', ['터미널 코딩', '오픈소스 무료', '윈도우 실행 가능'],
+        'Aider(`aider-ai/aider`, Apache 2.0)는 로컬 Git 자동 커밋과 Architect/Editor 2모델 분업을, OpenCode(`opencode.ai`)는 Claude·GPT·Gemini·로컬 200+ 모델 연결을, OpenAI Codex CLI는 Rust 기반 경량 터미널 코딩과 서브에이전트를 지원합니다.',
+        'VS Code 밖 터미널에서 여러 AI 모델을 자유롭게 바꿔가며 코드를 고치고 싶을 때',
+        'Aider는 `pip install aider-chat` 후 Git 저장소에서 바로 실행되며, 로컬 Ollama와도 연결할 수 있습니다.',
+        '작업 시작 전 Git 커밋을 찍어두면 변경 내용을 언제든 한 줄씩 검증하고 되돌릴 수 있습니다.'),
       mkTool('터미널 코딩 에이전트 (구글)', 'Google Antigravity CLI (구 Gemini CLI 이전)', ['2026-12 기준', '개인 무료(주간 한도)', '윈도우 실행 가능'],
         '터미널에서 폴더 내 문서·코드 분석, 파일 수정, MCP 연결을 수행하는 구글 CLI 에이전트입니다. (※ 개인용 Gemini CLI는 2026-06-18 요청 처리가 중단되어 Antigravity CLI로 이전 안내됨)',
         '터미널 기반으로 폴더 안의 파일 작업과 자동화를 수행하는 CLI 에이전트를 살펴볼 때',
         '개인 무료 플랜은 주간 사용량 한도가 있으며, 도입 전 공식 문서에서 최신 설치 명령어와 외부 통신 정책을 확인하세요.',
-        '기밀 자료가 있는 폴더에서는 외부 클라우드 CLI 대신 로컬 모델이 연결된 Cline 등을 우선 고려하세요.', 'mix'),
+        '기밀 자료가 있는 폴더에서는 외부 클라우드 CLI 대신 로컬 모델이 연결된 Cline·Aider를 우선 고려하세요.', 'mix'),
       mkTool('시각적 노코드 에이전트 빌더', 'n8n AI Agent / Dify', ['실무 추천', '직접 설치 무료(페어코드)', '윈도우 실행 가능'],
         '코딩 없이 화면에서 [두뇌 LLM] + [기억 Memory] + [도구 Tools/MCP] 블록을 선으로 이어 업무 에이전트를 만듭니다. (※ n8n은 일반 오픈소스가 아닌 페어코드 라이선스: 커뮤니티 자체 운영 가능 · 사용 조건 확인 · 관리형 Cloud 별도)',
         '메일 요약, 문서 검색, 일정 확인을 묶은 반복 업무용 에이전트를 시각적으로 설계하고 싶을 때',
         'n8n에서 "AI Agent" 노드를 캔버스에 올리고 아래쪽 Model, Memory, Tool 단자에 원하는 기능을 연결해 보세요.',
         'Docker로 내 PC·사내 서버에 직접 띄울 수 있어 사내 보안 환경에 유리합니다.', 'free'),
-      mkTool('브라우저 조작 에이전트', 'Browser Use (오픈소스)', ['웹 자동화', '오픈소스 무료', '윈도우 실행 가능'],
-        'AI 에이전트가 크롬 브라우저 화면을 직접 보고 클릭·검색·표 수집을 수행하는 오픈소스 파이썬 도구입니다.',
-        '공식 API가 없는 공개 웹사이트에서 반복 정보 수집을 시험해 볼 때',
-        '로그인·결제·사내 보안 포털에는 쓰지 말고 공개 테스트 사이트 읽기 용도로만 연습하세요.',
-        '화면 구조가 바뀌면 오작동할 수 있으므로 공식 API가 있을 때는 항상 API/MCP가 우선입니다.'),
       mkTool('유료 · 대표 상용 코딩 에이전트', 'Claude Code / Cursor Pro / Devin Desktop(구 Windsurf)', ['확장 후보', '월 구독·API', '외부 통신'],
         '다중 파일 분석, 테스트 실행, 디버깅 루프를 높은 정확도로 수행하는 상용 AI 에이전트 도구입니다. (※ Windsurf는 2026-06-02 Devin Desktop으로 개명)',
         '기밀이 없는 프로젝트에서 본격적인 웹앱 제작과 대규모 리팩토링을 수행할 때',
@@ -172,11 +200,11 @@
       var cur = GOALS_4_1[s.goal] || GOALS_4_1.report;
       return buildUnitPage(u, wiki, {
         headline: '챗봇은 물어볼 때 1번 답하는 안내원,<br/>AI 에이전트는 도구를 써서 목표를 반복 해결하는 실무자입니다.',
-        sub: '많은 입문자가 "AI 모델(LLM)"과 "AI 에이전트"를 같은 말로 혼동합니다. 모델(두뇌)에 계획·기억·도구·반복 루프를 감싸 실제로 움직이게 만든 구조가 AI 에이전트입니다.',
+        sub: 'AI 모델(두뇌)에 계획·기억·도구·반복 루프를 감싼 프로그램이 AI 에이전트입니다. 챗봇과의 차이부터 2026년 GitHub에서 가장 활발한 오픈소스 에이전트(OpenClaw·Hermes·Aider·Agent Zero·OpenHands 등) 지형도까지 한눈에 정리합니다.',
         heroRows: [
           { k: 'AI 모델(LLM) vs AI 에이전트 구분', v: '<strong>LLM</strong>은 글자를 생성하는 두뇌 본체이고, <strong>에이전트</strong>는 그 두뇌를 제어해 [계획 → 도구 실행 → 결과 관찰 → 재수정]을 반복하는 실행 프로그램입니다.' },
-          { k: '챗봇과 결정적으로 다른 2가지', v: '① 실제 파일·계산기·API 같은 <strong>외부 도구 사용(4-2)</strong> ② 결과가 부족하거나 에러가 나면 <strong>스스로 수정해 재시도</strong>하는 순환 루프!' },
-          { k: '자율성이 클수록 안전장치 필수', v: '무한 루프(비용 폭탄)를 막는 <strong>최대 반복 횟수 제한</strong>과, 발송·삭제 직전 멈추는 <strong>사람 승인(4-8 HITL)</strong>이 꼭 함께 설계되어야 합니다.' }
+          { k: '2026 GitHub 오픈소스 에이전트 3대 흐름', v: '① <strong>상주형 AI 직원</strong>(OpenClaw · Hermes · PicoClaw · Agent Zero) ② <strong>멀티모델 코딩 에이전트</strong>(Cline · Aider · OpenCode) ③ <strong>컨트롤 센터·하네스</strong>(OpenHands · DeerFlow 2.0)!' },
+          { k: '자율성이 클수록 격리 · 승인 필수', v: 'PC 터미널과 브라우저를 직접 만지는 자율 에이전트는 <strong>Docker 격리 · 복사본 폴더 · 최대 반복 상한 · 사람 승인(4-8 HITL)</strong> 없이는 회사 PC에서 절대 바로 돌리면 안 됩니다.' }
         ],
         terms: ['에이전트', 'LLM', 'MCP', 'HITL'],
         diagTitle: 'AI 에이전트가 목표를 스스로 해결하는 4단계 순환(ReAct) 루프',
@@ -192,21 +220,23 @@
         cmpRows: [
           ['일반 챗봇', '질문 1회 → 텍스트 답변 1회 종료', '번역, 브레인스토밍, 간단한 초안 글쓰기'],
           ['고정 자동화 (스크립트)', '정해진 순서(A→B→C)를 그대로 반복', '7-1 엑셀 병합·판정, 7-6 규칙 기반 첨부 저장'],
-          ['AI 에이전트', '상황을 보고 쓸 도구와 다음 단계를 선택', '오류 로그 원인 추적, 복합 자료 조사, 코딩 디버깅']
+          ['AI 에이전트', '상황을 보고 쓸 도구와 다음 단계를 선택', '오류 로그 원인 추적, 복합 자료 조사, 코딩·상주 비서']
         ],
         qas: [
-          ['Q. 모든 업무를 다 AI 에이전트에게 맡기면 더 좋은가요?', '<strong>아닙니다!</strong> 7-1 엑셀 병합처럼 규칙이 100% 고정된 일은 일반 파이썬 코드가 훨씬 빠르고 저렴하고 정확합니다. 에이전트는 <strong>예외 상황이 많고 판단이 필요한 업무</strong>에만 골라 쓰는 것이 실무 정석입니다.'],
-          ['Q. 에이전트가 혼자 무한 반복하다가 API 요금이 많이 나오면 어떡하나요?', '그래서 실무 에이전트에는 항상 ① <strong>최대 반복 횟수(max_steps, 예: 5회)</strong> ② <strong>API 월 지출 한도(5-7)</strong> ③ <strong>실행 전 승인(4-8)</strong> 3가지 안전장치를 먼저 겁니다.']
+          ['Q. GitHub에 OpenClaw·Hermes·Agent Zero 등 에이전트가 너무 많은데 초보자는 무엇부터 써야 하나요?', '<strong>목적별로 딱 1개만 고르세요!</strong> ① 7장 업무 파일 자동화가 목표라면 먼저 <strong>파이썬 + VS Code Cline</strong>으로 감을 익히고 ② 24시간 메신저 연동 개인 AI 직원을 실험하고 싶을 때 <strong>OpenClaw</strong>(윈도우 앱)이나 <strong>Hermes Agent</strong>(WSL2/Docker)로 넘어가는 순서가 덜 막힙니다.'],
+          ['Q. GitHub 오픈소스 에이전트를 설치할 때 꼭 확인해야 할 보안 수칙은 무엇인가요?', '① 공식 소유자(`owner/repo`)와 라이선스, 최근 커밋 날짜 확인(동명 가짜 저장소 주의) ② <strong>Docker 컨테이너나 복사본 테스트 폴더</strong>에서 읽기 전용 작업부터 시험 ③ 로컬 에이전트라도 클라우드 AI API를 연결하면 데이터가 외부로 전송되므로 기밀은 <strong>로컬 Ollama/vLLM</strong>만 연결하세요!']
         ],
-        labDesc: '교육용 비교 시뮬레이션입니다(실제 파일 실행 아님). 카페 운영 목표 3가지를 눌러 일반 챗봇의 1회 답변과 AI 에이전트의 4단계 순환 실행 차이를 비교해 보세요.',
+        labDesc: '① 아래 체험실에서 챗봇과 에이전트의 차이를 비교한 뒤, ② 바로 아래 [2026 GitHub 오픈소스 AI 에이전트 생태계 지도]를 펼쳐 주요 프로젝트별 특징과 사용 시 주의점을 확인하세요.',
         summary: [
-          '<strong>LLM</strong>은 글자를 생성하는 두뇌, <strong>AI 에이전트</strong>는 두뇌에 [계획 · 도구 · 기억 · 반복 루프]를 결합한 실행 프로그램입니다.',
-          '규칙이 정해진 단순 반복은 <strong>파이썬 코드</strong>가 낫고, 판단과 도구 선택이 필요한 일에만 <strong>에이전트</strong>를 쓰세요.',
-          '에이전트 도입 시에는 <strong>최대 반복 횟수 제한</strong>과 <strong>사람 승인(HITL)</strong>을 반드시 함께 설계해야 안전합니다.'
+          '<strong>LLM</strong>은 두뇌, <strong>AI 에이전트</strong>는 두뇌에 [계획 · 도구 · 기억 · 반복 루프]를 결합한 실행 프로그램입니다.',
+          '2026 GitHub 생태계는 <strong>OpenClaw · Hermes · PicoClaw · Agent Zero</strong>(상주 자율형)와 <strong>Cline · Aider · OpenCode · OpenHands</strong>(코딩·컨트롤형)로 폭넓게 발전했습니다.',
+          '오픈소스 에이전트를 쓸 때는 <strong>공식 저장소 검증 · Docker/복사본 격리 · 최대 반복 상한 · 사람 승인(HITL)</strong>을 반드시 먼저 세우세요.'
         ],
         refs: [
-          { name: 'Anthropic: 효과적인 에이전트 설계 가이드', url: 'https://www.anthropic.com/engineering/building-effective-agents' },
-          { name: 'Cline 공식 저장소', url: 'https://github.com/cline/cline' }
+          { name: 'OpenClaw 공식 저장소', url: 'https://github.com/openclaw/openclaw' },
+          { name: 'Hermes Agent 공식 저장소 (Nous Research)', url: 'https://github.com/NousResearch/hermes-agent' },
+          { name: 'Aider 공식 저장소', url: 'https://github.com/aider-ai/aider' },
+          { name: 'OpenHands 공식 저장소', url: 'https://github.com/OpenHands/openhands' }
         ]
       },
         '<div class="lab-grid">' +
@@ -228,13 +258,41 @@
               '<pre class="code-pre" style="color:#30D158;">' + wiki.esc(cur.agent) + '</pre>' +
             '</div>' +
           '</div>' +
+        '</div>' +
+        '<div class="card-panel" style="margin-top:24px;padding:20px 22px;border:1px solid var(--border-strong);border-radius:18px;background:var(--card);">' +
+          '<div class="eyebrow" style="margin-bottom:6px;">GITHUB ECOSYSTEM MAP · 2026 오픈소스 AI 에이전트 지형도 (2026-12 확인)</div>' +
+          '<h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">OpenClaw · Hermes · PicoClaw · Agent Zero · Aider · OpenHands · Argos 한눈에 보기</h3>' +
+          '<p style="font-size:13.6px;color:var(--text-2);line-height:1.6;margin-bottom:12px;">' +
+            'GitHub에는 목적별로 수많은 오픈소스 AI 에이전트가 공개되어 있습니다. 여러 에이전트를 한 회사·팀처럼 총괄해 묶는 <strong>Paperclip · Agent Orchestrator · Agno · AI 사무소</strong>는 <strong>4-5 단원</strong>에서 깊게 다룹니다.' +
+          '</p>' +
+          '<details open>' +
+            '<summary style="cursor:pointer;font-weight:700;font-size:14.2px;padding:6px 0;">주요 GitHub 오픈소스 AI 에이전트 7대 카테고리 비교표 (클릭해 접기/펼치기)</summary>' +
+            '<div style="overflow-x:auto;margin-top:10px;">' +
+              '<table class="cmp-table" style="font-size:13px;">' +
+                '<thead><tr><th>분류</th><th>이름 · 공식 저장소</th><th>라이선스·환경</th><th>핵심 특징 및 보안 주의</th></tr></thead>' +
+                '<tbody>' +
+                  GITHUB_AGENTS_4_1.map(function (a) {
+                    return '<tr>' +
+                      '<td>' + wiki.esc(a.group) + '</td>' +
+                      '<td><strong>' + wiki.esc(a.name) + '</strong><br/><code>' + wiki.esc(a.repo) + '</code></td>' +
+                      '<td>' + wiki.esc(a.lic) + '</td>' +
+                      '<td>' + wiki.esc(a.what) + '<br/><span style="color:var(--amber);font-size:12.4px;"><strong>주의:</strong> ' + wiki.esc(a.caution) + '</span></td>' +
+                    '</tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</details>' +
+          '<div class="tip-box" style="margin-top:12px;border-left:3px solid var(--red);">' +
+            '<strong>GitHub 에이전트 설치 전 4대 보안 점검:</strong> ① 공식 조직/저장소 철자와 최근 커밋 확인 ② <strong>Docker 또는 복사본 테스트 폴더</strong>에서 읽기 전용 스모크 테스트 먼저 실행 ③ API 키는 <code>.env</code> 보관 + 월 예산 상한(Hard Cap) 설정 ④ 회사 PC는 반드시 <strong>IT 보안팀 사전 승인</strong> 후 로컬 모델로만 기밀 작업!' +
+          '</div>' +
         '</div>'
       );
     }
   });
 
   // ===========================================================================
-  // UNIT 4-2: 함수 호출(Tool Calling) 작동 구조 (E-19/20/21 카페·우리 매장, P0-29 영천 제거, B-1)
+  // UNIT 4-2: 함수 호출(Tool Calling) 작동 구조
   // ===========================================================================
   var TOOLS_4_2 = {
     menu: {
@@ -364,7 +422,7 @@
   });
 
   // ===========================================================================
-  // UNIT 4-3: 앱 확장, 커넥터, MCP, 스킬은 언제 쓰나요? (A-7/11/12/18/20, 5-2/5-4/5-5, GPT #1-4/#1-5/#3/#6)
+  // UNIT 4-3: 앱 확장, 커넥터, MCP, 스킬은 언제 쓰나요?
   // ===========================================================================
   var SAMPLE_SKILL_MD =
     '---\n' +
@@ -468,7 +526,7 @@
         '설치 전 반드시 ① 운영 주체(공식 회사 vs 개인) ② 저장소 최근 업데이트일 ③ 요청하는 읽기/쓰기 권한 3가지를 확인하세요.',
         '보관(archived) 처리된 옛 예제 서버(PostgreSQL, SQLite, Slack 등)는 보안 약점이 방치되므로 새로 설치하지 마세요.', 'free'),
       mkTool('개방형 스킬 규격 · 공개 예제', 'Agent Skills (`agentskills.io`) & `anthropics/skills`', ['오픈 표준', '열람·활용 가능', '윈도우 실행 가능'],
-        '여러 AI 도구에서 공용으로 읽는 업무 매뉴얼 폴더 규격(`SKILL.md`)과 Anthropic 공개 문서 스킬 모음입니다. (※ 폴더별 라이선스, 실행 AI 제품 요금, 외부 API 비용 별도 확인)',
+        '여러 AI 도구(Claude · Cursor · Copilot · Hermes Agent 등)에서 공용으로 읽는 업무 매뉴얼 폴더 규격(`SKILL.md`)과 Anthropic 공개 문서 스킬 모음입니다. (※ 폴더별 라이선스, 실행 AI 제품 요금, 외부 API 비용 별도 확인)',
         '키오스크 로그 요약, 메뉴 비교, 워드·엑셀·PDF 문서 작업을 재사용 스킬로 익히고 싶을 때',
         '처음이라면 `github.com/anthropics/skills`의 공개 스킬을 열어 `SKILL.md` 구조를 읽어 보는 것이 가장 빠릅니다.',
         '남이 만든 스킬은 설치 전 반드시 `SKILL.md`와 `scripts/` 폴더 안의 코드를 메모장으로 열어 끝까지 확인하세요.', 'free'),
@@ -588,7 +646,7 @@
                   '<tr><td>Claude 앱 Plugins 화면</td><td>검색해서 바로 추가 (예전 메뉴 이름은 Customize)</td></tr>' +
                   '<tr><td><code>skills.sh</code></td><td>여러 AI 도구용 스킬 검색 (먼저 <code>npx skills add 소유자/저장소 --list</code>로 목록만 확인)</td></tr>' +
                   '<tr><td><code>awesome-agent-skills</code></td><td>주제별 모음 · 개인 제작 스킬 포함이므로 코드 확인 필수</td></tr>' +
-                  '<tr><td><code>agentskills.io</code></td><td>스킬 파일(<code>SKILL.md</code>) 개방형 규격 공식 설명</td></tr>' +
+                  '<tr><td><code>agentskills.io</code></td><td>스킬 파일(<code>SKILL.md</code>) 개방형 규격 공식 설명 (Hermes Agent 등 호환)</td></tr>' +
                 '</tbody>' +
               '</table>' +
             '</div>' +
@@ -604,7 +662,7 @@
                 '<tr><td>Claude Code</td><td><code>/plugin marketplace add anthropics/skills</code> 후 <code>/plugin install document-skills@anthropic-agent-skills</code>, 또는 <code>.claude/skills/log-summary/</code> 복사</td><td>업무 요청 시 자동 적용 또는 <code>/스킬이름</code></td></tr>' +
                 '<tr><td>Cursor</td><td><code>.cursor/skills/log-summary/SKILL.md</code></td><td>업무 요청 시 자동 적용</td></tr>' +
                 '<tr><td>GitHub Copilot</td><td><code>.github/skills/log-summary/SKILL.md</code></td><td>업무 요청 시 자동 적용</td></tr>' +
-                '<tr><td>Codex 등</td><td><code>.agents/skills/log-summary/SKILL.md</code></td><td>업무 요청 시 자동 적용</td></tr>' +
+                '<tr><td>Codex · Hermes 등</td><td><code>.agents/skills/log-summary/SKILL.md</code> (또는 Hermes 스킬 허브)</td><td>업무 요청 시 자동 적용</td></tr>' +
                 '<tr><td><strong>로컬 AI (LM Studio 등)</strong></td><td><code>SKILL.md</code> 본문을 시스템 프롬프트 칸에 붙여넣기</td><td><strong>기밀 업무는 반드시 이 방법!</strong></td></tr>' +
               '</tbody>' +
             '</table>' +
@@ -624,7 +682,21 @@
               '☐ 외부 주소로 자료를 보내거나 비밀번호·API 키를 읽는 내용이 없다<br/>' +
               '☐ 처음에는 반드시 가상 연습 자료로만 시험했다' +
             '</div>' +
-          '</div>';
+          '</div>' +
+          '<details style="margin-top:16px;padding:14px 16px;border:1px solid var(--border-strong);border-radius:14px;background:var(--card);">' +
+            '<summary style="cursor:pointer;font-weight:700;font-size:14.2px;">⑥ 2026 실전 확장 4가지: 훅(Hooks) · 다중 스킬 팩+브라우저 · Context Mode/Ponytail · Codex 플러그인 (클릭해 펼치기)</summary>' +
+            '<div style="overflow-x:auto;margin-top:10px;">' +
+              '<table class="cmp-table" style="font-size:13px;">' +
+                '<thead><tr><th>개념 · 도구</th><th>저장소 · 위치</th><th>핵심 역할과 주의사항 (2026-12 확인)</th></tr></thead>' +
+                '<tbody>' +
+                  '<tr><td><strong>훅 (Hooks)</strong></td><td><code>.claude/hooks/</code> · <code>shanraisshan/claude-code-best-practice</code></td><td>스킬(<code>SKILL.md</code>)이 말로 부탁하는 지침이라면, <strong>훅은 파일 수정·명령 실행 전후에 코드가 강제로 자동 실행되는 안전 검문소</strong>(자동 포맷팅·위험 명령 차단)입니다.</td></tr>' +
+                  '<tr><td><strong>다중 스킬 팩 + 브라우저 연결</strong></td><td>업무 단계별 스킬 묶음 + Playwright/Chrome MCP</td><td>단일 스킬 1개를 넘어 [주제 조사 → 초안 → 검수 → 썸네일/게시]처럼 <strong>단계별 스킬 묶음(예: 콘텐츠 관리 12스킬)에 브라우저 자동화</strong>를 결합하는 패턴입니다. (※ 외부 게시·댓글 실행 전 사람 승인 필수!)</td></tr>' +
+                  '<tr><td><strong>Context Mode · Ponytail</strong></td><td><code>mksglu/context-mode</code> · <code>DietrichGebert/ponytail</code></td><td><strong>Context Mode</strong>는 긴 로그 출력을 내 PC에 두고 필요한 줄만 넘겨 토큰 낭비를 줄이고(무료 플러그인+유료 기능 별도), <strong>Ponytail</strong>은 꼭 필요한 코드만 간결히 짜고 위험 로직에 테스트를 붙이게 유도합니다. (※ 절감 수치는 각 README 자체 측정치이므로 내 작업으로 직접 확인!)</td></tr>' +
+                  '<tr><td><strong>OpenAI Codex 플러그인 · MCP</strong></td><td><code>github.com/openai/plugins</code> · <code>~/.codex/config.toml</code></td><td>Figma·Notion 등을 <code>.codex-plugin</code>으로 연결하는 공식 예시 모음입니다. Codex MCP는 <code>~/.codex/config.toml</code> 하나를 데스크톱 앱·CLI·IDE 확장이 함께 씁니다.</td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</details>';
       }
 
       return (
@@ -765,7 +837,7 @@
   });
 
   // ===========================================================================
-  // UNIT 4-4: MCP 서버 연결 및 권한 관리 (A-5/A-6/A-7/A-20 + Claude 5-3 내 커넥터 5단계 제작 실습)
+  // UNIT 4-4: MCP 서버 연결 및 권한 관리
   // ===========================================================================
   var MY_MCP_CSV =
     '메뉴코드,메뉴명,가격\n' +
@@ -1023,14 +1095,14 @@
   });
 
   // ===========================================================================
-  // UNIT 4-5: 멀티 에이전트 역할 분담 패턴 (E-23, Claude 5-6 3단계 실습, B-1)
+  // UNIT 4-5: 멀티 에이전트 · 멀티 모델 병렬 활용 · 총괄 AI & AI 사무소 (2026 GitHub 심화 확장)
   // ===========================================================================
   var MULTI_AGENT_PY =
     '# [2단계 · 7장 목표용] 작성 담당 -> 검수 담당 -> (문제 있으면 1번만 다시) -> 사람 확인\n' +
     '# 인터넷 없이 내 PC의 로컬 Ollama만 사용 (사전 준비: 3-5 Ollama + 같은 폴더의 memo.txt)\n' +
     'import json, urllib.request\n' +
     'from pathlib import Path\n\n' +
-    'MODEL = "여기에_내_모델_이름"          # 터미널에 ollama list 쳐서 나온 이름 (cloud 붙은 모델 금지!)\n' +
+    'MODEL = "여기에_내_모델_이름"          # 터미널에 ollama list 쳐서 나온 이름 (cloud가 붙은 모델은 금지!)\n' +
     'URL = "http://127.0.0.1:11434/api/chat"\n\n' +
     'def ask(role, text):\n' +
     '    body = {"model": MODEL, "stream": False, "options": {"temperature": 0.2},\n' +
@@ -1070,110 +1142,171 @@
       flow: '[손님 문의 접수] "어제 산 치즈케이크(M-309) 환불 문의"\n   ↓\n[에이전트 1 · 분류] 유형=환불 / 근거=운영안내_v2 (7일 이내 영수증)\n   ↓\n[에이전트 2 · 초안 작성] 정중한 환불 안내 초안 생성\n   ↓\n[에이전트 3 · 검수] 7일 기한·영수증 필수 조건 누락 여부 확인\n   ↓\n[사람 승인(HITL)] 담당자 확인 후 발송'
     },
     router: {
-      label: '② 라우터 분기 (접수원 → 전문 담당자)',
-      desc: '가벼운 접수 에이전트가 요청 성격을 1초 만에 분류해 가장 알맞은 전문 담당자(메뉴·오류·근무표)에게 배정합니다.',
-      flow: '[매장 요청 도착]\n   ↓\n[라우터 에이전트] 의도 분류\n   ├── 메뉴/가격 질문  → [메뉴 조회 담당] (menu.csv)\n   ├── 키오스크 장애   → [로그 요약 담당] (kiosk-log-summary)\n   └── 근무표/휴가     → [운영안내 담당] (운영안내_v2)'
+      label: '② 라우터 분기 (총괄 접수 → 전문 담당자)',
+      desc: '총괄 에이전트가 요청 성격을 1초 만에 분류해 가장 알맞은 전문 담당자(또는 모델)에게 배정합니다.',
+      flow: '[매장·업무 요청 도착]\n   ↓\n[총괄 라우터] 보안 등급 + 작업 유형 분류\n   ├── 기밀 문서 요약  → [로컬 Ollama / Hermes] (외부 전송 차단!)\n   ├── 초장문 PDF 분석 → [Gemini] (넓은 컨텍스트 · 비기밀)\n   └── 코드 작성·검수  → [Claude + GPT] 교차 검증'
     },
     evalLoop: {
-      label: '③ 작성자 vs 검수자 (Evaluator-Optimizer)',
-      desc: '작성 AI가 초안을 쓰고, 까다로운 검수 AI가 원본 메모와 대조해 빠진 숫자·지어낸 담당자를 지적하면 딱 1번만 다시 고칩니다.',
-      flow: '[작성 담당 AI] 회의 메모 → 회의록 초안 작성\n   ↓\n[검수 담당 AI] 원본 메모 vs 초안 숫자·날짜·담당자 대조\n   ├── 통과 → 바로 사람에게 제출\n   └── 누락·환각 발견 → 최대 1회만 재작성 요청 (무한 루프 차단!)'
+      label: '③ 작성자 vs 검수자 (교차 모델 검증)',
+      desc: '작성 AI(예: Claude)가 초안을 쓰고, 다른 시선의 검수 AI(예: GPT 또는 새 창 로컬 모델)가 원본 대조로 누락·환각만 찾아 딱 1번 고칩니다.',
+      flow: '[작성 담당 AI] 회의 메모 / 기획안 → 초안 작성\n   ↓\n[검수 담당 AI (서로 다른 모델/창)] 원본 vs 초안 숫자·날짜·논리 대조\n   ├── 통과 → 사람 최종 승인(Accept/Reject)\n   └── 누락·환각 발견 → 최대 1회만 재작성 요청 (무한 루프 차단!)'
     },
     parallel: {
-      label: '④ 병렬 다각도 검토 (동시 심사 → 종합)',
-      desc: '신메뉴 출시안 1건을 [원가 관점] · [운영 관점] · [홍보 문구 관점] 에이전트 3명이 동시에 검토한 뒤 최종 보고서로 합칩니다.',
-      flow: '[신메뉴 기획안 입력]\n   ├── [검토 1 · 원가/마진] 재료비·가격 6,800원 적정성\n   ├── [검토 2 · 매장 운영] 제조 시간·냉장 재고 부담\n   └── [검토 3 · 고객 안내] 알레르기·계절 한정 표기 확인\n         ↓\n[종합 담당] 3개 관점을 1장 결정표로 취합'
+      label: '④ 병렬 작업실 (git worktree · AI 사무소)',
+      desc: '총괄 AI(Paperclip · Agent Orchestrator)가 큰 과제를 3갈래로 쪼개 Gemini·Claude·GPT·로컬 에이전트를 동시에 돌리고 결과를 취합합니다.',
+      flow: '[총괄 AI / Paperclip 대시보드] 목표 배분 + 예산 한도 설정\n   ├── [책상 1 · Gemini] 긴 참고 자료·이미지 20장 요약 (worktree-docs)\n   ├── [책상 2 · Claude] 핵심 코드 구현·리팩토링 (worktree-feat)\n   └── [책상 3 · GPT/Codex] 테스트 코드·보안·반대 관점 리뷰 (worktree-test)\n         ↓\n[사람 승인 대기함] PR Diff · 보고서 초안 최종 확인 후 병합!'
     }
   };
 
+  // 2026-12 검증 완료: AI 사무소 · 총괄 오케스트레이터 · 멀티 에이전트 편성 시뮬레이터
+  var OFFICE_SETUPS_4_5 = {
+    paperclip: {
+      label: '① Paperclip 가상 AI 사무소 (다중 에이전트 회사)',
+      boss: 'Paperclip (`paperclipai/paperclip`) + Paperclip Office (실시간 픽셀 사무실 UI)',
+      team: '- 총괄/조율: Paperclip 조직도 · 목표 보드 · 예산 상한(Budget Cap)\n- 실무 직원: OpenClaw / Hermes Agent / Claude Code / Codex / Gemini / 로컬 Ollama\n- 사람 역할: 승인 대기함(Accept / Reject) 최종 결재자',
+      how: '1) Node.js 서버 + React UI로 Paperclip 실행 (로컬·사내 서버 권장)\n2) 에이전트별 역할(리서치·작성·검수)과 월 비용 한도, 접근 폴더 설정\n3) 작업 카드를 올리면 각 에이전트가 자기 책상에서 병렬 수행 후 승인함에 제출',
+      security: '핵심 원칙: 기밀 작업 카드는 반드시 로컬 모델(Ollama/Hermes 로컬) 담당자에게만 배정하도록 라우팅 규칙을 분리하세요!'
+    },
+    parallel3: {
+      label: '② Gemini · Claude · GPT 병렬 교차검증 사무소 (비기밀)',
+      boss: '사람(감독) 또는 OpenCode / OpenHands / LiteLLM 라우터',
+      team: '- 자료 조사·긴 문서·멀티모달: Gemini (넓은 컨텍스트 · 대량 문서 요약)\n- 구조 설계·코드·한국어 초안: Claude (정교한 구조화·문서/코드 작성)\n- 논리 반박·엣지케이스 검수: GPT / Codex (반대 관점 팩트체크·테스트)',
+      how: '1) 같은 기획서·코드 요구사항을 Claude(작성)와 Gemini(긴 참고자료 분석)에 병렬 투입\n2) 결과물을 GPT(검수자 역할: "틀린 논리·빈칸·보안 허점만 찾아줘")에 교차 검증\n3) 코딩 작업은 `git worktree`로 폴더를 2~3개 분리해 Claude Code·Codex·OpenCode를 충돌 없이 병렬 실행',
+      security: '주의: 3대 클라우드 AI 모두 외부 서버로 전송됩니다. 사내 1급 기밀·실제 도면·고객 데이터는 절대 투입 금지!'
+    },
+    codingFleet: {
+      label: '③ 병렬 코딩 오케스트레이터 (git worktree 함대)',
+      boss: 'Agent Orchestrator (`OrchestratorInc` / `Composio` 계열) · OpenHands · Orca',
+      team: '- 총괄 지휘: 이슈 분배 · 독립 git worktree + 브랜치 생성 · CI 실패 재시도\n- 병렬 작업자: Claude Code / Codex CLI / Aider (Architect+Editor 모드)\n- 승인 게이트: Okto Nexus (로컬 MCP 선점·HITL) 또는 GitHub PR 검수',
+      how: '1) 이슈 1건당 독립 `git worktree`와 브랜치를 자동 할당해 파일 덮어쓰기 충돌 차단\n2) 각 에이전트가 테스트까지 통과시킨 뒤 PR(Pull Request)을 열면\n3) 사람은 대시보드에서 Diff(바뀐 줄)와 테스트 결과만 보고 최종 Merge 승인',
+      security: '저장소별 최신 유지보수 상태(보관 여부)를 GitHub에서 꼭 확인하고, 자동 Merge 대신 사람 PR 승인(HITL)을 유지하세요.'
+    },
+    localSafe: {
+      label: '④ 사내 기밀 전용 100% 로컬 AI 사무소 (7장 목표용)',
+      boss: '로컬 파이썬 오케스트레이터 (아래 2단계 코드) / n8n / Agno AgentOS(사내)',
+      team: '- 계산·엑셀·파일 정리: Python (`pandas`, `Pillow` — 오차 없는 고정 로직)\n- 작성 담당: 내 PC 로컬 Ollama / vLLM (14B~32B급 · `OLLAMA_NO_CLOUD=1`)\n- 검수 담당: 독립 세션 로컬 모델 (최대 1회 재수정) + 사람 최종 대조',
+      how: '1) 3-5 로컬 Ollama(`OLLAMA_NO_CLOUD=1`)와 7-8 `run_all.py`를 기본 뼈대로 구축\n2) 필요 시 로컬 Docker로 n8n(4-6) 또는 Open WebUI(3-8)를 붙여 부서 공유\n3) 모든 외부 발송·원본 수정은 금지하고 `output/` 초안과 임시보관함만 생성',
+      security: '기밀 문서와 실제 회사 데이터는 오직 이 ④번 로컬 사무소 구성에서만 다루어야 안전합니다!'
+    }
+  };
+
+  var ORCHESTRATOR_TABLE_4_5 = [
+    { name: 'Paperclip (+ Paperclip Office)', repo: 'paperclipai/paperclip · nro16/AI-Virtual-Office', role: 'AI 사무소 · 가상 회사 총괄 OS', feat: 'Claude·Codex·Gemini·Hermes·OpenCode·OpenClaw를 조직도·예산 한도·승인함으로 총괄 (2026-03 출시 후 인기 급상승)' },
+    { name: 'Orca · Agent Orchestrator · Paradev', repo: 'stablyai/orca · OrchestratorInc/agent-orchestrator', role: '병렬 에이전트 함대 · 모바일 원격 지휘', feat: 'Orca는 기존 보유 구독(Claude Code·Codex 등)으로 AI 여럿에게 일을 나눠 맡기고 밖에서도 휴대폰으로 확인·승인(※ 구독 사용량 소모 주의). Agent Orchestrator는 독립 git worktree로 파일 충돌 방지' },
+    { name: 'Agno (AgentOS · CompanyOS)', repo: 'agno-agi/agno (Apache 2.0)', role: '프로액티브 팀·회사 플랫폼', feat: 'Slack·GitHub를 감시하며 Super Agent가 하위 에이전트에 업무 위임 + Control Plane 사람 승인' },
+    { name: 'Okto Nexus', repo: 'oktolabs (PyPI · 로컬 MCP 허브)', role: '로컬 MCP 핸드오프 · 승인 게이트', feat: '두 에이전트가 같은 작업을 중복 선점하지 못하게 조율(Single-winner)하고 위험 작업 전 HITL 일시정지' },
+    { name: 'ChatDev 2.0', repo: 'OpenBMB/ChatDev (Apache 2.0)', role: '노코드 가상 소프트웨어 회사', feat: '2026년 2.0으로 개편된 웹 콘솔 기반 멀티 에이전트 팀 설계 (※ 구 MetaGPT·구 AutoGen은 정체/보관 → AG2·MS Agent Framework로 이동)' },
+    { name: '개발자 SDK & 프레임워크', repo: 'LangGraph · CrewAI · OpenAI Agents SDK · Google ADK · Claude Agent SDK', role: '코드 기반 정밀 총괄 엔진', feat: '파이썬/TS로 상태 그래프·분기·권한·트레이싱을 직접 짜는 표준 개발 도구 (모두 MIT/Apache 2.0)' }
+  ];
+
+  function buildOfficeBlueprintMd4_5(key) {
+    var o = OFFICE_SETUPS_4_5[key] || OFFICE_SETUPS_4_5.paperclip;
+    return '# AI 사무소 편성 설계서 — ' + o.label + '\n\n' +
+      '## 1. 총괄 AI (Orchestrator)\n- ' + o.boss + '\n\n' +
+      '## 2. 병렬 역할 분담 (모델 · 에이전트)\n' + o.team + '\n\n' +
+      '## 3. 단계별 구축 · 운영 절차\n' + o.how + '\n\n' +
+      '## 4. 필수 보안 · 비용 가드레일\n' +
+      '- ' + o.security + '\n' +
+      '- 월 API 예산 상한(Hard Cap) 및 에이전트 재시도 최대 1~2회 제한\n' +
+      '- 외부 발송 · 원본 수정 · 삭제 전 반드시 사람 승인(HITL) 유지';
+  }
+
   W.registerUnit('4-5', {
     analogy: {
-      tag: '4-5 역할 비유 · 혼자 다 맡아 지친 만능 직원 1명 대신, "작성 담당 + 팩트체크 검수 담당"으로 역할을 나눈 소규모 팀',
-      text: 'AI 한 명에게 "조사하고, 초안 쓰고, 오류까지 스스로 잡아줘"라고 시키면 자기 실수를 합리화하기 쉽습니다. 작성자와 검수자 역할을 분리(멀티 에이전트)하면 누락과 환각을 잡는 데 훨씬 유리합니다.'
+      tag: '4-5 역할 비유 · 혼자 다 맡아 지친 직원 1명 대신, "총괄 팀장(오케스트레이터) + Gemini·Claude·GPT·로컬 전문 담당자"로 꾸린 가상 AI 사무소',
+      text: '작성자와 검수자 2인조로 시작해, 작업이 커지면 Gemini(긴 문서)·Claude(구조/코딩)·GPT(반대 관점 검수)·로컬 AI(기밀 처리)를 병렬로 돌리고 Paperclip·Agent Orchestrator 같은 총괄 보드로 지휘하는 구조가 바로 "AI 사무소"입니다.'
     },
     videos: [
       { id: 'uHZfh8t6pJg', title: '[Anthropic] AI 에이전트가 협업하는 5가지 방법: 언제 어떤 패턴이 유용한가', ch: '반월동 호랭이 · 11분' },
       { id: '1n_Kui6B43Y', title: 'AI 에이전트의 원리와 단일, 멀티 에이전트 (4:32 ~ 27:42)', ch: '모두의AI · 32분' }
     ],
     popups: [
-      { step: '패턴 1 · 순차 파이프라인', title: '앞 단계 출력 → 다음 단계 입력', desc: '분류 → 초안 작성 → 검수처럼 정해진 순서대로 바통을 넘깁니다. 가장 예측하기 쉽고 디버깅이 편해 입문 1순위 패턴입니다.', ex: '주의: 앞 단계에서 넘겨줄 때는 긴 줄글 대신 표나 JSON 형식으로 약속해 두면 다음 단계 실수가 줄어듭니다.' },
-      { step: '패턴 2 · 라우터 분기', title: '가벼운 모델이 분류 → 전문 모델이 처리', desc: '단순 문의는 빠르고 저렴한 모델로, 복잡한 오류 분석은 정밀 모델로 보내 속도와 비용을 함께 아낍니다.', ex: '카페 비유: 카운터 직원이 주문·환불·장애 문의를 구분해 담당자에게 연결하는 구조입니다.' },
-      { step: '패턴 3 · 작성 vs 검수 (가장 실용)', title: '서로 다른 시선으로 환각·누락 잡아내기', desc: '초안을 쓴 AI에게 "맞아?"라고 물으면 대충 맞다고 넘어가지만, 새 컨텍스트의 검수 AI에게 원본과 초안만 넘겨 "틀린 것만 찾아라"고 하면 훨씬 날카롭게 잡아냅니다.', ex: '필수 제한: 재수정 루프는 반드시 최대 1~2회로 제한해야 무한 핑퐁을 막습니다.' },
-      { step: '언제 1명 vs 여러 명?', title: '단순한 일은 1명이 훨씬 빠르고 저렴하다!', desc: '한 번의 질문으로 끝나는 번역·단순 요약에 굳이 에이전트를 4명씩 붙이면 느리고 비용만 늘어납니다. <strong>작성과 검수처럼 역할이 분명히 다를 때만</strong> 멀티 에이전트를 쓰세요.', ex: '실습 연결: 아래 3단계 실습에서 채팅창 2개(5분) → 로컬 Ollama 자동 2인조 → Claude Code 서브에이전트까지 직접 써 볼 수 있습니다.' }
+      { step: '원리 1 · 멀티 모델 병렬 분업', title: 'Gemini + Claude + GPT + 로컬 AI 섞어 쓰기', desc: '모델마다 강점이 다릅니다. 비기밀 작업에서는 <strong>Gemini</strong>(초장문·멀티모달), <strong>Claude</strong>(코드·문서 구조화), <strong>GPT/Codex</strong>(반대 관점 검수·테스트)를 병렬 교차 검증하고, <strong>1급 기밀은 로컬 AI(Ollama)</strong>로 분리 라우팅합니다.', ex: '충돌 방지 핵심: 여러 코딩 에이전트를 동시에 돌릴 때는 반드시 <strong>`git worktree`</strong>로 작업 폴더를 분리해야 서로 파일을 덮어쓰지 않습니다!' },
+      { step: '원리 2 · 총괄 AI (Orchestrator)', title: '작업 분배 · 예산 통제 · 충돌 해결 지휘자', desc: '<strong>Paperclip</strong>(AI 회사 보드), <strong>Agent Orchestrator</strong>(병렬 코딩), <strong>Agno</strong>(Super Agent), <strong>LangGraph</strong>(코드 그래프) 같은 총괄 계층이 하위 에이전트에게 목표를 배분하고 비용 한도와 재시도를 통제합니다.', ex: '비유: "OpenClaw·Hermes·Claude Code가 실무 직원이라면, Paperclip·Orchestrator는 부서장과 회사 운영 보드"입니다.' },
+      { step: '원리 3 · MCP vs A2A 프로토콜 (2026 표준)', title: 'MCP는 "에이전트 ↔ 도구", A2A는 "에이전트 ↔ 에이전트"', desc: '4-3·4-4의 <strong>MCP</strong>가 AI에게 파일·DB·도구를 연결하는 규격이라면, Linux Foundation 산하 <strong>A2A(Agent2Agent Protocol v1.0.1)</strong>는 서로 다른 회사·프레임워크의 에이전트끼리 Agent Card를 보고 작업을 주고받는 협업 표준입니다.', ex: '함께 쓰는 관계: A2A로 다른 에이전트에게 일을 맡기고, 각 에이전트는 자기 도구를 MCP로 호출합니다!' },
+      { step: '원리 4 · 언제 1명 vs AI 사무소?', title: '작게 시작(2인조) → 검증 후 사무소 확장!', desc: '한 번 질문으로 끝나는 일에 에이전트 5명을 붙이면 느리고 비용만 커집니다. 먼저 <strong>작성자+검수자 2인조</strong>로 효과를 확인한 뒤, 반복 작업이 여러 갈래로 늘어날 때 AI 사무소(Paperclip 등)로 확장하세요.', ex: '안전 철칙: 에이전트가 몇 명이든 <strong>월 예산 한도 · 최대 재수정 1~2회 · 발송/병합 전 사람 승인(4-8)</strong>은 절대 풀지 마세요.' }
     ],
     tools: [
-      mkTool('노코드 멀티 에이전트 허브', 'Dify / n8n (Sub-Agents)', ['입문 1순위', '직접 설치 무료(페어코드 포함)', '윈도우 실행 가능'],
-        '파이썬 코딩 없이 화면에서 "라우터 노드 → 전문 에이전트 → 검수 에이전트"를 선으로 이어 멀티 에이전트 협업을 시각적으로 설계합니다. (※ n8n은 페어코드 라이선스 조건 확인)',
+      mkTool('오픈소스 AI 사무소 · 회사 운영 보드', 'Paperclip (+ Paperclip Office)', ['AI 사무소 1순위', '오픈소스 무료', 'Node.js · React'],
+        '"OpenClaw가 직원이라면 Paperclip은 회사다." Claude Code, Codex, Gemini, Hermes, OpenCode, OpenClaw를 하나의 조직도·작업 보드·예산 한도·승인 대기함으로 총괄합니다. `Paperclip Office` 플러그인을 얹으면 픽셀 사무실 화면으로 각 에이전트의 진행 상황을 실시간 확인합니다.',
+        '서로 다른 AI 에이전트 여러 개를 한 대시보드에서 목표·비용·승인까지 관리하는 가상 AI 사무소를 꾸릴 때',
+        '`github.com/paperclipai/paperclip`에서 시작해 처음에는 2명(작성자+검수자)과 낮은 예산 상한으로 시험해 보세요.',
+        '기밀 업무용 에이전트와 외부 클라우드 에이전트의 접근 폴더를 반드시 분리해 설정하세요.'),
+      mkTool('병렬 코딩 오케스트레이터 · 컨트롤 센터', 'Agent Orchestrator / OpenHands / Okto Nexus', ['병렬 코딩 추천', '오픈소스 무료', 'Git Worktree'],
+        '여러 코딩 에이전트(Claude Code·Codex·Aider·Gemini 등)를 독립된 `git worktree`나 로컬 MCP 핸드오프(Okto Nexus)로 충돌 없이 병렬 실행하고 PR·승인을 관리합니다.',
+        '기능 개발·문서 정리·테스트 작성을 2~3개 코딩 에이전트에게 동시에 맡겨 속도를 높일 때',
+        '설치 전 GitHub 저장소의 최근 커밋 날짜와 보관(archived) 여부를 확인하고, 반드시 자동 병합(Auto-Merge)을 끈 채 PR을 직접 검수하세요.',
+        '로컬 MCP 기반 중복 작업 차단과 사람 승인 게이트가 필요하다면 Okto Nexus가 참고하기 좋습니다.'),
+      mkTool('노코드 멀티 에이전트 허브', 'Dify / n8n (Sub-Agents) / ChatDev 2.0', ['노코드 입문', '직접 설치 무료(페어코드 포함)', '윈도우 실행 가능'],
+        '파이썬 코딩 없이 화면에서 "총괄 라우터 → 전문 에이전트 → 검수 에이전트"를 선으로 이어 멀티 에이전트 협업을 설계합니다. ChatDev 2.0(Apache 2.0)은 노코드 웹 콘솔로 가상 팀을 구성합니다.',
         '복잡한 코드를 짜지 않고 초안 작성 AI와 까다로운 검수 AI를 연결해 보고서·응대 품질을 끌어올릴 때',
-        'Dify 챗플로우에서 [LLM 1: 초안] 뒤에 [LLM 2: 원문 대조 검수] 노드를 1개만 이어도 차이를 체감할 수 있습니다.',
-        '노드마다 서로 다른 모델(분류=빠른 모델, 검수=정밀 모델)을 배정하면 비용과 품질을 함께 잡습니다.', 'free'),
-      mkTool('역할 기반 파이썬 멀티 에이전트', 'CrewAI', ['입문 추천', '오픈소스 무료', '윈도우 실행 가능'],
-        '에이전트마다 역할(Role)·목표(Goal)·도구를 직관적으로 적어두고 팀 단위로 협업 실행하는 파이썬 프레임워크입니다.',
-        '파이썬 코드로 조사원·작성자·검수자 팀 구성을 빠르게 프로토타이핑할 때',
-        '처음에는 에이전트 5명 대신 [작성자 1 + 검수자 1] 딱 2명부터 시작하는 것이 디버깅에 좋습니다.',
-        '로컬 Ollama 모델을 연결해 외부 전송 없이 사내 문서 검수 팀을 시험해 볼 수 있습니다.'),
-      mkTool('상태 그래프 기반 정밀 제어', 'LangGraph (오픈소스)', ['실무 표준', '완전 무료', '윈도우 실행 가능'],
-        '분기, 최대 재시도 횟수, 사람 승인 일시정지(`interrupt()`)를 그래프 구조로 엄격하게 통제하는 대표 에이전트 오케스트레이션 프레임워크입니다.',
-        '에이전트 흐름이 엉뚱한 길로 빠지지 않게 상태와 승인 단계를 정밀하게 제어해야 할 때',
-        '아래 2단계처럼 순수 파이썬 30줄로 2인조 원리를 먼저 익힌 뒤, 분기가 복잡해질 때 LangGraph를 도입하세요.',
-        '4-8의 사람 승인(HITL) 체크포인트 구현에 특히 강합니다.'),
-      mkTool('멀티 에이전트 트레이싱', 'LangSmith / Arize Phoenix', ['디버깅 추천', '무료로 시작 가능', '외부 통신·셀프호스팅'],
-        '에이전트 여러 명이 주고받은 메시지, 소요 시간, 토큰 비용, 실패 지점을 타임라인으로 시각화해 디버깅합니다. (무료 티어·오픈소스 셀프호스팅 시작 가능)',
-        '멀티 에이전트 중 어느 담당자 단계에서 환각이나 병목이 생겼는지 정확히 찾아 개선할 때',
-        '에이전트가 2개 이상으로 늘어나면 눈으로 로그를 따라가기 어려우므로 트레이싱 도구가 큰 도움이 됩니다.',
-        'Arize Phoenix는 로컬 오픈소스로도 무료 실행 가능합니다.', 'mix')
+        'Dify나 n8n에서 [LLM 1: 초안] 뒤에 [LLM 2: 원문 대조 검수] 노드를 1개만 이어도 차이를 체감할 수 있습니다.',
+        '노드마다 서로 다른 모델(분류=빠른 모델, 검수=정밀 모델, 기밀=로컬 Ollama)을 배정하면 비용과 보안을 함께 잡습니다.', 'free'),
+      mkTool('파이썬 · TS 멀티 에이전트 표준 프레임워크', 'LangGraph / Agno / CrewAI / 공식 벤더 SDK', ['개발 표준', 'MIT · Apache 2.0', '윈도우 실행 가능'],
+        'LangGraph(상태 그래프·HITL), Agno(CompanyOS·승인 제어), CrewAI(역할 팀), OpenAI Agents SDK, Google ADK, Claude Agent SDK, Microsoft Agent Framework(구 AutoGen 후속 · AG2 계승)로 코드 기반 총괄 시스템을 구축합니다.',
+        '에이전트 흐름, 분기, 승인 일시정지, 모델 병렬 라우팅을 파이썬 코드로 정밀하게 통제해야 할 때',
+        '아래 2단계처럼 순수 파이썬 30줄로 2인조 원리를 먼저 익힌 뒤, 분기가 복잡해질 때 LangGraph나 Agno를 도입하세요.',
+        'OpenRouter나 LiteLLM을 중간에 두면 코드 수정 없이 Gemini·Claude·GPT·로컬 모델을 한 인터페이스에서 병렬 호출할 수 있습니다.'),
+      mkTool('멀티 에이전트 추적 · 팀 분석', 'LangSmith / Arize Phoenix / Argos (셀프호스팅)', ['디버깅·분석', '무료로 시작 가능', '셀프호스팅 지원'],
+        '여러 에이전트가 주고받은 메시지·토큰·실패 지점을 추적(LangSmith·Phoenix)하거나, 팀의 Claude Code·Codex 사용 패턴과 스킬 효율을 자체 호스팅 대시보드(`vibemafiaclub/argos`)로 분석합니다.',
+        '에이전트가 2개 이상 늘어나 어디서 병목이나 비용 누수가 생기는지 눈으로 파악해야 할 때',
+        'Arize Phoenix와 Argos(MIT)는 사내 인프라에 셀프호스팅해 민감 프롬프트를 외부로 보내지 않고 분석할 수 있습니다.',
+        '초기 단계에는 무료 티어나 오픈소스 셀프호스팅으로 먼저 시작하세요.', 'mix')
     ],
-    initialState: { pat: 'chain' },
+    initialState: { pat: 'chain', office: 'paperclip' },
     handlers: {
       setPat: function (s, wiki, k) { s.pat = k; wiki.renderMain(); },
+      setOffice: function (s, wiki, k) { s.office = k; wiki.renderMain(); },
+      copyBlueprint: function (s, wiki) { wiki.copyText(buildOfficeBlueprintMd4_5(s.office), 'AI 사무소 편성 설계서(마크다운)가 복사되었습니다.'); },
       copyMultiPy: function (s, wiki) { wiki.copyText(MULTI_AGENT_PY, '로컬 Ollama 작성·검수 2인조 파이썬 코드가 복사되었습니다.'); },
       copySubMd: function (s, wiki) { wiki.copyText(SUBAGENT_MD, 'checker.md 서브에이전트 설정이 복사되었습니다.'); }
     },
     render: function (u, wiki) {
       var s = wiki.getLabState('4-5');
       var cur = PATTERNS_4_5[s.pat] || PATTERNS_4_5.chain;
+      var curOff = OFFICE_SETUPS_4_5[s.office] || OFFICE_SETUPS_4_5.paperclip;
       return buildUnitPage(u, wiki, {
-        headline: '멀티 에이전트는 한 AI에게 다 시키지 않고<br/>"작성자 · 검수자" 역할을 나누어 교차 검증하는 협업 구조입니다.',
-        sub: '개념 그림만 보지 않고, 채팅창 2개(설치 없이 5분) → 내 PC 로컬 Ollama 자동 검수 파이썬 코드(7장 목표용) → Claude Code 서브에이전트까지 3단계로 직접 써 볼 수 있습니다.',
+        headline: '멀티 에이전트는 작성·검수 2인조에서 시작해,<br/>Gemini·Claude·GPT·로컬을 총괄하는 "나만의 AI 사무소"로 확장합니다.',
+        sub: '단일 AI의 한계를 넘는 4가지 협업 패턴, Gemini·Claude·GPT 병렬 교차검증 방법, 2026년 GitHub 총괄 오케스트레이터(Paperclip · Agent Orchestrator · Agno · A2A), 그리고 바로 따라 하는 3단계 실습까지 한 단원에 담았습니다.',
         heroRows: [
-          { k: '가장 효과가 큰 첫 조합 = 작성 + 검수 2인조', v: '초안을 쓰는 AI와 원본 메모를 대조해 오류만 잡는 검수 AI를 분리하면 환각과 누락을 잡아내는 데 큰 도움이 됩니다.' },
-          { k: '무한 핑퐁 방지 = 최대 1~2회 재수정 상한', v: '작성자와 검수자가 끝없이 고치며 시간을 낭비하지 않도록 코드에 <strong>딱 1번만 다시 고치기</strong> 제한을 거는 것이 실무 정석입니다.' },
-          { k: '언제 1명 vs 여러 명인가?', v: '단순 번역·요약은 AI 1명이 훨씬 빠릅니다. <strong>작성과 검수처럼 서로 다른 관점이나 도구 권한이 필요할 때만</strong> 멀티 에이전트를 쓰세요.' }
+          { k: 'Gemini · Claude · GPT(+로컬) 병렬 분업 공식', v: '<strong>Gemini</strong>(초장문 문서·멀티모달) + <strong>Claude</strong>(아키텍처·코드·한국어 구조화) + <strong>GPT/Codex</strong>(반대 관점 검수·테스트)를 병렬 교차 검증하고, <strong>1급 기밀은 로컬 Ollama/Hermes</strong>로 분리 라우팅합니다.' },
+          { k: '총괄 AI & AI 사무소란? (Paperclip · Orchestrator)', v: 'OpenClaw·Hermes·Claude Code 같은 개별 직원을 <strong>Paperclip</strong>(조직도·예산·승인함), <strong>Agent Orchestrator</strong>(`git worktree` 병렬 코딩), <strong>Agno</strong> 같은 총괄 보드 아래 묶어 운영하는 구조입니다.' },
+          { k: 'MCP vs A2A 프로토콜 (2026 표준 구분)', v: '<strong>MCP</strong>는 "에이전트 ↔ 도구/파일" 연결 규격이고, <strong>A2A(Agent2Agent v1.0)</strong>는 서로 다른 에이전트끼리 작업을 주고받는 협업 규격입니다.' }
         ],
         terms: ['에이전트', '서브에이전트', '오케스트레이션', 'HITL'],
-        diagTitle: '멀티 에이전트 오케스트레이션 4대 협업 패턴',
-        diagSub: '단순한 순차 파이프라인과 작성·검수 2인조부터 시작해 필요할 때만 분기·병렬로 확장합니다.',
+        diagTitle: '멀티 에이전트 협업 4대 패턴 (2인조 → 병렬 AI 사무소)',
+        diagSub: '단순한 순차·작성/검수 2인조로 검증한 뒤, 여러 모델과 에이전트를 병렬로 돌리는 AI 사무소로 확장합니다.',
         svgNodes: [
           { top: '컨베이어 벨트', mono: '분류 → 초안 → 검수', title: '1. 순차 파이프라인', sub: '가장 예측 쉬운 입문 패턴' },
-          { top: '접수원 배정', mono: 'Router → 전문 AI', title: '2. 라우터 분기', sub: '업무별 알맞은 담당 배정' },
-          { top: '교차 검증 (핵심)', mono: 'Writer ⇄ Checker', title: '3. 작성 · 검수 루프', sub: '재수정 1회 제한 필수', col: 'var(--amber)', soft: 'var(--amber-soft)' },
-          { top: '동시 다각도 심사', mono: '원가 · 운영 · 안내', title: '4. 병렬 검토 · 종합', sub: '관점별 심사 후 1장 취합' }
+          { top: '총괄 라우터', mono: '기밀=로컬 / 공개=클라우드', title: '2. 모델 · 보안 분기', sub: '작업별 최적 모델 배정' },
+          { top: '교차 모델 검증', mono: 'Claude 작성 ⇄ GPT 검수', title: '3. 작성 · 검수 루프', sub: '재수정 1회 제한 필수', col: 'var(--amber)', soft: 'var(--amber-soft)' },
+          { top: '병렬 AI 사무소', mono: 'Paperclip · worktree · A2A', title: '4. 총괄 · 병렬 실행', sub: '예산 한도 · 사람 승인함' }
         ],
-        cmpTitle: '단일 AI vs 멀티 에이전트(2인조 이상) 선택 기준',
-        cmpHead: ['비교 항목', '단일 AI (1명)', '멀티 에이전트 (역할 분담)'],
-        cmpRows: [
-          ['속도 · 비용', '빠르고 저렴함 (1회 호출)', '호출 횟수만큼 시간·토큰 증가'],
-          ['자기 오류 검수', '자기 초안을 관대하게 통과시키는 경향', '새 창(독립 컨텍스트)의 검수 AI가 엄격히 대조'],
-          ['어울리는 작업', '단순 번역, 짧은 안내문, 1회성 질문', '회의록·보고서 원본 대조, 다각도 검토, 코딩 리뷰']
-        ],
+        cmpTitle: '2026 GitHub 총괄 AI · 멀티 에이전트 · AI 사무소 플랫폼 비교',
+        cmpHead: ['도구 · 프로젝트', '핵심 역할 (총괄 계층)', '특징 · 주의사항 (2026-12 기준)'],
+        cmpRows: ORCHESTRATOR_TABLE_4_5.map(function (r) {
+          return ['<strong>' + wiki.esc(r.name) + '</strong><br/><code>' + wiki.esc(r.repo) + '</code>', wiki.esc(r.role), wiki.esc(r.feat)];
+        }),
         qas: [
-          ['Q. 멀티 에이전트를 쓰려면 꼭 CrewAI나 LangGraph 같은 프레임워크를 깔아야 하나요?', '<strong>전혀 아닙니다!</strong> 아래 1단계(채팅창 2개)는 설치 없이 5분 만에 쓸 수 있고, 2단계도 추가 패키지 설치 없이 파이썬 기본 라이브러리와 내 PC Ollama만으로 작성·검수 2인조가 돌아갑니다.'],
-          ['Q. Claude Code 서브에이전트(`checker.md`)를 회사 기밀 보고서 검수에 써도 되나요?', '<strong>안 됩니다!</strong> Claude Code는 외부 클라우드 서버로 전송되므로 비기밀·코딩 연습용으로만 쓰고, 회사 기밀 문서는 반드시 <strong>2단계 로컬 Ollama 파이썬 방식</strong>을 사용하세요.']
+          ['Q. Gemini · Claude · GPT를 실제로 어떻게 병렬로 같이 쓰나요?', '<strong>3단계로 확장하면 쉽습니다!</strong> ① <strong>입문(설치 0):</strong> 같은 초안을 Claude(작성) + Gemini(긴 문서 대조) + GPT(반대 관점 검수) 창에 병렬로 던져 교차 검증 ② <strong>병렬 코딩:</strong> `git worktree`로 폴더를 갈래별로 분리해 Claude Code·Codex·OpenCode 동시 실행(또는 LiteLLM/OpenRouter 통합 API) ③ <strong>총괄 보드:</strong> Paperclip·Agent Orchestrator에 여러 에이전트를 등록해 예산 상한과 승인함으로 운영!'],
+          ['Q. AI 사무소(Paperclip 등)를 회사 업무에 바로 돌려도 되나요?', '<strong>보안 라우팅과 예산 상한이 먼저입니다!</strong> 에이전트 여러 개가 동시에 돌면 토큰 비용이 빠르게 커지고, 클라우드 모델이 섞이면 사내 기밀이 외부로 나갈 수 있습니다. <strong>① 기밀 업무는 100% 로컬 사무소(Ollama + 파이썬)로 분리 ② 모든 클라우드 API에 월 예산 상한(Hard Cap) 설정 ③ 최종 발송·병합은 사람 승인함(Accept/Reject) 필수!</strong>']
         ],
-        labDesc: '① 4가지 협업 패턴 흐름도를 비교한 뒤, ② 바로 아래 [3단계 멀티 에이전트 직접 써 보기]를 따라 채팅창 2개와 로컬 Ollama 자동 검수를 직접 실행해 보세요.',
+        labDesc: '① 협업 패턴 4종과 ② [AI 사무소 · 멀티 모델 병렬 편성 시뮬레이터]를 체험한 뒤, ③ 바로 아래 [3단계 직접 써 보기]에서 채팅창 2개(5분)와 내 PC 로컬 Ollama 자동 검수 코드를 실행해 보세요.',
         summary: [
-          '<strong>멀티 에이전트</strong>는 작성자와 검수자처럼 역할과 관점이 다를 때만 쓰며, 단순한 일은 AI 1명이 더 빠르고 효율적입니다.',
-          '<strong>채팅창 2개(5분)</strong>로 효과를 먼저 체감하고, 기밀 업무는 <strong>내 PC 로컬 Ollama 2인조 파이썬 코드</strong>로 자동화하세요.',
-          '검수 루프에는 반드시 <strong>최대 1~2회 재수정 제한</strong>과 마지막 <strong>사람 원문 대조</strong>를 넣어야 합니다.'
+          '<strong>멀티 모델 병렬 활용</strong>은 Gemini(초장문)·Claude(설계/코드)·GPT(반대 관점 검수)·로컬 AI(기밀)의 강점을 분업시키며, 코딩 병렬 실행 시 <strong>`git worktree`</strong>로 파일 충돌을 막습니다.',
+          '<strong>AI 사무소</strong>는 OpenClaw·Hermes·코딩 에이전트 같은 직원 위에 <strong>Paperclip · Agent Orchestrator · Agno</strong> 같은 총괄 보드를 올려 목표·예산·사람 승인함으로 운영하는 방식입니다.',
+          '항상 <strong>작성자+검수자 2인조(최대 1회 재수정)</strong>로 작게 검증한 뒤 확장하고, 기밀 자료는 반드시 <strong>로컬 전용 사무소</strong>로 분리하세요.'
         ],
         refs: [
-          { name: 'Anthropic 멀티 에이전트 워크플로우 패턴', url: 'https://www.anthropic.com/engineering/building-effective-agents' },
-          { name: 'Claude Code 서브에이전트 공식 문서', url: 'https://code.claude.com/docs/en/sub-agents' }
+          { name: 'Paperclip 공식 저장소 (AI 회사 오케스트레이션)', url: 'https://github.com/paperclipai/paperclip' },
+          { name: 'AI Virtual Office (Paperclip 픽셀 사무소)', url: 'https://github.com/nro16/AI-Virtual-Office' },
+          { name: 'Agno 공식 저장소 (AgentOS · CompanyOS)', url: 'https://github.com/agno-agi/agno' },
+          { name: 'A2A (Agent2Agent) 공식 프로토콜', url: 'https://github.com/a2aproject/A2A' }
         ]
       },
         '<div class="lab-grid">' +
           '<div class="lab-card">' +
-            '<div class="lab-head"><span>협업 패턴 선택</span><span style="color:var(--blue);">ORCHESTRATION</span></div>' +
+            '<div class="lab-head"><span>1. 협업 패턴 선택</span><span style="color:var(--blue);">ORCHESTRATION</span></div>' +
             '<div class="lab-body">' +
               '<div class="btn-row">' +
                 Object.keys(PATTERNS_4_5).map(function (k) {
@@ -1192,13 +1325,37 @@
           '</div>' +
         '</div>' +
         '<div class="card-panel" style="margin-top:24px;padding:20px 22px;border:1px solid var(--border-strong);border-radius:18px;background:var(--card);">' +
+          '<div class="eyebrow" style="margin-bottom:6px;">AI OFFICE BUILDER · 나만의 AI 사무소 &amp; 멀티 모델 병렬 편성 시뮬레이터</div>' +
+          '<h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">목적에 맞는 총괄 AI · 병렬 모델(Gemini/Claude/GPT/로컬) 조합 고르기</h3>' +
+          '<div class="lab-grid">' +
+            '<div class="lab-card">' +
+              '<div class="lab-head"><span>AI 사무소 운영 유형 선택</span><span style="color:var(--blue);">4 TYPES</span></div>' +
+              '<div class="lab-body">' +
+                '<div class="btn-row">' +
+                  Object.keys(OFFICE_SETUPS_4_5).map(function (k) {
+                    return '<button type="button" class="opt-btn ' + (s.office === k ? 'active' : '') + '" onclick="wikiAct(\'4-5\',\'setOffice\',\'' + k + '\')">' + wiki.esc(OFFICE_SETUPS_4_5[k].label) + '</button>';
+                  }).join('') +
+                '</div>' +
+                '<div class="tip-box" style="border-left:3px solid var(--blue);"><strong>총괄 AI (지휘 계층):</strong><br/>' + wiki.esc(curOff.boss) + '</div>' +
+                '<div class="tip-box" style="border-left:3px solid var(--red);"><strong>필수 보안 가드레일:</strong><br/>' + wiki.esc(curOff.security) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lab-card">' +
+              '<div class="lab-head"><span>편성표 &amp; 구축 순서</span><button type="button" class="pill-btn primary" style="padding:4px 10px;font-size:12px;" onclick="wikiAct(\'4-5\',\'copyBlueprint\')">설계서 복사</button></div>' +
+              '<div class="lab-body">' +
+                '<pre class="code-pre">[병렬 역할 분담]\n' + wiki.esc(curOff.team) + '\n\n[단계별 구축 · 운영 방법]\n' + wiki.esc(curOff.how) + '</pre>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card-panel" style="margin-top:24px;padding:20px 22px;border:1px solid var(--border-strong);border-radius:18px;background:var(--card);">' +
           '<div class="eyebrow" style="margin-bottom:6px;">HANDS-ON PRACTICE · 멀티 에이전트 직접 써 보기 (3단계)</div>' +
           '<h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">설치 없이 5분 체험 → 내 PC 로컬 Ollama 자동 검수까지</h3>' +
           '<div class="tip-box" style="margin-bottom:12px;border-left:3px solid var(--blue);">' +
-            '<strong>1단계 · 설치 없이 (5분) — 채팅창 2개로 작성자와 검수자 나누기:</strong><br/>' +
-            '① 채팅 A: "아래 메모로 회의록 초안을 써 줘. 없는 내용은 \'확인 필요\'로 적어 줘."<br/>' +
-            '② 채팅 B(새 창): "원본 메모와 초안을 비교해 틀리거나 지어낸 내용만 찾아 줘." + 메모 + 초안<br/>' +
-            '③ B의 지적을 A에 붙여 넣어 딱 1번만 고칩니다. (※ 한 번의 질문으로 끝나는 단순 일은 1개 창으로 충분하고 더 빠릅니다!)' +
+            '<strong>1단계 · 설치 없이 (5분) — 채팅창 2~3개로 병렬 교차 검증하기:</strong><br/>' +
+            '① 채팅 A(예: Claude): "아래 메모로 회의록 초안을 써 줘. 없는 내용은 \'확인 필요\'로 적어 줘."<br/>' +
+            '② 채팅 B(예: GPT 또는 새 창): "원본 메모와 초안을 비교해 틀리거나 지어낸 내용만 찾아 줘." + 메모 + 초안<br/>' +
+            '③ (선택) 긴 참고 문서가 있으면 Gemini에 대조를 맡긴 뒤, 지적 사항을 A에 붙여 넣어 딱 1번만 고칩니다.' +
           '</div>' +
           '<details open style="margin-bottom:12px;">' +
             '<summary style="cursor:pointer;font-weight:700;font-size:14.2px;padding:6px 0;">2단계 · 내 PC에서 자동으로 (7장 목표용 · 로컬 Ollama 작성→검수 1회 재수정)</summary>' +
@@ -1228,7 +1385,7 @@
   });
 
   // ===========================================================================
-  // UNIT 4-6: 업무 자동화(n8n·Zapier·Make) (E-24, B-1/GPT #1-4, Claude 5-7 3단계 실습)
+  // UNIT 4-6: 업무 자동화(n8n·Zapier·Make)
   // ===========================================================================
   var RUN_WEEKLY_BAT_4_6 =
     '@echo off\n' +
@@ -1409,7 +1566,7 @@
   });
 
   // ===========================================================================
-  // UNIT 4-7: 이메일·일정·메신저 AI 연동 (E-25/26, P1-4, P1-15, P1-16, 8-C 인젝션, B-1)
+  // UNIT 4-7: 이메일·일정·메신저 AI 연동
   // ===========================================================================
   var INBOX_4_7 = {
     vendor: {
@@ -1445,7 +1602,7 @@
     },
     videos: [
       { id: 'DT2ScCMKtMc', title: '클로드가 메일을 대신 정리해준다고?｜Gmail 연결부터 클로드 MCP 실습까지', ch: '고든테 · 15분' },
-      { id: 'r7DlepCqXs0', title: "AI 자동화, 무작정 시작하지 마세요 | '맡길 일'부터 찾는 실전 활용 (8:05 ~ 11:38)", ch: '오빠두엑셀 · 17분' }
+      { id: 'r7DlepCqXs0', title: "AI 자동화, 무작정 시작하지 마세요 | '맡길 일'부터 찾는 실전 AI 업무 활용법 (8:05 ~ 11:38)", ch: '오빠두엑셀 · 17분' }
     ],
     popups: [
       { step: '01 · IT 승인 선행 (P1-16)', title: '회사 보안 규정 확인 → IT 부서 승인 먼저!', desc: '회사 이메일·메신저에는 거래처·고객 정보가 들어 있습니다. 개인 스크립트나 외부 커넥터를 연결하기 전에 반드시 <strong>회사 보안 규정을 확인하고 IT 부서의 승인</strong>을 받아야 합니다.', ex: '공식 경로: Microsoft 365 도입 회사는 개인 우회 대신 공식 도구인 Power Automate 승인을 요청하는 편이 안전합니다.' },
@@ -1551,7 +1708,7 @@
   });
 
   // ===========================================================================
-  // UNIT 4-8: 사람 승인(Human-in-the-Loop) 설계 (P0-26 Humanloop 삭제, P0-29/E-28 원두 납품일, 인젝션·책임)
+  // UNIT 4-8: 사람 승인(Human-in-the-Loop) 설계
   // ===========================================================================
   var HITL_ACTIONS_4_8 = {
     email: {

@@ -7,7 +7,9 @@
   'use strict';
   if (!W || typeof W.registerUnit !== 'function') return;
 
+  // A-2 ①: tip 자리에 tier 문자열('paid'/'free'/'mix')이 들어온 경우 자동 보정
   function mkTool(cat, name, badges, desc, when, start, tip, tier) {
+    if (tip === 'paid' || tip === 'free' || tip === 'mix') { tier = tip; tip = ''; }
     return { cat: cat, name: name, badges: badges, desc: desc, when: when, start: start, tip: tip, tier: tier || 'free' };
   }
 
@@ -545,11 +547,11 @@
         '로컬 AI에 긴 문서나 로그를 넣었는데 앞내용을 놓쳐서 컨텍스트 한도를 확인·조절하고 싶을 때',
         'Ollama 앱 설정 슬라이더나 `OLLAMA_CONTEXT_LENGTH`, LM Studio의 "Context Length"로 조절하되 VRAM 여유를 함께 확인하세요.',
         '컨텍스트를 크게 늘릴수록 KV Cache가 커져 GPU VRAM 사용량이 급격히 늘어납니다(3-2 참고).'),
-      mkTool('초장문 무료 문서 분석 (비기밀용)', 'Google NotebookLM', ['장문 추천', '무료 플랜', '외부 통신'],
-        'PDF·문서 여러 개를 올려두고 전체 맥락과 출처 번호를 유지하며 질문할 수 있는 구글 무료 도구입니다.',
+      mkTool('초장문 문서 분석 (비기밀용)', 'Google NotebookLM', ['장문 추천', '무료 플랜(한도 있음)', '외부 통신'],
+        'PDF·문서 여러 개를 올려두고 전체 맥락과 출처 번호를 유지하며 질문할 수 있는 구글 도구입니다. (무료 플랜으로 시작 가능 · 노트북/소스 수 한도 존재)',
         '기밀이 없는 긴 학습 자료나 공개 매뉴얼 여러 편을 한꺼번에 묻고 정리할 때',
         'notebooklm.google.com에서 가상 연습 문서를 올려 질문하고 인용 번호를 눌러 원문 위치를 확인하세요.',
-        '실제 사내 기밀 문서는 외부 클라우드인 NotebookLM 대신 7-3 로컬 RAG를 사용하세요.'),
+        '실제 사내 기밀 문서는 외부 클라우드인 NotebookLM 대신 7-3 로컬 RAG를 사용하세요.', 'mix'),
       mkTool('코드베이스 토큰 집계 도구', 'Repomix', ['개발 팁', '오픈소스 무료', '윈도우 실행 가능'],
         '폴더 안의 코드 파일들을 묶어 전체 토큰 수가 얼마인지 미리 계산해 주는 오픈소스 도구입니다. (로컬 실행)',
         '내 프로젝트 폴더를 AI에게 보여주기 전에 토큰 한도를 넘길지 미리 확인하고 싶을 때',
@@ -749,8 +751,21 @@
   });
 
   // ===========================================================================
-  // UNIT 2-4: 프롬프트 엔지니어링 실전 원칙 (E-10 카페 매니저, P1-28 가상 점수→구성 요소 충족 표시, P2-2 '4-3에서 배울')
+  // UNIT 2-4: 프롬프트 엔지니어링 실전 원칙 (A-13 Claude Console, Claude 5-8 바로 쓰는 업무별 프롬프트 10선)
   // ===========================================================================
+  var PROMPTS_2_4 = [
+    { job: '요약', text: '아래 글을 [팀장]이 1분 안에 읽도록 결론 1줄, 핵심 3줄, 확인할 점 순서로 정리해 줘. 글에 없는 내용은 쓰지 마.' },
+    { job: '회의록', text: '아래 메모를 결정 사항, 할 일(담당자·기한), 미정 사항으로 나눠 줘. 빠진 담당자나 날짜는 "확인 필요"로 적어 줘.' },
+    { job: '메일', text: '[거래처]에 [납기 변경]을 알리는 메일을 써 줘. 이유와 부탁할 일을 분명히 적고 8줄 이내로. 보내기 전에 확인할 사실도 따로 알려 줘.' },
+    { job: '엑셀', text: '엑셀 열은 [지점, 메뉴코드, 판매수량]이야. [지점별 합계]를 구하는 수식과 넣을 칸, 확인하는 방법을 알려 줘.' },
+    { job: '파이썬', text: 'raw_data 폴더의 엑셀을 합치는 코드를 써 줘. 원본은 고치지 말고 output에 저장해. 빈칸은 지우지 말고 따로 표시해. 필요한 설치 명령도 알려 줘.' },
+    { job: '오류', text: '아래 오류의 원인을 가능성 높은 순서로 알려 주고, 첫 번째 원인부터 확인할 방법을 한 단계씩 알려 줘. [오류 전체] [직전에 한 일]' },
+    { job: '비교', text: '변경 전과 변경 후를 비교해 위치, 전, 후 표로 만들어 줘. 잘 보이지 않는 숫자는 추측하지 말고 "육안 확인"이라고 적어 줘.' },
+    { job: '검수', text: '이 초안에서 원본에 없는 내용, 숫자 오류, 빠진 조건만 찾아 줘. 칭찬과 다시 쓰기는 필요 없어.' },
+    { job: '학습', text: '[가상환경]을 처음 듣는 사람에게 설명해 줘. 한 줄 뜻, 생활 속 비유, 직접 해볼 것 1개, 확인 문제 1개 순서로.' },
+    { job: '시작', text: '[주간보고 자동화]를 만들고 싶어. 바로 만들지 말고, 부족한 정보 5개를 먼저 질문해 줘.' }
+  ];
+
   function buildPrompt2_4(s) {
     var parts = [];
     if (s.role) parts.push('# 역할\n너는 카페 운영 10년 차 매장 관리 매니저다.');
@@ -778,11 +793,11 @@
       { step: '요소 4 · 금지 규칙과 검증', title: '제약 조건 ("없으면 확인 불가/미정")', desc: '"메모에 없는 담당자·숫자는 지어내지 말고 미정으로 표기" 같은 안전장치로 환각(2-6)을 줄이는 데 큰 도움이 됩니다.', ex: '자산 연결: 잘 통하는 프롬프트는 4-3에서 배울 `SKILL.md`로 저장해 반복 재사용할 수 있습니다.' }
     ],
     tools: [
-      mkTool('프롬프트 자동 개선기', 'Anthropic Console Prompt Generator', ['입문 1순위', '무료 체험', '외부 통신'],
-        '내가 한 줄로 적은 업무 목적을 넣으면 역할·XML 태그·예시·출력 규칙이 잡힌 구조화 프롬프트 초안으로 다듬어 줍니다.',
+      mkTool('프롬프트 자동 개선기', 'Claude Console Prompt Generator (`platform.claude.com`)', ['입문 1순위', '무료 체험·API', '외부 통신'],
+        '내가 한 줄로 적은 업무 목적을 넣으면 역할·구조 태그·예시·출력 규칙이 잡힌 구조화 프롬프트 초안으로 다듬어 줍니다. (공식 이름: **Claude Console**, 주소: `platform.claude.com`)',
         '어떻게 프롬프트를 구조화해야 할지 막막할 때 초안을 업그레이드하고 싶을 때',
-        'console.anthropic.com의 "Generate a prompt"에 원하는 업무를 한국어로 한 줄 적고 생성된 구조를 참고해 보세요.',
-        '잘 다듬은 프롬프트는 4-3에서 배울 `SKILL.md`로 저장해 두면 매번 다시 치지 않고 재사용할 수 있습니다.'),
+        '`platform.claude.com`의 프롬프트 생성 도구에 원하는 업무를 한국어로 한 줄 적고 생성된 구조를 참고해 보세요.',
+        '잘 다듬은 프롬프트는 4-3에서 배울 `SKILL.md`로 저장해 두면 매번 다시 치지 않고 재사용할 수 있습니다.', 'mix'),
       mkTool('프롬프트 공식 교과서', 'Google / OpenAI / Anthropic 공식 가이드', ['참고 필독', '완전 무료', '웹 문서'],
         'AI 모델을 직접 만든 본사들이 공개한 공식 프롬프트 작성 원칙 문서입니다.',
         '과장된 인터넷 팁 대신 최신 모델에 실제로 통하는 정석 작성법을 확인할 때',
@@ -821,6 +836,11 @@
       },
       copyPrompt: function (s, wiki) {
         wiki.copyText(buildPrompt2_4(s), '구조화된 프롬프트가 클립보드에 복사되었습니다.');
+      },
+      copyPresetPrompt: function (s, wiki, idx) {
+        var item = PROMPTS_2_4[idx];
+        if (!item) return;
+        wiki.copyText(item.text, '[' + item.job + '] 바로 쓰는 프롬프트가 복사되었습니다. [ ] 안만 바꿔 쓰세요!');
       }
     },
     render: function (u, wiki) {
@@ -933,229 +953,21 @@
               '</div>' +
             '</div>' +
           '</div>' +
-        '</section>' +
-
-        '<section id="sec-tools" class="section-block">' +
-          '<div class="eyebrow">TOOLKIT &amp; SUMMARY</div>' +
-          '<h2 class="sec-title">상황별 추천 도구 (무료 최우선 · 인기 유료) &amp; 핵심 요약</h2>' +
-          '<div class="tools-grid">' +
-            wiki.renderToolDirectory('2-4') +
-            '<div class="card-panel">' +
-              '<div class="panel-heading"><span>오늘 기억할 3줄 핵심</span></div>' +
-              '<ul class="sum-list">' +
-                '<li><span class="sum-num">1</span><span>좋은 프롬프트는 <strong>역할 · 맥락 · 출력 형식 · 금지 규칙</strong> 4가지를 깔끔하게 나눈 지시서입니다.</span></li>' +
-                '<li><span class="sum-num">2</span><span>긴 설명보다 원하는 결과 <strong>예시 1줄(Few-Shot)</strong>을 보여주는 것이 의도 전달에 매우 효과적입니다.</span></li>' +
-                '<li><span class="sum-num">3</span><span>자주 쓰는 지시서는 <strong>Gem이나 4-3에서 배울 `SKILL.md`</strong>로 저장해 재사용하세요.</span></li>' +
-              '</ul>' +
-              renderRefs([
-                { name: 'Anthropic 프롬프트 엔지니어링 공식 가이드', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview' },
-                { name: 'Google Gemini 프롬프트 설계 가이드', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies' }
-              ], wiki) +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-        wiki.renderArticleFooter(u)
-      );
-    }
-  });
-
-  // ===========================================================================
-  // UNIT 2-5: VLM과 이미지·도면 이해 원리 (E-11 카페 메뉴판·거래명세서·상자, P1-1 로컬 모델 세대 갱신)
-  // ===========================================================================
-  var INPUTS_2_5 = {
-    menu: {
-      label: '가격이 바뀐 카페 메뉴판 그림 2장 비교',
-      best: '정렬된 그림 차이 표시(7-4) + 확대 캡처 VLM + 사람 최종 확인',
-      textLlm: '처리 불가 (이미지 파일 자체를 볼 수 없음)',
-      ocr: '글자와 숫자만 흩어져 뽑히므로 어느 가격이 어느 메뉴 옆에 붙어 있는지 위치 관계가 깨지기 쉽습니다.',
-      vlm: '두 메뉴판을 보고 "딸기라떼(M-204) 가격이 6,500원 → 6,800원으로 변경, 치즈케이크 옆에 (ICE) 표기 추가"처럼 위치와 문맥을 함께 비교합니다.',
-      caution: '작은 글자나 흐린 숫자는 VLM도 오독할 수 있으므로 전체 그림 1장만 넣지 말고 바뀐 의심 구역을 확대 캡처해 함께 넘기고 반드시 육안 대조하세요.'
-    },
-    table: {
-      label: '스캔된 PDF 거래명세서 표',
-      best: '레이아웃 PDF 파서(Docling) 또는 VLM → 마크다운 표 + 합계 검산',
-      textLlm: '복사되지 않는 스캔 PDF 이미지는 읽지 못합니다.',
-      ocr: '글자는 읽지만 병합된 셀(가로·세로 합쳐진 표)의 줄이 밀려 숫자가 엉뚱한 열에 들어가는 오류가 잦습니다.',
-      vlm: '표의 선과 병합 구조를 눈으로 이해해 행·열 마크다운 표나 CSV 초안으로 정리합니다.',
-      caution: '변환 후에는 반드시 "단가 × 수량 = 합계"를 검산하고 핵심 숫자를 원본 PDF와 눈으로 대조해 0/O, 6/8 오독을 걸러내세요.'
-    },
-    box: {
-      label: '배송 중 찌그러진 택배 상자 사진',
-      best: '대량 고속 라인 검사는 전용 비전 모델(YOLO/CNN), 설명·초기 분류는 VLM',
-      textLlm: '사진을 볼 수 없어 분석 불가',
-      ocr: '글자가 없는 외관 파손 사진이므로 쓸모가 없습니다.',
-      vlm: '사진을 보고 "상자 오른쪽 모서리가 안쪽으로 찌그러지고 테이프가 들떠 있어 내용물 확인 필요"처럼 자연어로 설명·분류합니다.',
-      caution: '초당 수십 개를 검사하는 자동 컨베이어에는 VLM이 느리고 비싸므로 전용 비전 딥러닝 모델이 적합합니다.'
-    },
-    ui: {
-      label: '에러 화면 캡처 · 웹 UI 디자인 시안',
-      best: 'VLM (바이브 코딩·디버깅에 매우 유용)',
-      textLlm: '화면이 어떻게 깨졌는지 글로 길게 설명해야 해서 전달이 어렵습니다.',
-      ocr: '에러 문장 글자는 뽑지만 버튼이 겹쳤거나 여백이 어긋난 시각 레이아웃 문제는 전혀 알지 못합니다.',
-      vlm: '스크린샷 한 장만 붙여넣어도 "모바일에서 상단 버튼이 줄바꿈되어 겹쳤네요. CSS flex-wrap을 조정할게요"처럼 시각 원인을 짚어줍니다.',
-      caution: '화면 캡처와 함께 F12 콘솔 에러 문장 원문을 같이 주면 디버깅 정확도가 훨씬 올라갑니다.'
-    }
-  };
-
-  W.registerUnit('2-5', {
-    analogy: {
-      tag: '2-5 역할 비유 · 글만 읽는 비서(LLM)에게 "눈(시각 통역사)"을 달아준 VLM',
-      text: '텍스트만 읽던 LLM 두뇌 앞에 그림·표를 작은 조각으로 이해하는 시각 인코더(눈)와 통역사(프로젝터)를 연결해, 메뉴판·거래명세서·에러 화면 캡처를 직접 보고 대화하게 만든 것이 멀티모달 VLM입니다.'
-    },
-    videos: [
-      { id: 'xRNPxMXO3tQ', title: '[인공지능 기초] 멀티모달 LLM의 개념과 기술, AI가 변화를 이끄는 방법', ch: '한국딥러닝 · 7분' },
-      { id: '6QxSsul4bN0', title: 'Vision Language Model (VLM) 간단히 알아보기', ch: '코드없는 프로그래밍 · 8분' },
-      { id: '-OTe_LA0kXw', title: '언어 모델은 사진을 어떻게 읽을까? | VLM·LLaVA의 프로젝터 원리', ch: '재밌게배우는코딩 · 6분' }
-    ],
-    popups: [
-      { step: '01 · 이미지를 타일로 쪼개기', title: '비전 인코더 (AI의 눈 · ViT)', desc: '사진이나 그림을 작은 사각형 조각(패치)으로 나누어 선, 도형, 글자 모양, 위치 정보를 숫자 벡터로 뽑아냅니다.', ex: '눈 비유: 눈의 망막이 메뉴판과 표의 선·글자·배치를 한꺼번에 포착해 신호로 바꾸는 단계입니다.' },
-      { step: '02 · 시각→언어 통역사', title: '프로젝터 (멀티모달 어댑터)', desc: '눈(비전 인코더)이 뽑은 이미지 숫자를 두뇌(LLM)가 이해할 수 있는 "시각 토큰" 형태로 번역해 넘겨주는 다리입니다.', ex: '눈 비유: 망막의 빛 신호를 뇌의 언어 영역이 알아듣는 신호로 바꿔주는 시신경 통역사입니다.' },
-      { step: '03 · 글 + 그림 동시 이해', title: 'LLM 두뇌 결합 (멀티모달 추론)', desc: '번역된 시각 토큰과 내가 입력한 질문 토큰을 한 책상(컨텍스트) 위에 함께 놓고 종합적으로 추론해 답합니다.', ex: '눈 비유: 거래명세서 사진을 보면서 동시에 "품목별 합계가 맞는지 표로 정리해 줘" 지시를 함께 처리합니다.' },
-      { step: '04 · 해상도 한계 & 확대 크롭', title: '작은 글자 오독 방지 = 구역 확대 + 육안 확인', desc: '큰 이미지 한 장을 통째로 압축해 넣으면 아주 작은 숫자가 뭉개집니다. 전체 그림 1장 + 핵심 구역 확대 캡처를 함께 넣고 중요 숫자는 반드시 원본과 대조하세요.', ex: '눈 비유: 큰 안내판을 전체적으로 훑어본 뒤, 작은 가격·조건 글자는 돋보기로 확대해 다시 확인하는 것과 같습니다.' }
-    ],
-    tools: [
-      mkTool('이미지 · PDF 표 이해 (비기밀용)', 'Google Gemini / Claude (무료 플랜)', ['입문 1순위', '무료 플랜', '외부 통신'],
-        'PDF 표, 그래프, 메뉴판, UI 캡처를 채팅창에 붙여넣어 바로 표 정리와 시각 디버깅을 할 수 있습니다.',
-        '기밀이 없는 가상 메뉴판·거래명세서·깨진 웹 화면 스크린샷을 빠르게 분석할 때',
-        'Win + Shift + S로 핵심 구역만 확대 캡처해 Ctrl + V로 붙여넣고 "마크다운 표로 추출해 줘"를 입력해 보세요.',
-        '흐린 숫자는 추측해 적을 위험이 있으므로 "불확실한 숫자는 [확인 필요]로 표기" 지침을 함께 넣으세요.'),
-      mkTool('사내 기밀용 무료 로컬 VLM', '로컬 비전 모델 (Ollama · LM Studio · 3-3 표 참고)', ['보안 1순위', '무료 다운로드', '윈도우 실행 가능'],
-        '사내 기밀 이미지를 외부 클라우드로 보내지 않고 내 윈도우 PC 안에서 직접 보고 텍스트·표를 뽑아내는 오픈웨이트 VLM입니다. (2026-12 기준 Gemma 4 · Qwen VL 최신 체급 확인)',
-        '외부 전송이 금지된 사내 문서 표, 현장 사진, 변경 그림을 로컬 PC에서 안전하게 분석할 때',
-        'LM Studio나 Ollama(`OLLAMA_NO_CLOUD=1`)에서 내 VRAM 체급에 맞는 최신 비전 지원 모델을 내려받아 이미지를 첨부하세요.',
-        '3-3 단원의 모델 기준표에서 라이선스(Apache 2.0 등)와 체급을 먼저 확인하고 고르세요.'),
-      mkTool('문서 · 표 정밀 파싱 오픈소스', 'Docling (IBM) / MinerU', ['문서 파싱 추천', '완전 무료', '윈도우 실행 가능'],
-        '복잡한 2단 편집 문서, 병합 표가 섞인 PDF를 RAG가 잘 읽는 마크다운과 JSON으로 로컬 변환해 주는 오픈소스 문서 파서입니다.',
-        '여러 페이지의 운영 매뉴얼이나 명세서 PDF를 로컬에서 일괄 변환해 7-3 RAG 재료로 만들 때',
-        '파이썬에서 `pip install docling` 설치 후 `docling 문서.pdf --to md` 한 줄로 변환을 시험해 보세요.',
-        '단순 OCR보다 병합 표 구조 보존력이 훨씬 안정적입니다.'),
-      mkTool('초경량 무료 다국어 OCR', 'PaddleOCR / EasyOCR', ['대량 고속', '오픈소스 무료', '윈도우 실행 가능'],
-        '무거운 VLM 대신 가벼운 PC에서도 빠르게 대량 영수증·라벨 속 글자와 좌표를 추출하는 오픈소스 OCR 엔진입니다.',
-        '수백 장의 영수증·택배 라벨에서 글자와 숫자만 빠르게 CSV로 뽑을 때',
-        '단순 글자 대량 추출은 OCR이 빠르고 가벼우며, 그림의 의미나 변경 맥락 비교가 필요할 때 VLM을 씁니다.',
-        '추출 후에는 반드시 숫자 합계나 형식 검산 코드를 붙여 오독을 걸러내세요.'),
-      mkTool('윈도우 기본 확대 캡처', 'Windows 캡처 도구 (Win + Shift + S)', ['기본 내장', '무료', '윈도우 실행 가능'],
-        '그림의 특정 가격·표 구역이나 에러 팝업만 고해상도로 잘라 복사하고, 오프라인 자체 텍스트 복사 기능도 제공합니다.',
-        '큰 그림 전체 대신 VLM이 정확히 읽을 수 있도록 중요한 구역만 확대 캡처해 넘길 때',
-        'Win + Shift + S로 드래그한 뒤 채팅창에 Ctrl + V를 누르면 파일 저장 없이 바로 첨부됩니다.',
-        '윈도우 11 캡처 도구의 "텍스트 작업" 버튼으로 이미지 글자를 오프라인에서 바로 복사할 수도 있습니다.'),
-      mkTool('인기 유료 · 고정밀 멀티모달 · 문서 파서', 'ChatGPT Plus / Claude Pro / Upstage Document Parse', ['인기 유료 TOP', '월 구독·API', '외부 통신'],
-        '고해상도 다중 이미지 비교(구독) 또는 까다로운 한국어 스캔 표의 정밀 HTML/마크다운 변환(Upstage API)을 제공합니다.',
-        '비기밀 또는 보안 승인된 대량 한글 스캔 문서를 높은 정확도로 자동 변환해야 할 때',
-        '기밀 문서는 외부 API 전송 전 반드시 회사 보안 규정을 확인하고, 금지 자료는 로컬 VLM·Docling을 쓰세요.', 'paid')
-    ],
-    initialState: { kind: 'menu' },
-    handlers: {
-      setKind: function (s, wiki, key) { s.kind = key; wiki.renderMain(); }
-    },
-    render: function (u, wiki) {
-      var s = wiki.getLabState('2-5');
-      var cur = INPUTS_2_5[s.kind] || INPUTS_2_5.menu;
-      return (
-        wiki.renderJumpBar('비교 & 오해') +
-        wiki.renderHeroSection(
-          u,
-          'VLM은 글만 읽던 AI 두뇌(LLM)에<br/>사진·표·그림을 직접 보는 "눈"을 연결한 모델입니다.',
-          '기존 OCR은 이미지 속 글자만 기계적으로 타이핑해 병합 표나 그림 맥락이 깨지기 쉬웠습니다. VLM(Vision Language Model)은 그림의 공간 배치와 의미를 함께 이해해 비교·설명까지 돕습니다.',
-          [
-            { k: 'VLM = 눈(비전 인코더) + 통역사 + 두뇌(LLM)', v: '이미지를 작은 타일로 쪼개 시각 토큰으로 번역한 뒤, 내 텍스트 질문과 한꺼번에 이해해 답변합니다.' },
-            { k: 'OCR vs VLM 결정적 차이', v: 'OCR은 "적혀 있는 글자 그대로 뽑기"에 특화되고, VLM은 "두 메뉴판·그림에서 무엇이 바뀌었는지 설명하기"까지 해냅니다.' },
-            { k: '실전 정확도 주의', v: '큰 그림 전체를 한 번에 넣으면 작은 숫자가 흐려져 오독할 수 있습니다. 반드시 <strong>핵심 구역 확대 캡처 + 사람 최종 대조</strong>를 병행하세요(7-4 연결).' }
-          ],
-          ['VLM', 'OCR', 'LLM', '프롬프트']
-        ) +
-
-        '<section id="sec-diagram" class="section-block">' +
-          '<div class="eyebrow">GRAPHIC ILLUSTRATION</div>' +
-          '<h2 class="sec-title">사진·표가 VLM의 눈과 통역사를 거쳐 답변이 되는 4단계</h2>' +
-          '<div class="diag-box">' +
-            '<div class="diag-top"><span style="font-size:14px;color:var(--text-2);">이미지가 언어 토큰과 같은 형태로 번역되어 LLM 두뇌 안에서 질문과 합쳐지는 원리입니다.</span><span class="hint-pill">각 단계를 클릭하면 설명 팝업이 열립니다</span></div>' +
-            '<svg class="diag-svg" viewBox="0 0 1000 310">' +
-              '<path class="flow-line" d="M 224 148 L 274 148" stroke="var(--blue)" stroke-width="2.5"/>' +
-              '<path class="flow-line" d="M 472 148 L 522 148" stroke="var(--amber)" stroke-width="2.5"/>' +
-              '<path class="flow-line" d="M 722 148 L 772 148" stroke="var(--green)" stroke-width="2.5"/>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-5\',0)">' +
-                '<rect x="24" y="56" width="198" height="184" rx="20" fill="var(--card)" stroke="var(--blue)" stroke-width="1.8"/>' +
-                '<rect x="64" y="78" width="118" height="68" rx="8" fill="var(--blue-soft)" stroke="var(--blue)"/>' +
-                '<path d="M103 78v68M143 78v68M64 101h118M64 124h118" stroke="var(--blue)" stroke-width="1" opacity="0.6"/>' +
-                '<text x="123" y="182" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">1. 비전 인코더</text>' +
-                '<text x="123" y="205" text-anchor="middle" font-size="12" fill="var(--text-2)">그림을 타일(패치)로 인식</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-5\',1)">' +
-                '<rect x="278" y="56" width="192" height="184" rx="20" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>' +
-                '<rect x="304" y="88" width="140" height="46" rx="10" fill="var(--amber-soft)"/>' +
-                '<text x="374" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">시각 → 언어 번역</text>' +
-                '<text x="374" y="126" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-2)">Projector</text>' +
-                '<text x="374" y="182" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">2. 시각 통역사</text>' +
-                '<text x="374" y="205" text-anchor="middle" font-size="12" fill="var(--text-2)">시각 토큰으로 변환</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-5\',2)">' +
-                '<rect x="526" y="56" width="194" height="184" rx="20" fill="var(--card)" stroke="var(--blue)" stroke-width="1.8"/>' +
-                '<rect x="546" y="80" width="70" height="48" rx="8" fill="var(--amber-soft)"/><text x="581" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">그림 토큰</text>' +
-                '<rect x="626" y="80" width="74" height="48" rx="8" fill="var(--blue-soft)"/><text x="663" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="var(--blue)">질문 토큰</text>' +
-                '<text x="623" y="182" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--text-1)">3. LLM 통합 추론</text>' +
-                '<text x="623" y="205" text-anchor="middle" font-size="12" fill="var(--text-2)">그림과 질문을 함께 판단</text>' +
-              '</g>' +
-              '<g class="svg-node" onclick="openNodePopup(\'2-5\',3)">' +
-                '<rect x="776" y="56" width="200" height="184" rx="20" fill="var(--card)" stroke="var(--green)" stroke-width="1.8"/>' +
-                '<rect x="798" y="82" width="156" height="52" rx="10" fill="var(--green-soft)"/>' +
-                '<text x="876" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">확대 크롭 + 사람 대조</text>' +
-                '<text x="876" y="123" text-anchor="middle" font-size="11" fill="var(--text-2)">작은 숫자 오독 방지</text>' +
-                '<text x="876" y="182" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--green)">4. 그림·표 분석 완료</text>' +
-                '<text x="876" y="205" text-anchor="middle" font-size="12" fill="var(--text-2)">비교표 · 마크다운 출력</text>' +
-              '</g>' +
-            '</svg>' +
-          '</div>' +
-        '</section>' +
-
-        '<section id="sec-compare" class="section-block">' +
-          '<div class="eyebrow">COMPARE &amp; Q&amp;A</div>' +
-          '<h2 class="sec-title">OCR vs VLM vs 전용 비전 AI 비교</h2>' +
-          '<div class="two-col">' +
-            '<div class="card-panel">' +
-              '<table class="cmp-table">' +
-                '<thead><tr><th>기술</th><th>강점</th><th>한계 · 어울리는 곳</th></tr></thead>' +
+          '<div class="card-panel" style="margin-top:24px;padding:20px 22px;border:1px solid var(--border-strong);border-radius:18px;background:var(--card);">' +
+            '<div class="eyebrow" style="margin-bottom:6px;">READY-TO-USE PROMPTS · 바로 쓰는 업무별 프롬프트 10선</div>' +
+            '<h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">복사해서 <code>[ ]</code> 안의 단어만 내 업무로 바꿔 바로 써 보세요</h3>' +
+            '<div style="overflow-x:auto;">' +
+              '<table class="cmp-table" style="font-size:13.3px;">' +
+                '<thead><tr><th>업무</th><th>바로 복사할 프롬프트 (<code>[ ]</code> 안만 교체)</th><th style="width:74px;">복사</th></tr></thead>' +
                 '<tbody>' +
-                  '<tr><td>OCR</td><td>가볍고 빠름 · 대량 문자 추출</td><td>병합 표·그림 맥락 이해 약함 (영수증·라벨)</td></tr>' +
-                  '<tr><td>VLM</td><td>표·메뉴판·배치도·UI 맥락 종합 이해</td><td>작은 숫자 오독 가능, 초고속 라인 검사엔 느림</td></tr>' +
-                  '<tr><td>전용 비전(YOLO)</td><td>고속 처리 · 외관 파손 정밀 검출</td><td>직접 라벨링·학습 필요 (자동 분류 라인)</td></tr>' +
+                  PROMPTS_2_4.map(function (p, i) {
+                    return '<tr><td>' + wiki.esc(p.job) + '</td><td>' + wiki.esc(p.text) + '</td><td><button type="button" class="pill-btn primary" style="padding:4px 10px;font-size:11.5px;" onclick="wikiAct(\'2-4\',\'copyPresetPrompt\',' + i + ')">복사</button></td></tr>';
+                  }).join('') +
                 '</tbody>' +
               '</table>' +
             '</div>' +
-            '<div class="qa-stack">' +
-              '<div class="qa-item"><div class="qa-q">Q. 메뉴판이나 큰 도면 그림을 VLM에 넣으면 모든 숫자를 완벽히 비교해 주나요?</div><div class="qa-a"><strong>아닙니다!</strong> 큰 글자·표제·굵직한 변화는 잘 잡지만 아주 작은 숫자나 흐린 스캔은 오독할 수 있습니다. <strong>차이 위치 보조 표시(7-4) + 확대 캡처 + 사람 최종 대조</strong>를 함께 써야 안전합니다.</div></div>' +
-              '<div class="qa-item"><div class="qa-q">Q. 기밀 문서 사진이라 클라우드 VLM에 올릴 수 없어요.</div><div class="qa-a">3장에서 다룰 <strong>로컬 VLM(Ollama · LM Studio · 3-3 표 참고)</strong>을 내 PC나 사내 GPU 서버에 띄우면 외부 서버로 전송하지 않고 스캔 표와 그림을 분석할 수 있습니다.</div></div>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-
-        '<section id="sec-lab" class="section-block">' +
-          '<div class="eyebrow">INTERACTIVE LAB · 교육용 시뮬레이션 (연습용 가상 자료)</div>' +
-          '<h2 class="sec-title">체험하기</h2>' +
-          '<p class="sec-desc">왼쪽에서 4가지 이미지·문서 자료를 골라보세요. 일반 텍스트 LLM, 전통 OCR, 멀티모달 VLM이 같은 자료를 어떻게 다르게 처리하는지 비교할 수 있습니다.</p>' +
-          '<div class="lab-grid">' +
-            '<div class="lab-card">' +
-              '<div class="lab-head"><span>이미지 · 문서 입력 선택</span><span style="color:var(--blue);">INPUT TYPE</span></div>' +
-              '<div class="lab-body">' +
-                '<div class="btn-row">' +
-                  Object.keys(INPUTS_2_5).map(function (k) {
-                    return '<button type="button" class="opt-btn ' + (s.kind === k ? 'active' : '') + '" onclick="wikiAct(\'2-5\',\'setKind\',\'' + k + '\')">' + wiki.esc(INPUTS_2_5[k].label) + '</button>';
-                  }).join('') +
-                '</div>' +
-                '<div style="padding:14px 16px;border-radius:14px;background:var(--card-2);border-left:4px solid var(--green);">' +
-                  '<div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">실무 추천 접근법</div>' +
-                  '<div style="font-size:15.5px;font-weight:700;color:var(--text-1);">' + wiki.esc(cur.best) + '</div>' +
-                '</div>' +
-                '<div class="tip-box"><strong>주의사항:</strong> ' + wiki.esc(cur.caution) + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="lab-card">' +
-              '<div class="lab-head"><span>기술별 처리 결과 비교</span><span style="color:var(--green);">VLM vs OCR</span></div>' +
-              '<div class="lab-body">' +
-                '<div class="tip-box"><strong>일반 텍스트 LLM:</strong><br/>' + wiki.esc(cur.textLlm) + '</div>' +
-                '<div class="tip-box"><strong>전통 OCR:</strong><br/>' + wiki.esc(cur.ocr) + '</div>' +
-                '<div class="tip-box" style="border-left:3px solid var(--blue);"><strong>멀티모달 VLM:</strong><br/>' + wiki.esc(cur.vlm) + '</div>' +
-              '</div>' +
+            '<div class="tip-box" style="margin-top:14px;border-left:3px solid var(--blue);">' +
+              '<strong>결과가 마음에 안 들 때 4가지 체크:</strong> ① 원하는 결과 예시 1줄 추가 ② 한 번에 한 가지만 요청 ③ 하지 말아야 할 것(추측 금지·미정 표기) 명시 ④ 대화가 꼬였으면 <strong>새 채팅에서 다시 시작</strong>!' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1173,8 +985,8 @@
                 '<li><span class="sum-num">3</span><span>흐리거나 작은 숫자는 오독할 수 있으므로 <strong>구역 확대 캡처 + 사람 최종 대조</strong>를 반드시 병행하세요.</span></li>' +
               '</ul>' +
               renderRefs([
-                { name: 'IBM Docling 공식 문서', url: 'https://docling-project.github.io/docling/' },
-                { name: 'Hugging Face Vision-Language 모델 안내', url: 'https://huggingface.co/tasks/image-text-to-text' }
+                { name: 'Claude Console 프롬프트 공식 도구', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-tools' },
+                { name: 'Google Gemini 프롬프트 설계 가이드', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies' }
               ], wiki) +
             '</div>' +
           '</div>' +
@@ -1238,11 +1050,11 @@
       { step: '04 · 저작권 · 생성물 최종 확인', title: '원문 대조 + 저작권·회사 명의 배포 검토', desc: '중요한 수치·계약·법령은 반드시 원문과 대조하세요. 또한 <strong>남의 문서를 AI에 넣을 때는 저작권·열람 약관을 확인</strong>하고, <strong>AI가 만든 글·이미지를 회사 이름으로 내보낼 때도 사실 오류와 저작권 침해 여부를 반드시 검토</strong>해야 합니다.', ex: '책임 원칙: AI가 만든 결과물을 대외적으로 배포했을 때의 책임은 작성자와 회사에 있습니다.' }
     ],
     tools: [
-      mkTool('출처 강제 문서 분석기 (비기밀용)', 'Google NotebookLM', ['환각 방어 1순위', '완전 무료', '외부 통신'],
-        '내가 올린 PDF·문서 안에서만 답하도록 설계되어 있으며, 문장마다 원문 구절로 바로 이동하는 인용 번호([1], [2])를 달아줍니다.',
+      mkTool('출처 강제 문서 분석기 (비기밀용)', 'Google NotebookLM', ['환각 방어 1순위', '무료 플랜(한도 있음)', '외부 통신'],
+        '내가 올린 PDF·문서 안에서만 답하도록 설계되어 있으며, 문장마다 원문 구절로 바로 이동하는 인용 번호([1], [2])를 달아줍니다. (무료 플랜으로 시작 가능 · 노트북/소스 수 한도 존재)',
         '기밀이 없는 학습 문서·운영 안내 연습 파일로 근거 기반 요약을 만들 때',
         'notebooklm.google.com에 연습 문서를 올리고 인용 배지를 눌러 원문 하이라이트와 숫자가 맞는지 직접 대조해 보세요.',
-        '기밀 문서나 저작권이 제한된 유료 규격서는 업로드하지 말고 7-3 로컬 RAG와 라이선스를 확인하세요.'),
+        '기밀 문서나 저작권이 제한된 유료 규격서는 업로드하지 말고 7-3 로컬 RAG와 라이선스를 확인하세요.', 'mix'),
       mkTool('실시간 출처 링크 검색 AI', 'Perplexity (무료 플랜)', ['팩트체크 추천', '무료 플랜', '외부 통신'],
         '실시간 웹 검색 결과를 먼저 읽은 뒤 문장마다 실제 웹사이트 출처 링크를 붙여 답해 주는 AI 검색 도구입니다.',
         '최신 제품 종료 여부, 요금제 변경, 뉴스처럼 최신 사실 확인이 필요할 때',
@@ -1456,11 +1268,11 @@
       { step: 'G · 생성 (Generation)', title: '출처가 달린 근거 답변 출력', desc: 'LLM이 펼쳐진 근거 문단을 읽고 깔끔하게 정리하며, 어느 파일 몇 번째 항목에서 찾았는지 출처까지 함께 적어줍니다.', ex: '언제 쓰나: 문서가 몇 개뿐이면 채팅 파일 첨부로 충분하고, 문서가 많거나 자주 바뀔 때 RAG가 유리합니다.' }
     ],
     tools: [
-      mkTool('가장 쉬운 무료 개인 RAG (비기밀용)', 'Google NotebookLM', ['입문 1순위', '완전 무료', '외부 통신'],
-        'PDF·텍스트 파일을 올리면 출처 번호가 달린 개인 RAG 비서를 간편하게 만들어 체험할 수 있습니다.',
+      mkTool('가장 쉬운 개인 RAG (비기밀용)', 'Google NotebookLM', ['입문 1순위', '무료 플랜(한도 있음)', '외부 통신'],
+        'PDF·텍스트 파일을 올리면 출처 번호가 달린 개인 RAG 비서를 간편하게 만들어 체험할 수 있습니다. (무료 플랜으로 시작 가능 · 노트북/소스 수 한도 존재)',
         '기밀이 없는 개인 학습 자료나 7-3 쉬운 카페 연습 파일(운영안내 v1/v2)로 RAG를 바로 체험할 때',
         'notebooklm.google.com에 연습 문서를 올려 질문하고 답변 끝 출처 번호를 클릭해 보세요.',
-        '사내 기밀 문서는 외부 클라우드에 올리지 말고 아래 로컬 RAG 도구를 사용하세요.'),
+        '사내 기밀 문서는 외부 클라우드에 올리지 말고 아래 로컬 RAG 도구를 사용하세요.', 'mix'),
       mkTool('내 PC 원클릭 로컬 RAG 앱', 'AnythingLLM (데스크톱)', ['보안 1순위', '오픈소스 무료', '윈도우 실행 가능'],
         '로컬 AI(Ollama, `OLLAMA_NO_CLOUD=1`)와 내 문서 검색(내장 LanceDB)을 윈도우 앱 하나로 연결해 외부 전송 없이 RAG를 돌립니다.',
         '실제 업무 매뉴얼이나 기밀 문서를 내 PC 안에서 안전하게 검색·요약하고 싶을 때',

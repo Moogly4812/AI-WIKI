@@ -7,7 +7,9 @@
   'use strict';
   if (!W || typeof W.registerUnit !== 'function') return;
 
+  // A-2 ①: tip 자리에 tier 문자열('paid'/'free'/'mix')이 들어온 경우 자동 보정
   function mkTool(cat, name, badges, desc, when, start, tip, tier) {
+    if (tip === 'paid' || tip === 'free' || tip === 'mix') { tier = tip; tip = ''; }
     return { cat: cat, name: name, badges: badges, desc: desc, when: when, start: start, tip: tip, tier: tier || 'free' };
   }
 
@@ -143,52 +145,26 @@
       mac: 'Cmd + ` (또는 Ctrl + `)',
       zone: '하단 터미널 패널',
       effect: '별도 검은 창을 켜고 폴더 이동할 필요 없이, 지금 열려 있는 프로젝트 폴더 위치 그대로 터미널이 열려 python·git을 바로 실행합니다.',
-      demo: 'PS D:\\cafe-auto> py --version\nPython 3.12.x\nPS D:\\cafe-auto> git status'
-    }
-  };
-
-  W.registerUnit('5-1', {
-    analogy: {
-      tag: '5-1 역할 비유 · 서랍(탐색기) · 넓은 작업판(편집기) · 하단 공구함(터미널)이 한 책상에 합쳐진 "프로 작업대"',
-      text: '윈도우 메모장은 빈 종이 1장이지만, VS Code는 왼쪽 파일 서랍·가운데 자동 줄맞춤 작업판·아래 통합 터미널·필요한 공구를 꽂는 확장 마켓이 한 화면에 정리된 표준 개발 작업대입니다.'
-    },
-    videos: [
-      { id: 'vesxpfOAOCw', title: 'VS Code 설치와 실행, 기본 사용방법, 확장 프로그램 설치', ch: '김플 스튜디오 · 8분' },
-      { id: '2mBbZG9vVtE', title: '만능 코드 에디터 VS Code 설치·세팅·추천 플러그인·단축키', ch: '파인데브 · 8분' },
-      { id: 'EVxCdenPbFs', title: '비주얼 스튜디오 코드 필수 단축키 정리', ch: '드림코딩 · 8분' }
-    ],
-    popups: [
-      { step: '구역 1 · 왼쪽 사이드바', title: '탐색기 · 검색 · Git · 확장 마켓', desc: '작업 폴더의 파일 구조(탐색기), 전체 폴더 검색, Git 변경 줄 비교(소스 제어), 편집기 확장 설치 4개 핵심 아이콘이 모여 있습니다.', ex: '작업대 비유: 필요한 파일과 도구를 바로 꺼내는 왼쪽 멀티 서랍장입니다. (`Ctrl + B`로 숨겨 화면을 넓힐 수 있습니다)' },
-      { step: '구역 2 · 중앙 편집기', title: '코드 작성 · 다중 탭 · 분할 비교', desc: '문법 색상 하이라이트, 오타 빨간 밑줄, 괄호 짝 표시, 두 파일을 좌우로 나란히 열어 비교(Split Editor)하는 메인 작업 공간입니다.', ex: '작업대 비유: 파일 두 개를 좌우로 나란히 펼쳐 놓고 비교하며 고치는 넓은 작업판입니다.' },
-      { step: '구역 3 · 하단 패널', title: '통합 터미널 & 문제(Problems) 탭', desc: '현재 프로젝트 폴더에서 바로 `python`, `git`, `pip`을 실행하는 터미널과, 코드의 문법 오류 줄을 목록으로 모아 보여주는 Problems 탭이 있습니다.', ex: '작업대 비유: 작업판 바로 아래에 붙어 있어 허리 굽히지 않고 바로 꺼내 쓰는 공구함입니다.' },
-      { step: '구역 4 · 확장 마켓 & 상태바', title: 'Extensions & 하단 상태 표시줄', desc: 'Korean 언어팩, Live Server, Prettier, Python, AI 확장(Cline 등)을 설치하고, 맨 아래 줄에서 현재 Python 가상환경·Git 브랜치·인코딩(UTF-8)을 확인합니다.', ex: '작업대 비유: 내 업무(웹·파이썬·AI)에 맞춰 필요한 특수 공구만 골라 끼우는 레일입니다.' }
-    ],
-    tools: [
-      mkTool('표준 코드 편집기', 'Visual Studio Code (VS Code)', ['입문 1순위', '완전 무료', '윈도우 실행 가능'],
-        '마이크로소프트가 제공하는 무료 코드 편집기입니다. HTML·CSS·JS·Python·Markdown·JSON·SKILL.md까지 모든 IT·AI 작업의 기본 출발점입니다. (로컬 실행)',
-        '코드 파일을 열어 수정하고, 터미널 실행·Git 백업·파이썬 가상환경까지 한 창에서 해결할 때',
-        '설치 후 [파일 → 폴더 열기]로 단일 파일이 아닌 반드시 "작업 폴더 전체"를 여는 습관을 들이세요.',
-        '설정(`Ctrl + ,`)에서 "Auto Save(afterDelay)"를 켜두면 저장(`Ctrl + S`)을 깜빡해 수정이 누락되는 실수를 줄일 수 있습니다.'),
-      mkTool('필수 입문 확장 4종 세트', 'Korean Pack · Python · Prettier · Live Server', ['필수 확장', '완전 무료', '윈도우 실행 가능'],
-        'VS Code를 깔고 이 4개만 먼저 설치하면 한글 메뉴, 7장 파이썬 실행 환경, 자동 줄맞춤, 웹 미리보기가 바로 준비됩니다.',
-        'VS Code를 처음 설치했는데 메뉴가 영어이고 파이썬 실행과 자동 정렬이 안 될 때',
-        '왼쪽 네모 4개 아이콘(`Ctrl + Shift + X`)을 눌러 위 4개 이름을 검색해 [Install] 버튼을 누르세요.',
-        '확장을 너무 많이 깔면 무거워지므로 꼭 쓰는 5~8개만 유지하는 것이 쾌적합니다.'),
-      mkTool('VS Code AI 확장', 'Cline (오픈소스) / Google Antigravity 확장', ['AI 보조', '무료·조건 확인', '윈도우 실행 가능'],
-        'Cline은 무료 오픈소스 확장으로 로컬 Ollama나 보유한 API 키를 연결해 씁니다. (※ 개인용 Gemini Code Assist는 2026-06-18 중단되어 Google Antigravity 제품군으로 이전 안내됨 — 무료 조건 공식 확인 필요)',
+      mkTool('필수 입문 확장 — 처음에는 딱 3개만!', 'Korean Language Pack · Python · Rainbow CSV', ['필수 확장 3선', '완전 무료', '윈도우 실행 가능'],
+        'VS Code를 깔고 처음부터 많이 설치할 필요 없습니다. ① **Korean Language Pack**(한글 메뉴) ② **Python**(7장 실습 실행·가상환경) ③ **Rainbow CSV**(CSV 열 색상 구분) 3개만 먼저 설치하세요! (전체 추천 확장 12선은 4-3 참고)',
+        'VS Code를 처음 설치하고 7-1 파이썬·CSV 실습을 막힘 없이 시작할 때',
+        '왼쪽 네모 4개 아이콘(`Ctrl + Shift + X`)에서 3개만 검색해 설치하고, 설치 전 ① 공식 제작사 ② 최근 업데이트 ③ 회사 허용 여부 3가지를 꼭 확인하세요.',
+        '추가로 웹 미리보기가 필요할 때 Live Server, 코드 줄맞춤에 Prettier, 오류 표시에 Error Lens를 하나씩 더해 쓰세요.'),
+      mkTool('VS Code AI 확장', 'Cline (오픈소스) / Google Antigravity 확장', ['AI 보조', '무료·주간 한도', '윈도우 실행 가능'],
+        'Cline은 무료 오픈소스 확장으로 로컬 Ollama나 보유한 API 키를 연결해 씁니다. (※ 개인용 Gemini Code Assist는 2026-06-18 중단 → Google Antigravity 제품군 개인 무료 주간 한도로 이전 안내됨)',
         '기존 VS Code 화면을 유지하면서 코드 설명과 오류 수정을 AI에게 보조받고 싶을 때',
         '기밀 폴더에서는 외부 통신 확장 대신 로컬 Ollama를 연결한 Cline을 우선 검토하세요.',
-        '에러 줄을 드래그해 원인을 먼저 설명받고, 파일 수정은 변경 줄(Diff)을 확인한 뒤 승인하세요.'),
+        '에러 줄을 드래그해 원인을 먼저 설명받고, 파일 수정은 변경 줄(Diff)을 확인한 뒤 승인하세요.', 'mix'),
       mkTool('설치 없는 웹 브라우저 편집기', '`github.dev` (GitHub에서 `.` 키) & `vscode.dev`', ['설치 불필요', '완전 무료', '웹 실행'],
         'GitHub 저장소 페이지에서 마침표(`.`) 키를 누르면 열리는 것이 **`github.dev`**이고, 브라우저에서 내 PC 로컬 폴더나 저장소를 직접 열어 편집하는 주소가 **`vscode.dev`**입니다.',
         '프로그램 설치가 제한된 자리에서 GitHub 저장소 파일 오타를 급히 고쳐 커밋해야 할 때',
         'GitHub 저장소에서 `.` 키를 눌러 `github.dev`를 열거나, `vscode.dev`에 접속해 로컬 폴더를 열어보세요.',
         '웹 버전은 로컬 터미널(파이썬 실행)이 없으므로 빠른 텍스트·HTML·마크다운 수정 및 커밋 용도로 적합합니다.'),
-      mkTool('인기 유료 · AI 네이티브 코드 편집기', 'Cursor Pro / Windsurf Pro', ['인기 유료 TOP', '월 구독', '윈도우 실행 가능'],
-        'VS Code를 기반으로 만들어 화면과 단축키가 거의 같으면서 여러 파일을 함께 다루는 AI 에이전트가 통합된 편집기입니다. (외부 통신)',
+      mkTool('유료 · AI 네이티브 코드 편집기', 'Cursor Pro / Devin Desktop(구 Windsurf)', ['확장 후보', '월 구독', '윈도우 실행 가능'],
+        'VS Code를 기반으로 만들어 화면과 단축키가 거의 같으면서 여러 파일을 함께 다루는 AI 에이전트가 통합된 편집기입니다. (※ Windsurf는 2026-06-02 **Devin Desktop**으로 명칭 변경 · 외부 통신)',
         '단축키와 확장 생태계는 VS Code 그대로 유지하면서 본격적인 AI 중심 웹앱·자동화 개발을 할 때',
         '최초 실행 시 VS Code 설정 가져오기 기능으로 기존 단축키와 테마를 쉽게 옮길 수 있습니다.', 'paid'),
-      mkTool('인기 유료 · VS Code 통합 AI 비서', 'GitHub Copilot Pro', ['인기 유료 TOP', '월 구독 · 크레딧', '윈도우 실행 가능'],
+      mkTool('유료 · VS Code 통합 AI 비서', 'GitHub Copilot Pro', ['확장 후보', '월 구독 · 크레딧', '윈도우 실행 가능'],
         'VS Code에 깊게 통합된 대표 AI 코딩 비서입니다. 월 $10 수준이지만 2026-06부터 모델·기능별 사용량(AI 크레딧) 기반 과금이 적용되므로 공식 요금표를 확인하세요.',
         'VS Code 순정 환경에서 안정적인 AI 코딩 보조를 꾸준히 쓰고 싶을 때',
         '먼저 무료 티어로 자동완성과 채팅 흐름을 체험해 본 뒤 사용량에 맞춰 플랜을 고르세요.', 'paid')
@@ -204,11 +180,37 @@
       var combo = s.os === 'win' ? cur.win : cur.mac;
       return buildUnitPage(u, wiki, {
         headline: 'VS Code는 단순 메모장이 아니라<br/>파일 탐색 · 코드 편집 · 터미널 · 확장이 합쳐진 표준 작업대입니다.',
-        sub: '화면이 복잡해 보여 겁먹기 쉽지만 실제로는 4개 구역과 필수 단축키 5개만 알면 충분합니다. 7장 파이썬 실습의 모든 코드 작성과 실행이 이 화면에서 이루어집니다.',
+        sub: '화면이 복잡해 보여 겁먹기 쉽지만 실제로는 4개 구역과 필수 단축키 5개, 처음 설치할 확장 3개만 알면 충분합니다. 7장 파이썬 실습의 모든 코드 작성과 실행이 이 화면에서 이루어집니다.',
         heroRows: [
           { k: '가장 중요한 첫 습관', v: '파일 1개만 열지 말고 항상 <strong>[파일 → 폴더 열기]</strong>로 프로젝트 폴더 전체를 열어야 검색·터미널·가상환경·Git이 제대로 동작합니다.' },
           { k: '필수 단축키 5개 (본문·체험실 통일)', v: '<strong>Ctrl+Shift+P</strong>(명령 팔레트) · <strong>Ctrl+P</strong>(파일 열기) · <strong>Ctrl+Shift+F</strong>(전체 검색) · <strong>Ctrl+D</strong>(동시 수정) · <strong>Ctrl+`</strong>(터미널)' },
-          { k: '보너스 & 호환성', v: '긴 줄 접기는 <code>Alt+Z</code>, 줄맞춤은 <code>Shift+Alt+F</code>! Cursor·Windsurf도 VS Code 기반이라 여기서 익힌 단축키를 그대로 씁니다.' }
+          { k: '처음 설치할 확장 3개 & 호환성', v: '<strong>Korean Language Pack · Python · Rainbow CSV</strong> 3개만 먼저 까세요(전체 12선은 4-3). Cursor · <strong>Devin Desktop(구 Windsurf)</strong>도 VS Code 기반이라 단축키가 그대로 통합니다.' }
+        ],
+        terms: ['HTML', '터미널', 'Git', '가상환경'],
+        diagTitle: 'VS Code 화면을 이루는 4대 핵심 구역',
+        diagSub: '파일 열기 → 코드 수정 → 터미널 실행 → 확장 기능 장착이 한 창 안에서 이어집니다.',
+        svgNodes: [
+          { top: '왼쪽 서랍장', mono: 'Ctrl + B 토글', title: '1. 탐색기 · 검색', sub: '폴더 구조 · Git · 확장' },
+          { top: '중앙 작업판', mono: 'Ctrl + P / Ctrl + D', title: '2. 코드 편집기', sub: '문법 색상 · 동시 수정' },
+          { top: '하단 공구함', mono: 'Ctrl + ` (물결표)', title: '3. 통합 터미널', sub: 'Python · Git 바로 실행', col: 'var(--amber)', soft: 'var(--amber-soft)' },
+          { top: '확장 · 상태바', mono: 'Ctrl + Shift + X', title: '4. 확장 · 환경 선택', sub: 'Python · Rainbow CSV · UTF-8' }
+        ],
+        cmpTitle: '일반 메모장 vs VS Code vs AI IDE 비교',
+        cmpHead: ['도구', '핵심 특징', '가장 잘 맞는 상황'],
+        cmpRows: [
+          ['메모장 / Notepad++', '가볍고 빠른 열림 · 단순 텍스트', '대용량 키오스크·업무 로그 빠르게 훑어보기'],
+          ['VS Code', '안정적 · 전 세계 표준 무료 편집기', '7장 파이썬 실습, 웹앱, Git, 무료 확장'],
+          ['Cursor / Devin Desktop(구 Windsurf)', 'VS Code 화면 + 다중 파일 AI 에이전트', '자연어로 여러 파일을 함께 수정하는 바이브 코딩']
+        ],
+        qas: [
+          ['Q. 한글이 깨져 보이거나 줄바꿈이 이상하게 저장돼요!', 'VS Code 오른쪽 맨 아래 상태바에서 인코딩이 <strong>UTF-8</strong>인지 확인하세요. 옛 윈도우 파일(EUC-KR/CP949)이 깨져 보이면 상태바 인코딩 글자를 눌러 "인코딩하여 다시 열기 → EUC-KR"로 바꿀 수 있습니다.'],
+          ['Q. 코드 줄이 너무 길어서 오른쪽으로 끝없이 스크롤해야 해요.', '<strong>Alt + Z</strong> (Mac: Option + Z)를 한 번 눌러보세요! 자동 줄바꿈(Word Wrap)이 켜져 화면 너비에 맞게 깔끔하게 접혀 보입니다.']
+        ],
+        labDesc: '교육용 단축키 연습기입니다. 운영체제(Windows / Mac)와 본문에서 정리한 필수 단축키 5개를 눌러 반응 구역과 실제 동작 예시를 확인해 보세요.',
+        summary: [
+          'VS Code는 항상 단일 파일이 아닌 <strong>작업 폴더 전체 열기(Open Folder)</strong>로 시작하고, 확장은 <strong>Korean Language Pack · Python · Rainbow CSV</strong> 3개만 먼저 까세요.',
+          '필수 단축키 5개: <strong>Ctrl+Shift+P · Ctrl+P · Ctrl+Shift+F · Ctrl+D · Ctrl+`</strong> (보너스: <code>Alt+Z</code> 자동 줄바꿈).',
+          'VS Code 화면과 단축키는 <strong>Cursor · Devin Desktop(구 Windsurf)</strong> 등 최신 AI 편집기와 대부분 호환되어 한 번 익히면 오래 씁니다.'
         ],
         terms: ['HTML', '터미널', 'Git', '가상환경'],
         diagTitle: 'VS Code 화면을 이루는 4대 핵심 구역',
@@ -334,15 +336,15 @@
         'git-scm.com에서 Git을 설치하면 함께 설치되며, 폴더 우클릭 → "Open Git Bash here"로 열립니다.',
         'VS Code 통합 터미널 오른쪽 `+` 옆 화살표에서도 Git Bash를 선택할 수 있습니다.'),
       mkTool('AI 명령어 추천 터미널', 'Warp Terminal (무료 플랜)', ['AI 터미널', '무료 플랜', '윈도우 실행 가능'],
-        '명령어가 기억나지 않을 때 한국어로 원하는 작업을 적으면 알맞은 터미널 명령어를 추천해 주는 스마트 터미널입니다. (AI 기능은 외부 통신)',
-        '명령어 옵션을 외우기 싫고, 일반 편집기처럼 마우스 클릭·복사가 편한 터미널을 쓰고 싶을 때',
-        'warp.dev에서 윈도우 버전을 설치해 열어보면 명령어 블록 단위로 출력이 깔끔하게 구분됩니다.',
-        '사내 기밀 경로·데이터를 다룰 때는 AI 기능 전송 설정을 먼저 확인하세요.'),
-      mkTool('터미널 속 AI 에이전트', 'Claude Code / Google Antigravity CLI', ['CLI 에이전트', '유료·조건 확인', '윈도우 실행 가능'],
-        '터미널에서 대화하면 AI가 파일 검색·수정·명령 실행을 단계별로 수행합니다. (※ 개인용 Gemini CLI는 2026-06-18 요청 처리 중단 → Google Antigravity CLI로 이전 안내됨, 무료 조건 공식 확인 필요)',
-        '터미널 기본 개념(`cd`, `Ctrl + C`)을 익힌 뒤 대화형 CLI 에이전트를 활용해 보고 싶을 때',
+      mkTool('터미널 코딩 에이전트 (구글)', 'Google Antigravity CLI (구 Gemini CLI 이전)', ['CLI 에이전트', '개인 무료(주간 한도)', '윈도우 실행 가능'],
+        '터미널에서 대화하면 AI가 파일 검색·수정·명령 실행을 단계별로 돕습니다. (※ 개인용 Gemini CLI는 2026-06-18 요청 처리 중단 → **Google Antigravity CLI**로 이전 안내, 개인 무료 주간 한도 적용)',
+        '터미널 기본 개념(`cd`, `Ctrl + C`)을 익힌 뒤 비기밀 연습 폴더에서 CLI 에이전트를 체험해 볼 때',
         '실행 전 AI가 제안한 명령어 중 삭제(`rm`, `del`)나 외부 전송 명령이 없는지 반드시 눈으로 확인 후 승인하세요.',
-        '기밀 폴더에서는 외부 클라우드 CLI 대신 로컬 Ollama와 연결된 도구를 우선 검토하세요.'),
+        '기밀 폴더에서는 외부 클라우드 CLI 대신 로컬 Ollama와 연결된 도구를 우선 검토하세요.', 'mix'),
+      mkTool('유료 · 터미널 AI 코딩 에이전트', 'Claude Code (유료 구독 또는 API 요금 필요)', ['확장 후보', '유료 구독·API', '윈도우 실행 가능'],
+        '터미널에서 프로젝트 폴더를 통째로 이해하고 코드 수정·테스트·서브에이전트 검수(4-5)까지 수행하는 Anthropic의 CLI 에이전트입니다. (외부 클라우드 통신 · 유료 구독 또는 API 과금 필요)',
+        '비기밀 코드 프로젝트에서 반복적인 다중 파일 수정과 디버깅을 터미널에서 자동화할 때',
+        '삭제·외부 전송 명령은 승인 모드를 유지하고, 사내 기밀 문서 폴더에서는 사용하지 마세요.', 'paid'),
       mkTool('인기 유료 · 팀 공유 AI 터미널 · SSH', 'Warp Pro / Termius Pro', ['인기 유료 TOP', '월 구독', '윈도우 실행 가능'],
         'Warp Pro는 확장 AI 명령어 기능과 팀 워크플로우를, Termius Pro는 여러 리눅스 서버 SSH 접속 정보를 암호화 동기화해 관리합니다.',
         '여러 대의 사내 GPU 서버나 클라우드 리눅스 서버에 매일 SSH로 접속해 관리해야 할 때',
@@ -432,13 +434,13 @@
   });
 
   // ===========================================================================
-  // UNIT 5-3: Python 설치와 가상환경(venv) (P0-27 통합 PyCharm, P0-28 Python install manager 반영)
+  // UNIT 5-3: Python 설치와 가상환경(venv) (A-17 py install 3.13 / py -V:3.13, B-1 PyCharm mix)
   // ===========================================================================
   function buildVenvCmds5_3(tool) {
     if (tool === 'uv') {
-      return '# 차세대 초고속 파이썬 관리자 uv\n# 1) 프로젝트 + 가상환경 생성\nuv init cafe_excel_tool\ncd cafe_excel_tool\n\n# 2) 패키지 설치 (가상환경 자동 활성화·기록)\nuv add pandas openpyxl pillow\n\n# 3) 실행\nuv run make_practice.py';
+      return '# 차세대 초고속 파이썬 관리자 uv\n# 1) 프로젝트 + 가상환경 생성 (안정 버전 3.13 지정 가능)\nuv init --python 3.13 cafe_excel_tool\ncd cafe_excel_tool\n\n# 2) 패키지 설치 (가상환경 자동 활성화·기록)\nuv add pandas openpyxl pillow matplotlib\n\n# 3) 실행\nuv run make_practice.py';
     }
-    return '# 파이썬 기본 내장 venv (윈도우 PowerShell 기준)\n# 0) Python install manager 설치 확인\npy --version\n\n# 1) 현재 폴더에 독립 상자(.venv) 만들기\npy -m venv .venv\n\n# 2) 상자 안으로 들어가기 (활성화)\n.\\.venv\\Scripts\\Activate.ps1\n# -> 프롬프트 앞에 (.venv)가 뜨면 성공!\n\n# 3) 필요한 도구 설치 및 실행\npip install pandas openpyxl pillow\npython make_practice.py';
+    return '# 파이썬 공식 install manager + 내장 venv (윈도우 PowerShell 기준)\n# 0) 호환성이 안정적인 Python 3.13 설치 및 확인\npy install 3.13\npy -V:3.13 --version\n\n# 1) 현재 폴더에 3.13 버전 독립 상자(.venv) 만들기\npy -V:3.13 -m venv .venv\n\n# 2) 상자 안으로 들어가기 (활성화)\n.\\.venv\\Scripts\\Activate.ps1\n# -> 프롬프트 앞에 (.venv)가 뜨면 성공!\n\n# 3) 필요한 도구 설치 및 실행\npython -m pip install pandas openpyxl pillow matplotlib\npython make_practice.py';
   }
 
   W.registerUnit('5-3', {
@@ -460,8 +462,8 @@
       mkTool('파이썬 공식 설치 (2026-12 권장)', 'Python install manager (python.org)', ['입문 필수', '완전 무료', '윈도우 실행 가능'],
         'python.org에서 윈도우용 공식 권장 방식인 **Python install manager**를 설치하면 버전 관리가 깔끔합니다. (※ 기존 전통 설치 파일은 3.16부터 제공 중단 예정)',
         '내 윈도우 PC에 파이썬을 처음 설치하고 7-1 엑셀 자동화 실습을 준비할 때',
-        '① 권장: Python install manager 설치 후 터미널에 `py --version` 입력 확인 ② 기존 설치 파일을 쓸 때만 `Add python.exe to PATH` 체크!',
-        'AI 패키지 호환성이 가장 안정적인 최신 안정 버전(예: 3.12 계열)을 선택하면 설치 오류가 적습니다.'),
+        '① 권장: Python install manager 설치 후 터미널에 `py install 3.13` → `py -V:3.13 --version` 확인 ② 기존 설치 파일을 쓸 때만 `Add python.exe to PATH` 체크!',
+        '가장 최신 버전이 막 나왔을 때는 pandas 등 패키지 설치 파일(wheel)이 늦게 나올 수 있으므로 안정된 3.13 버전을 지정하면 오류가 적습니다.'),
       mkTool('차세대 초고속 파이썬·가상환경 관리자', 'uv (Astral 오픈소스)', ['실무 인기', '완전 무료', '윈도우 실행 가능'],
         '기존 `pip` + `venv`보다 훨씬 빠르며, 파이썬 버전 설치부터 가상환경 자동 관리, MCP 실행(`uvx`)까지 도구 하나로 통합 관리합니다.',
         '매번 `venv` 활성화 명령어가 헷갈리거나 패키지 설치 속도와 버전 관리를 편하게 하고 싶을 때',
@@ -477,10 +479,10 @@
         '딥러닝이나 특수 공학 패키지의 시스템 라이브러리 의존성을 묶어 관리해야 할 때',
         '대기업(직원 200인 이상) 사내 업무에서는 Anaconda 기본 채널 상업 약관을 확인하고 무료 `conda-forge` 채널이나 `uv`를 사용하세요.',
         '일반 엑셀·PDF·웹 자동화에는 Miniconda보다 가벼운 `venv`나 `uv`가 훨씬 간편합니다.'),
-      mkTool('인기 유료 · 통합 파이썬 전문 IDE', 'JetBrains PyCharm (통합 배포 · 기본 기능 무료 / Pro 유료)', ['인기 유료 TOP', '기본 무료·Pro 구독', '윈도우 실행 가능'],
+      mkTool('통합 파이썬 전문 IDE (무료로 시작 가능)', 'JetBrains PyCharm (통합 배포 · 기본 기능 무료 / Pro 유료)', ['무료로 시작 가능', '기본 무료·Pro 구독', '윈도우 실행 가능'],
         '별도 Community 에디션은 2025.2가 마지막이며, 현재는 **통합 PyCharm** 1종을 설치해 30일 Pro 체험 후 유료 결제를 하지 않으면 기본 기능(가상환경·디버거)을 무료로 계속 쓸 수 있습니다.',
         '가상환경 자동 연결과 강력한 파이썬 디버깅·DB 도구가 필요한 본격 파이썬 개발을 할 때',
-        '통합 PyCharm 설치 → 30일 Pro 체험 후 기본 기능 무료 유지, DB·웹 고급 기능이 필요할 때만 Pro 구독을 검토하세요.', 'paid'),
+        '통합 PyCharm 설치 → 30일 Pro 체험 후 기본 기능 무료 유지, DB·웹 고급 기능이 필요할 때만 Pro 구독을 검토하세요.', 'mix'),
       mkTool('인기 유료 · 설치 없는 클라우드 파이썬', 'Google Colab Pro / Replit Core', ['인기 유료 TOP', '월 구독', '외부 통신'],
         '내 PC에 파이썬을 설치하지 않고 브라우저에서 파이썬 데이터 분석을 실행하는 클라우드 환경입니다.',
         '기밀이 없는 공개 데이터로 파이썬 문법과 그래프 그리기를 빠르게 연습할 때',
@@ -499,7 +501,7 @@
         headline: '파이썬 가상환경(venv)은 프로젝트마다 따로 쓰는<br/>"전용 투명 공구함"으로 버전 충돌을 막아줍니다.',
         sub: '7장 실습의 출발점입니다. 윈도우 최신 파이썬 설치 경로(Python install manager)와 프로젝트마다 `.venv` 독립 상자를 쓰는 이유를 정확히 익힙니다.',
         heroRows: [
-          { k: '윈도우 Python 설치 2가지 경로 (2026-12 기준)', v: '① <strong>권장:</strong> python.org의 <strong>Python install manager</strong> 설치 후 <code>py --version</code> 확인 ② 기존 설치 파일을 쓸 때만 <code>Add python.exe to PATH</code> 체크!' },
+          { k: '윈도우 Python 설치 2가지 경로 (2026-12 기준)', v: '① <strong>권장:</strong> python.org의 <strong>Python install manager</strong> 설치 후 <code>py install 3.13</code> → <code>py -V:3.13 -m venv .venv</code> ② 기존 설치 파일을 쓸 때만 <code>Add python.exe to PATH</code> 체크!' },
           { k: '왜 가상환경(.venv)을 쓰나요?', v: 'A 프로젝트(pandas 1.5)와 B 프로젝트(pandas 2.2)를 각자 `.venv` 상자에 격리해 한쪽 설치가 다른 쪽을 망가뜨리는 충돌을 예방합니다.' },
           { k: '가장 편한 시작법 2가지', v: '① VS Code에서 `Python: Create Environment` 클릭 ② 차세대 도구 <strong>`uv`</strong>로 가상환경과 패키지 자동 관리!' }
         ],
@@ -563,335 +565,23 @@
   });
 
   // ===========================================================================
-  // UNIT 5-4: Git 버전 관리와 커밋·브랜치 (P0-13 스냅샷 원리 정정, P2-1 대화 흔적 제거)
-  // ===========================================================================
-  W.registerUnit('5-4', {
-    analogy: {
-      tag: '5-4 역할 비유 · 파일 복사본 쌓기 대신 "전체 상태를 사진(스냅샷)으로 남기는 세이브(커밋)"와 평행우주 실험실(브랜치)',
-      text: '"최종_수정2_진짜최종.py"처럼 파일을 복제하지 않아도, Git은 커밋할 때마다 프로젝트 전체 상태를 사진(스냅샷)처럼 남기고 안 바뀐 파일은 이전 사진을 재사용합니다. 새 기능을 시험할 땐 평행우주(브랜치)에서 안전하게 테스트합니다.'
-    },
-    videos: [
-      { id: 'Fley6IFhlC8', title: 'Git, GitHub의 개념과 초간단 코드 올리기 (0:00 ~ 2:04 Git 개념)', ch: '조코딩 · 6분' },
-      { id: 'XFm2qNs30BE', title: '쉽게 설명하는 Git 기초 · git branch 개념 잡기', ch: '코딩애플 · 10분' }
-    ],
-    popups: [
-      { step: '01 · 작업 공간 (Working)', title: '파일 수정 & 변경 줄 확인 (`git status`)', desc: 'VS Code에서 코드를 고치면 Git이 이전 스냅샷과 비교해 어떤 파일의 몇 번째 줄이 추가(+)·삭제(-)되었는지 바로 보여줍니다.', ex: '타임머신 비유: 아직 세이브 버튼을 누르기 전, 책상 위에서 문서를 수정하고 있는 상태입니다.' },
-      { step: '02 · 장바구니 (Stage · `git add`)', title: '이번 스냅샷에 담을 파일 고르기', desc: '수정한 파일 5개 중 "이번 커밋에 묶어 기록할 파일"만 장바구니(Staging Area)에 골라 담는 중간 단계입니다.', ex: '장바구니 비유: 카트에 물건을 먼저 담고(`add`) 한꺼번에 결제(`commit`)하는 구조입니다.' },
-      { step: '03 · 스냅샷 세이브 (`git commit`)', title: '전체 상태를 사진처럼 남기고 안 바뀐 파일은 재사용', desc: 'Git은 달라진 줄만 따로 저장하는 게 아니라, <strong>커밋할 때마다 프로젝트 전체 모습을 사진(스냅샷)처럼 기록</strong>하고 안 바뀐 파일은 이전 스냅샷을 가리켜 용량을 아낍니다. 화면의 빨강/초록 바뀐 줄(Diff)은 스냅샷끼리 비교해서 보여주는 것입니다.', ex: '공식 원리: 이 스냅샷 구조 덕분에 어떤 과거 시점으로 돌아가거나 브랜치를 전환하는 속도가 매우 빠릅니다.' },
-      { step: '04 · 평행우주 (`git branch` & `merge`)', title: '원본(main) 보호 + 안전 실험실', desc: '잘 돌아가는 본선(`main`)을 건드리지 않고 새 브랜치(`feat/new-ui`)를 따서 실험한 뒤, 검증이 끝나면 본선에 합칩니다(Merge).', ex: '평행우주 비유: 운영 중인 파일은 멀쩡히 두고, 별도 갈래에서 새 기능을 마음껏 테스트합니다.' }
-    ],
-    tools: [
-      mkTool('입문자 1순위 시각 Git 앱', 'GitHub Desktop', ['입문 1순위', '완전 무료', '윈도우 실행 가능'],
-        '터미널 명령어 없이 바뀐 코드 줄(빨강/초록)을 눈으로 보면서 클릭(Commit → Push)만으로 버전 백업과 브랜치 관리를 처리합니다.',
-        '검은 터미널 Git 명령어가 헷갈려서 마우스 클릭으로 안전하게 백업·되돌리기를 쓰고 싶을 때',
-        'desktop.github.com 설치 후 작업 폴더를 등록하고, 의미 있는 수정이 끝날 때마다 좌측 하단 요약을 적고 Commit을 누르세요.',
-        'AI가 고친 줄이 마음에 안 들 때 "Discard Changes" 우클릭으로 직전 커밋 상태로 깔끔하게 되돌릴 수 있습니다.'),
-      mkTool('VS Code 내장 Git & Git Graph', 'VS Code 소스 제어 + Git Graph 확장', ['실무 1순위', '완전 무료', '윈도우 실행 가능'],
-        'VS Code 왼쪽 3번째 갈래길 아이콘에서 변경 줄을 비교·커밋하고, Git Graph 확장으로 브랜치 흐름을 한눈에 봅니다.',
-        '코드를 고치는 VS Code 안에서 곧바로 커밋하고 이전 스냅샷과 달라진 줄을 좌우 비교할 때',
-        'VS Code 확장에서 "Git Graph"를 설치하면 커밋 타임라인 그래프를 시각적으로 확인할 수 있습니다.',
-        '커밋 메시지에 `feat: 엑셀 판정 추가`, `fix: 빈칸 오류 수정`처럼 앞말을 붙이면 나중에 찾기가 쉽습니다.'),
-      mkTool('Git 원조 핵심 엔진', 'Git for Windows', ['필수 설치', '완전 무료', '윈도우 실행 가능'],
-        'VS Code·Cursor·GitHub Desktop 등 모든 도구가 뒤에서 호출하는 표준 Git 본체입니다. 설치 시 `Git Bash`도 함께 깔립니다.',
-        '내 윈도우 PC에 Git 버전 관리 환경을 처음 구축할 때',
-        'git-scm.com에서 다운로드해 기본값으로 설치한 뒤 `git config --global user.name "이름"`과 이메일을 한 번 등록하세요.',
-        '공식 무료 한국어 전자책(Pro Git, git-scm.com/book/ko)이 가장 정확한 원리 교과서입니다.'),
-      mkTool('시각적 Git 브랜치 연습 게임', 'Learn Git Branching (웹 게임)', ['학습 추천', '완전 무료', '설치 불필요'],
-        '브랜치 생성, 병합(Merge), 되돌리기를 게임 스테이지처럼 명령어를 쳐보며 원형 그래프로 익히는 무료 한국어 학습 사이트입니다.',
-        '브랜치와 Merge 흐름이 머릿속에 그림으로 잘 안 그려질 때',
-        'learngitbranching.js.org/?locale=ko 접속 후 기초 레벨 1~4단계만 풀어봐도 핵심이 잡힙니다.',
-        '실제 파일이 망가질 걱정 없이 가상 나무 위에서 마음껏 실험해 볼 수 있습니다.'),
-      mkTool('인기 유료 · 프로 시각 Git 클라이언트', 'GitKraken Pro / Fork / Tower', ['인기 유료 TOP', '시각화 특화', '윈도우 실행 가능'],
-        '복잡한 다중 브랜치 병합과 충돌(Conflict) 해결을 시각적으로 지원하는 프리미엄 Git GUI 도구입니다.',
-        '협업 인원이 늘어나 브랜치 충돌 해결과 정교한 커밋 관리가 매일 필요할 때',
-        '개인·소규모 작업은 무료 GitHub Desktop + VS Code 조합만으로 충분합니다.', 'paid'),
-      mkTool('인기 유료 · 사내 비공개 Git 서버', 'GitLab Ultimate / GitHub Enterprise', ['인기 유료 TOP', '기업 보안', '온프레미스 가능'],
-        '외부 클라우드(GitHub.com)에 회사 코드를 올릴 수 없을 때 사내 내부 서버에 구축해 운영하는 기업 표준 Git 플랫폼입니다.',
-        '회사 보안 규정상 업무 자동화 코드를 사내 폐쇄망 안에서만 팀 공유·버전 관리할 때',
-        '소규모 사내 서버는 오픈소스 GitLab CE나 Gitea/Forgejo를 Docker로 무료 구축할 수도 있습니다.', 'paid')
-    ],
-    initialState: {
-      branch: 'main',
-      dirty: false,
-      staged: false,
-      commits: [
-        { id: 'c1a0', br: 'main', msg: 'init: 프로젝트 기본 구조 생성' },
-        { id: 'c2b4', br: 'main', msg: 'feat: 엑셀 병합 및 빈칸 판정 추가' }
-      ],
-      lastCmd: '# 왼쪽 버튼을 순서대로 눌러 Git 스냅샷 타임머신을 체험해 보세요!'
-    },
-    handlers: {
-      editFile: function (s, wiki) {
-        s.dirty = true; s.staged = false;
-        s.lastCmd = '# 파일 수정됨 (Working Directory)\n$ git status\nmodified: run_all.py';
-        wiki.renderMain();
-      },
-      stageFile: function (s, wiki) {
-        if (!s.dirty) { wiki.showToast('먼저 [1. 파일 수정]을 눌러 변경 사항을 만들어 주세요.'); return; }
-        s.staged = true;
-        s.lastCmd = '$ git add run_all.py\n# 장바구니(Staging Area)에 담겼습니다. 이제 Commit 하세요!';
-        wiki.renderMain();
-      },
-      commitFile: function (s, wiki) {
-        if (!s.staged) { wiki.showToast('먼저 [2. git add]로 장바구니에 담아주세요.'); return; }
-        var id = 'c' + (s.commits.length + 1) + Math.random().toString(16).slice(2, 4);
-        s.commits.push({ id: id, br: s.branch, msg: (s.branch === 'main' ? 'feat: ' : 'exp: ') + s.branch + ' 스냅샷 저장 #' + (s.commits.length + 1) });
-        s.dirty = false; s.staged = false;
-        s.lastCmd = '$ git commit -m "작업 저장"\n[' + s.branch + ' ' + id + '] 전체 상태 스냅샷 기록 완료!';
-        wiki.renderMain();
-      },
-      newBranch: function (s, wiki) {
-        s.branch = s.branch === 'main' ? 'feat/new-ui' : 'main';
-        s.lastCmd = '$ git switch ' + (s.branch === 'main' ? 'main' : '-c feat/new-ui') + '\nSwitched to branch \'' + s.branch + '\'';
-        wiki.renderMain();
-      },
-      undoWork: function (s, wiki) {
-        s.dirty = false; s.staged = false;
-        s.lastCmd = '$ git restore .\n# 수정 중이던 내용을 직전 커밋 스냅샷으로 되돌렸습니다!';
-        wiki.renderMain();
-      }
-    },
-    render: function (u, wiki) {
-      var s = wiki.getLabState('5-4');
-      var statusBadge = s.staged ? 'STAGED (커밋 대기)' : (s.dirty ? 'MODIFIED (수정됨)' : 'CLEAN (안전 저장됨)');
-      var stCol = s.staged ? 'var(--blue)' : (s.dirty ? 'var(--amber)' : 'var(--green)');
-      return buildUnitPage(u, wiki, {
-        headline: 'Git은 "최종_진짜최종2" 파일 복사를 끝내는<br/>스냅샷 타임머신(커밋)과 안전 실험실(브랜치)입니다.',
-        sub: '특히 AI와 함께 코드를 고칠 때 Git은 필수 안전망입니다. 큰 수정 전에 커밋(스냅샷) 한 번만 남겨 두면, 예상치 못한 오류가 생겨도 직전 정상 상태로 바로 되돌릴 수 있습니다.',
-        heroRows: [
-          { k: '커밋 (Commit)의 정확한 원리', v: '달라진 줄만 따로 저장하는 게 아니라, <strong>커밋할 때마다 전체 상태를 사진(스냅샷)처럼 남기고 안 바뀐 파일은 이전 사진을 재사용</strong>합니다. 바뀐 줄은 비교해서 보여주는 것입니다.' },
-          { k: '브랜치 (Branch) = 평행우주 실험실', v: '잘 돌아가는 본선(`main`)을 보호하면서 새 갈래(`feat/...`)에서 실험하고, 검증이 끝나면 본선에 합칩니다(Merge).' },
-          { k: 'Git vs GitHub 구분', v: '<strong>Git</strong>은 내 PC 안에서 돌아가는 버전 관리 프로그램이고, <strong>GitHub</strong>(5-5)는 그 기록을 온라인에 백업·공유하는 클라우드 서비스입니다.' }
-        ],
-        terms: ['Git', '커밋', '브랜치', 'GitHub'],
-        diagTitle: '파일 수정이 스냅샷(Commit)과 브랜치로 기록되는 4단계',
-        diagSub: '수정(Working) → 장바구니(add) → 스냅샷 저장(commit) 3단계를 거치면 안전한 이력이 쌓입니다.',
-        svgNodes: [
-          { top: '작업 중 파일', mono: 'Working Directory', title: '1. 코드 수정', sub: 'VS Code에서 자유 편집' },
-          { top: '장바구니 담기', mono: 'git add .', title: '2. 스테이징 (Stage)', sub: '저장할 파일만 선별 담기', col: 'var(--amber)', soft: 'var(--amber-soft)' },
-          { top: '전체 스냅샷 저장', mono: 'git commit -m "..."', title: '3. 커밋 스냅샷', sub: '안 바뀐 파일은 이전 참조' },
-          { top: '평행우주 분기', mono: 'git switch / merge', title: '4. 브랜치 · 병합', sub: '원본 보호하며 안전 실험' }
-        ],
-        cmpTitle: '파일 복사 백업 vs Git 버전 관리 비교',
-        cmpHead: ['비교 항목', '파일 복사 (v1, v2, 최종2)', 'Git 버전 관리'],
-        cmpRows: [
-          ['무엇이 바뀌었나?', '두 파일 열어 눈으로 일일이 비교', '스냅샷 비교로 바뀐 줄(+/-) 자동 표시'],
-          ['실수 복구 속도', '어느 파일이 정상이었는지 헷갈림', '커밋 시점으로 빠르게 되돌리기 가능'],
-          ['새 기능 실험', '폴더 통째로 복사해 관리 혼선', '브랜치 생성 → 실패 시 브랜치만 삭제']
-        ],
-        qas: [
-          ['Q. Git은 정말 달라진 줄(Diff)만 저장하는 게 아닌가요?', '<strong>네, 공식 Pro Git 문서의 핵심 원리입니다!</strong> Git은 커밋할 때마다 프로젝트 전체 상태를 스냅샷으로 저장하되, 바뀌지 않은 파일은 다시 복사하지 않고 이전 스냅샷을 가리키는 링크만 둡니다. 덕분에 용량은 가볍고 과거 시점 전환은 매우 빠릅니다.'],
-          ['Q. 터미널 Git 명령어를 전부 외워야 하나요?', '<strong>아닙니다!</strong> 실무에서도 <strong>VS Code 소스 제어 탭</strong>이나 <strong>GitHub Desktop</strong> 클릭으로 대부분을 처리합니다. Stage · Commit · Branch 개념만 이해하면 충분합니다.']
-        ],
-        labDesc: '교육용 시뮬레이션입니다. [1. 파일 수정 → 2. git add → 3. git commit]과 브랜치 전환·실수 원복 버튼을 눌러 Git 스냅샷 타임라인이 쌓이는 과정을 체험해 보세요.',
-        summary: [
-          '<strong>Git</strong>은 커밋할 때마다 <strong>전체 상태를 스냅샷으로 남기고 안 바뀐 파일은 재사용</strong>하며, 바뀐 줄은 비교해서 보여줍니다.',
-          '<strong>수정 → add(담기) → commit(스냅샷 저장)</strong> 3단계와 <strong>브랜치(안전 실험실)</strong> 개념만 익히면 충분합니다.',
-          'AI에게 큰 수정을 시키기 전에는 항상 <strong>커밋 1번</strong>을 찍어 안전 복구 지점을 확보하세요.'
-        ],
-        refs: [
-          { name: 'Pro Git 공식 문서 (Git의 스냅샷 원리)', url: 'https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F' }
-        ]
-      },
-        '<div class="lab-grid">' +
-          '<div class="lab-card">' +
-            '<div class="lab-head"><span>Git 작업 버튼 (현재 브랜치: ' + wiki.esc(s.branch) + ')</span><span style="color:' + stCol + ';">' + statusBadge + '</span></div>' +
-            '<div class="lab-body">' +
-              '<div class="btn-row">' +
-                '<button type="button" class="opt-btn ' + (s.dirty && !s.staged ? 'active' : '') + '" onclick="wikiAct(\'5-4\',\'editFile\')">1. 파일 수정</button>' +
-                '<button type="button" class="opt-btn ' + (s.staged ? 'active' : '') + '" onclick="wikiAct(\'5-4\',\'stageFile\')">2. git add (담기)</button>' +
-                '<button type="button" class="pill-btn primary" onclick="wikiAct(\'5-4\',\'commitFile\')">3. git commit (저장)</button>' +
-              '</div>' +
-              '<div class="btn-row">' +
-                '<button type="button" class="opt-btn" onclick="wikiAct(\'5-4\',\'newBranch\')">브랜치 전환 (' + (s.branch === 'main' ? 'feat/new-ui 생성' : 'main 복귀') + ')</button>' +
-                '<button type="button" class="opt-btn" style="color:var(--red);" onclick="wikiAct(\'5-4\',\'undoWork\')">실수 원복 (git restore)</button>' +
-              '</div>' +
-              '<pre class="code-pre">' + wiki.esc(s.lastCmd) + '</pre>' +
-            '</div>' +
-          '</div>' +
-          '<div class="lab-card">' +
-            '<div class="lab-head"><span>커밋 타임라인 (Commit Log)</span><span style="color:var(--green);">' + s.commits.length + ' SNAPSHOTS</span></div>' +
-            '<div class="lab-body">' +
-              '<pre class="code-pre">' + wiki.esc(s.commits.slice().reverse().map(function (c, i) {
-                return (i === 0 ? '* [HEAD] ' : '|        ') + c.id + ' (' + c.br + ') — ' + c.msg;
-              }).join('\n')) + '</pre>' +
-              '<div class="tip-box"><strong>원리 포인트:</strong> 새 브랜치(`feat/new-ui`)에서 커밋을 쌓아도 `main` 브랜치는 그대로 보존됩니다.</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-  });
-
-  // ===========================================================================
-  // UNIT 5-5: GitHub 저장소와 협업(PR) 흐름 (P2-1 대화 흔적 제거, 비공개 저장소 외부 클라우드 주의, P0-24)
-  // ===========================================================================
-  var GH_FLOWS_5_5 = {
-    push: {
-      label: '새 파일·수정본을 GitHub 저장소에 올리기 (Push)',
-      webWay: 'GitHub 웹 → 대상 폴더 클릭 → Add file → Upload files → 파일 드래그 → 초록색 [Commit changes] 클릭',
-      cliWay: '# 내 PC 폴더에서 변경분 올리기\ngit add app.py\ngit commit -m "feat: 새 자동화 기능 추가"\ngit push origin main',
-      tip: 'GitHub Desktop을 연결해 두면 파일 저장 후 [Commit to main] → [Push origin] 클릭 2번으로 반영됩니다.'
-    },
-    clone: {
-      label: '다른 PC에 내 저장소 통째로 내려받기 (Clone · Pull)',
-      webWay: '저장소 상단 초록색 [<> Code] 버튼 → 주소 복사 (또는 Download ZIP)',
-      cliWay: '# 처음 한 번 통째로 내려받기 (Clone)\ngit clone https://github.com/내아이디/내저장소.git\n\n# 다음날 최신 변경분만 당겨오기 (Pull)\ngit pull origin main',
-      tip: '다른 PC에서 작업 후 Push 했다면, 작업 시작 전 항상 `git pull`부터 실행해 최신본을 맞추세요!'
-    },
-    pr: {
-      label: '수정본을 검수 후 본선에 합치기 (Pull Request)',
-      webWay: 'GitHub [Pull requests] 탭 → [New pull request] → 바뀐 줄(Files changed) 검수 → 초록색 [Merge pull request] 클릭',
-      cliWay: '# 1) 새 브랜치에서 작업 후 업로드\ngit switch -c fix/search-bug\ngit add . && git commit -m "fix: 검색 오류 수정"\ngit push -u origin fix/search-bug\n# 2) GitHub 웹에서 PR 생성 -> 검토 후 Merge!',
-      tip: 'PR(Pull Request)은 4-8의 사람 승인(HITL)을 코드에 구현한 대표 검수 절차입니다.'
-    },
-    fork: {
-      label: '오픈소스 저장소를 내 계정으로 복사해 개조하기 (Fork)',
-      webWay: '오픈소스 저장소 오른쪽 위 [Fork] 클릭 → 내 계정에 복사본 생성 → 자유롭게 수정 및 학습',
-      cliWay: '# 내 계정으로 Fork된 주소를 Clone해 수정\ngit clone https://github.com/내아이디/복사한저장소.git',
-      tip: '원본 저장소에 쓰기 권한이 없어도 Fork로 내 계정에 복제하면 마음껏 실험하고 개선안을 PR로 제안할 수 있습니다.'
-    }
-  };
-
-  W.registerUnit('5-5', {
-    analogy: {
-      tag: '5-5 역할 비유 · 내 PC 작업실(로컬 Git)의 결과물을 "온라인 공유 도서관(GitHub)"에 백업하고, 검수대(PR)를 거쳐 출판하기',
-      text: 'Git이 내 PC 안의 타임머신이라면, GitHub는 그 기록을 외부 클라우드에 백업하고 · 여러 PC를 동기화하며 · 검수대(Pull Request)와 무료 웹 출판(GitHub Pages)까지 제공하는 온라인 플랫폼입니다.'
-    },
-    videos: [
-      { id: 'Fley6IFhlC8', title: 'Git, GitHub의 개념과 초간단 코드 올리기 (2:04 ~ 6:30 GitHub 가입·업로드)', ch: '조코딩 · 6분' },
-      { id: 'HXsKNIz0VRk', title: 'Git과 GitHub 개념 및 VS Code에서 실전 사용하기', ch: '딥스푼 · 42분' },
-      { id: 'nCKdihvneS0', title: '4분 만에 끝내는 GitHub Pull Request 초보자 가이드', ch: 'GitHub 공식 · 4분', lang: 'en' }
-    ],
-    popups: [
-      { step: '원격 저장소 (Repository)', title: '온라인 코드 백업 (공개 vs 비공개 주의)', desc: '내 PC가 고장 나도 GitHub 원격 저장소에 올려둔(Push) 코드와 커밋 이력이 보존됩니다. 단, <strong>비공개(Private) 저장소라도 외부 클라우드 서버</strong>이므로 사내 기밀·API 키·고객 자료는 회사 규정 확인 없이 올리면 안 됩니다.', ex: '보안 원칙: 공개 저장소는 소스뿐 아니라 과거 커밋 기록까지 누구나 볼 수 있습니다.' },
-      { step: 'Push ↔ Pull 동기화', title: '올리기(Push) · 당겨오기(Pull) · 복제(Clone)', desc: '처음 내려받을 땐 `Clone`, 내 커밋을 올릴 땐 `Push`, 최신본을 받아올 땐 `Pull` 딱 3개 동사가 핵심입니다.', ex: '동기화 공식: 작업 시작 전엔 `Pull`(최신 받기), 작업 끝나면 `Commit → Push`(올리기)!' },
-      { step: '검수대 · Pull Request (PR)', title: '본선(`main`)에 합치기 전 변경 줄 심사', desc: '새 브랜치의 코드를 바로 `main`에 덮어쓰지 않고 요청서(PR)를 띄워 바뀐 줄만 훑어본 뒤 승인(Merge)하는 안전 절차입니다.', ex: '결재 비유: 수정본의 빨간 줄·초록 줄만 검토한 뒤 최종 합병 도장(Merge)을 찍는 과정입니다.' },
-      { step: '무료 부가 기능', title: 'GitHub Pages · Issues · Actions', desc: '정적 웹사이트 무료 호스팅(Pages), 할 일·버그 목록(Issues), 자동 테스트·배포(Actions)까지 무료 범위에서 활용할 수 있습니다.', ex: '활용 주의: 무료 GitHub Pages는 공개(Public) 저장소 기반이므로 기밀 파일이 섞이지 않게 주의하세요.' }
-    ],
-    tools: [
-      mkTool('온라인 코드 호스팅 · 협업 표준', 'GitHub (무료 플랜 · 비공개 저장소 지원)', ['입문 1순위', '무료 플랜', '외부 클라우드'],
-        '비공개(Private) 저장소 생성, 공개 저장소 무료 웹 배포(GitHub Pages), 기본 Actions 자동화를 제공합니다. (외부 클라우드 저장소)',
-        '개인 학습 코드·가상 연습 프로젝트·공개 정적 웹사이트를 백업하고 배포할 때',
-        '개인 연습 코드는 `Private`, 공개 웹사이트는 `Public`으로 구분하되, 사내 기밀·API 키는 어느 저장소에도 올리지 마세요.',
-        '저장소 첫 화면의 `README.md`에 폴더 구조와 실행 명령을 적어두면 몇 달 뒤 다시 봐도 금방 파악됩니다.'),
-      mkTool('터미널 GitHub 공식 도구', 'GitHub CLI (`gh`)', ['실무 팁', '완전 무료', '윈도우 실행 가능'],
-        '브라우저를 열지 않고 터미널에서 `gh pr create`, `gh repo clone` 한 줄로 저장소와 Pull Request를 다룹니다.',
-        'Claude Code·Google Antigravity CLI 등 터미널 도구가 이슈를 읽고 PR을 올리게 연동할 때',
-        '윈도우에서 `winget install GitHub.cli` 설치 후 `gh auth login` 한 번만 실행하면 인증이 간편해집니다.',
-        '개인 토큰(PAT) 만료 오류로 `git push`가 막힐 때 `gh auth login`으로 재인증하면 깔끔히 풀립니다.'),
-      mkTool('클릭으로 GitHub 동기화', 'GitHub Desktop', ['초보자 추천', '완전 무료', '윈도우 실행 가능'],
-        '웹에서 파일 하나씩 드래그 업로드할 필요 없이, 내 PC 폴더에 파일을 저장하면 변경을 감지해 버튼 2번(Commit → Push)으로 원격 저장소를 갱신합니다.',
-        '앞으로 새 파일이나 수정본을 폴더에 넣을 때마다 웹 업로드 대신 빠르고 안전하게 올리고 싶을 때',
-        'GitHub Desktop에서 내 저장소를 Clone해 PC 폴더와 연결해 두세요.',
-        '작업 전 상단 [Fetch origin / Pull]을 먼저 누르는 습관을 들이면 충돌 없이 동기화됩니다.'),
-      mkTool('브라우저 클라우드 개발실', 'GitHub Codespaces (무료 한도 제공)', ['설치 불필요', '무료 한도', '외부 클라우드'],
-        '브라우저만으로 VS Code + 리눅스 터미널 + 파이썬이 준비된 클라우드 개발 환경을 빠르게 띄워 실습합니다.',
-        '내 PC에 개발 도구를 당장 설치하기 어려운 자리에서 비기밀 파이썬·웹 학습을 해볼 때',
-        'GitHub 저장소 [<> Code] → [Codespaces]에서 생성하고, 사용이 끝나면 반드시 Stop 해 무료 시간을 아끼세요.',
-        '월 무료 코어시간 한도와 요금 정책은 2026-12 공식 요금 페이지를 확인하세요.'),
-      mkTool('인기 유료 · 팀 확장 · 보안 통제', 'GitHub Team / Enterprise', ['인기 유료 TOP', '월 구독', '외부·기업 클라우드'],
-        '비공개 저장소 GitHub Pages, `main` 브랜치 보호 및 필수 승인 인원 지정, 고급 비밀 키 유출 자동 차단 기능을 제공합니다.',
-        '팀 단위로 비공개 프로젝트에 엄격한 PR 승인 절차와 보안 스캔을 적용할 때',
-        '비공개 저장소의 무료 정적 웹 배포만 필요하다면 Cloudflare Pages(무료)를 연결하는 방법도 있습니다.', 'paid'),
-      mkTool('인기 유료 · AI 자동 PR 리뷰', 'CodeRabbit / GitHub Copilot Code Review', ['인기 유료 TOP', 'PR 자동 검수', '외부 통신'],
-        'Pull Request를 올리면 AI가 바뀐 코드 줄을 읽고 잠재적 버그·보안 허점·개선안을 댓글로 제안합니다.',
-        '혼자 작업하거나 바쁜 팀에서 코드 실수와 예외 누락을 PR 단계에서 한 번 더 걸러낼 때',
-        '공개 저장소 무료 플랜으로 먼저 써보고, 비공개 사내 코드는 회사 보안 규정을 확인하세요.', 'paid')
-    ],
-    initialState: { flow: 'push' },
-    handlers: {
-      setFlow: function (s, wiki, k) { s.flow = k; wiki.renderMain(); },
-      copyCli: function (s, wiki) {
-        var cur = GH_FLOWS_5_5[s.flow] || GH_FLOWS_5_5.push;
-        wiki.copyText(cur.cliWay, 'GitHub 명령어가 클립보드에 복사되었습니다.');
-      }
-    },
-    render: function (u, wiki) {
-      var s = wiki.getLabState('5-5');
-      var cur = GH_FLOWS_5_5[s.flow] || GH_FLOWS_5_5.push;
-      return buildUnitPage(u, wiki, {
-        headline: 'GitHub는 내 코드를 클라우드에 백업하고,<br/>검수대(PR)를 거쳐 무료 웹사이트(Pages)로 출판하는 플랫폼입니다.',
-        sub: '정적 웹사이트를 GitHub Pages로 띄울 때 자주 쓰이듯, GitHub는 단순 저장소가 아니라 백업·PC 간 동기화·팀 협업(Pull Request)·무료 호스팅의 중심 허브입니다.',
-        heroRows: [
-          { k: '필수 동사 3개 (Clone · Push · Pull)', v: '처음 PC로 받기 = <code>Clone</code> · 내 수정 올리기 = <code>Push</code> · 최신 수정 받아오기 = <code>Pull</code>!' },
-          { k: 'Pull Request (PR)의 역할', v: '팀원이나 AI가 고친 코드를 바로 본선(`main`)에 덮어쓰지 않고, 바뀐 줄만 모아서 눈으로 검수한 뒤 합치는(Merge) 안전장치입니다.' },
-          { k: '공개 · 비공개 보안 주의', v: '<strong>비공개(Private) 저장소도 외부 클라우드 서버</strong>입니다. 사내 기밀 코드·실제 시험 데이터·API 키는 회사 보안 규정 확인 없이 올리지 마세요.' }
-        ],
-        terms: ['GitHub', 'Git', '브랜치', '클라우드'],
-        diagTitle: '내 PC 작업실(로컬)과 GitHub(외부 클라우드)를 오가는 협업 · 배포 흐름',
-        diagSub: 'Push로 올리고, PR 검수대에서 확인(Merge)하면, 연결된 웹사이트까지 자동으로 갱신됩니다.',
-        svgNodes: [
-          { top: '내 PC 저장소', mono: 'git commit (로컬)', title: '1. 로컬 작업 완료', sub: '파일 저장 · 스냅샷 기록' },
-          { top: '클라우드 전송', mono: 'git push origin', title: '2. GitHub 업로드', sub: '원격 저장소 백업', col: 'var(--amber)', soft: 'var(--amber-soft)' },
-          { top: '변경 줄 검수대', mono: 'Pull Request (PR)', title: '3. 검토 · 병합', sub: 'Diff 확인 후 Merge 승인' },
-          { top: '자동 웹 반영', mono: 'GitHub Pages / Pull', title: '4. 배포 · 동기화', sub: '사이트 · 다른 PC 최신화' }
-        ],
-        cmpTitle: 'GitHub 필수 용어 4가지 한눈에 정리',
-        cmpHead: ['용어', '쉬운 뜻', '언제 쓰나요?'],
-        cmpRows: [
-          ['Repository (Repo)', '프로젝트 저장소 (온라인 폴더)', '프로젝트 1개당 저장소 1개 생성'],
-          ['Clone / Pull / Push', '복제 / 당겨오기 / 밀어 올리기', '여러 PC와 GitHub 사이 코드 동기화'],
-          ['Pull Request (PR)', '본선(`main`) 병합 검수 요청서', '팀원·AI 수정 내역 눈으로 리뷰 후 합치기'],
-          ['Fork / Issue', '남의 저장소 복제 / 할 일 게시판', '오픈소스 개조(Fork), 버그·기능 관리(Issue)']
-        ],
-        qas: [
-          ['Q. 두 PC에서 같은 파일의 같은 줄을 다르게 고쳐서 "Merge Conflict(충돌)"가 났어요!', '고장이 아니라 Git이 <strong>"어느 쪽이 맞는지 사람이 골라줘!"</strong>라고 안전하게 멈춘 것입니다. VS Code에서 충돌 파일을 열면 [현재 변경 수락 / 수신 변경 수락] 버튼이 뜨므로 원하는 쪽을 골라 다시 커밋하면 풀립니다.'],
-          ['Q. 비공개(Private) 저장소면 회사 기밀 파일도 자유롭게 올려도 되나요?', '<strong>아닙니다!</strong> 초대하지 않은 외부인은 볼 수 없지만, GitHub.com 비공개 저장소 역시 <strong>외부 클라우드 서버</strong>입니다. 회사 대외비 코드나 자료는 반드시 사내 보안 규정을 확인하고, 금지되어 있다면 사내 내부 Git 서버를 사용하세요.']
-        ],
-        labDesc: '실전 워크플로우 안내입니다. 자주 마주치는 GitHub 상황 4가지를 눌러 웹 마우스 클릭 방식과 터미널 명령어(CLI) 방식을 비교하고 복사해 보세요.',
-        summary: [
-          '작업 시작 전 <strong>Pull(최신 받기)</strong>, 완료 후 <strong>Commit → Push(올리기)</strong> 순서로 PC 간 동기화를 안정적으로 유지하세요.',
-          '<strong>Pull Request(PR)</strong>는 바뀐 줄(Diff)만 모아서 검수하고 합치는 안전한 협업 절차입니다.',
-          '<strong>비공개(Private) 저장소도 외부 클라우드</strong>이므로 사내 기밀 자료와 `.env` 키는 절대 올리지 마세요.'
-        ],
-        refs: [
-          { name: 'GitHub 공식 시작 문서', url: 'https://docs.github.com/ko/get-started' },
-          { name: 'GitHub Pull Requests 공식 가이드', url: 'https://docs.github.com/ko/pull-requests' }
-        ]
-      },
-        '<div class="lab-grid">' +
-          '<div class="lab-card">' +
-            '<div class="lab-head"><span>GitHub 실전 상황 선택</span><span style="color:var(--blue);">WORKFLOW</span></div>' +
-            '<div class="lab-body">' +
-              '<div class="btn-row">' +
-                Object.keys(GH_FLOWS_5_5).map(function (k) {
-                  return '<button type="button" class="opt-btn ' + (s.flow === k ? 'active' : '') + '" onclick="wikiAct(\'5-5\',\'setFlow\',\'' + k + '\')">' + wiki.esc(GH_FLOWS_5_5[k].label) + '</button>';
-                }).join('') +
-              '</div>' +
-              '<div class="tip-box"><strong>웹 마우스 클릭 방법:</strong><br/>' + wiki.esc(cur.webWay) + '</div>' +
-              '<div class="tip-box"><strong>실무 팁:</strong> ' + wiki.esc(cur.tip) + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="lab-card">' +
-            '<div class="lab-head"><span>터미널 명령어 (CLI 방식)</span><button type="button" class="pill-btn primary" style="padding:4px 10px;font-size:12px;" onclick="wikiAct(\'5-5\',\'copyCli\')">명령어 복사</button></div>' +
-            '<div class="lab-body">' +
-              '<pre class="code-pre">' + wiki.esc(cur.cliWay) + '</pre>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-  });
-
-  // ===========================================================================
-  // UNIT 5-6: 패키지 관리자(pip · npm) 이해 (P0-24 gemini-cli 제거, 과장 표현 정리)
+  // UNIT 5-6: 패키지 관리자(pip · npm) 이해 (A-17 버전 숫자는 예시 · pip freeze 안내 추가)
   // ===========================================================================
   var PKG_RECIPES_5_6 = {
     pyExcel: {
       eco: 'Python (pip · uv)',
-      label: '7-1 · 7-4 엑셀·그림 실습 (pandas + openpyxl + pillow)',
-      install: 'pip install pandas openpyxl pillow\n# (uv 사용 시: uv add pandas openpyxl pillow)',
-      manifestName: 'requirements.txt (부품 명세서)',
-      manifest: 'pandas==2.2.3\nopenpyxl==3.1.5\npillow==11.1.0',
-      reproduce: '# 다른 PC에서 똑같은 부품을 한 번에 일괄 설치\npip install -r requirements.txt'
+      label: '7-1 · 7-4 엑셀·그림·차트 실습 (pandas + openpyxl + pillow + matplotlib)',
+      install: 'python -m pip install pandas openpyxl pillow matplotlib\n# (uv 사용 시: uv add pandas openpyxl pillow matplotlib)',
+      manifestName: 'requirements.txt (※ 아래 버전 숫자는 예시 · 내 PC에서 pip freeze로 생성)',
+      manifest: '# 아래 숫자는 예시이며, 실제 파일은 내 PC 가상환경에서\n# pip freeze > requirements.txt 명령으로 직접 생성합니다!\npandas==2.2.3\nopenpyxl==3.1.5\npillow==11.1.0\nmatplotlib==3.10.0',
+      reproduce: '# 1) 내 PC에서 현재 설치 목록 저장: pip freeze > requirements.txt\n# 2) 다른 PC에서 일괄 복제 설치:     pip install -r requirements.txt'
     },
     pyAi: {
       eco: 'Python (pip · uv)',
-      label: '로컬 PDF 파싱 & MCP 제작 (docling + fastmcp)',
-      install: 'pip install docling fastmcp openai\n# (uv 사용 시: uv add docling fastmcp openai)',
-      manifestName: 'requirements.txt (부품 명세서)',
-      manifest: 'docling==2.15.0\nfastmcp==2.1.0\nopenai==1.65.0',
+      label: '로컬 PDF 파싱 & MCP 제작 (docling + mcp)',
+      install: 'python -m pip install docling "mcp>=2" openai\n# (uv 사용 시: uv add docling "mcp>=2" openai)',
+      manifestName: 'requirements.txt (※ 아래 버전 숫자는 예시 · pip freeze로 생성)',
+      manifest: '# 버전 숫자는 예시 — 최신 파이썬과 충돌을 막으려면\n# 먼저 설치 후 pip freeze > requirements.txt로 기록하세요.\ndocling>=2.0.0\nmcp>=2.0.0\nopenai>=1.60.0',
       reproduce: 'pip install -r requirements.txt'
     },
     jsWeb: {
@@ -1244,11 +934,11 @@
       { step: '04 · 다중 상자 한 방 실행', title: 'Docker Compose (`docker-compose.yml`)', desc: 'Open WebUI + n8n + 벡터DB처럼 여러 컨테이너와 포트·볼륨을 YAML 설계도 1장에 적어두고 `docker compose up -d` 한 줄로 함께 켜고 끕니다.', ex: '지휘자 비유: 컨테이너 여러 개를 1장짜리 편성표로 깔끔하게 관리합니다.' }
     ],
     tools: [
-      mkTool('윈도우 입문자 도커 앱', 'Docker Desktop (개인 · 소규모 무료)', ['입문 1순위', '개인 무료', '윈도우 실행 가능'],
-        '예쁜 윈도우 화면에서 실행 중인 컨테이너 목록, 실시간 로그, 시작·정지 버튼을 클릭으로 관리합니다. (로컬 실행)',
-        '개인 윈도우 PC에서 Open WebUI, n8n, Qdrant 같은 도구를 빠르게 띄워볼 때',
+      mkTool('윈도우 입문자 도커 앱 (조건부 무료)', 'Docker Desktop (소기업·개인 조건부 무료 · Docker Engine과 구분)', ['입문 추천', '조건부 무료', '윈도우 실행 가능'],
+        '예쁜 윈도우 화면에서 실행 중인 컨테이너 목록, 실시간 로그, 시작·정지 버튼을 클릭으로 관리합니다. **※ 소기업 무료 조건: 직원 250명 미만 "동시에" 연매출 미화 1천만 달러 미만** (둘 중 하나라도 초과 시 유료 구독 필요 · 오픈소스 **Docker Engine**과 구분!).',
+        '개인 학습 PC나 소기업 조건을 충족하는 환경에서 Open WebUI, n8n, Qdrant를 화면으로 관리할 때',
         '윈도우에서 WSL2를 켠 뒤 Docker Desktop을 설치하고, 아래 `docker-compose.yml`로 실행해 보세요.',
-        '참고: 대기업(직원 250명↑ 또는 연매출 1,000만 달러↑) 사내 PC에서는 유료 라이선스 대상이므로 아래 Podman/WSL 엔진을 쓰세요.'),
+        '대기업 사내 PC에서는 유료 라이선스 계약 여부를 먼저 확인하거나 아래 무료 대안(Podman · WSL2 순정 Docker Engine)을 쓰세요.', 'mix'),
       mkTool('기업 무료 오픈소스 대안', 'Podman Desktop / WSL2 순정 Docker Engine', ['기업 무료', '오픈소스', '윈도우 실행 가능'],
         'Docker Desktop의 대기업 라이선스 제한 없이 똑같은 컨테이너 이미지와 Compose 파일을 회사 PC·서버에서 무료로 실행하는 표준 대안입니다.',
         '대기업 사내 PC나 회사 전산실 서버에 라이선스 부담 없이 컨테이너를 띄워야 할 때',

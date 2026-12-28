@@ -134,7 +134,7 @@
     '4-4': [
       { id: '46HxP7kO9oY', title: 'AI 시대의 필수 지식 MCP 이 영상 하나로 끝내세요!', ch: '조코딩', start: 460, end: 778, level: '대표', note: 'Claude에 MCP를 연결하는 실제 과정 (7:40부터 시작)' },
       { id: 'ycSLHc6Pb20', title: 'MCP로 사내 파일서버 연결하기 | 사내 AI 구축 5편', ch: '젊은오빠 | AI 치트키', start: 159, end: 469, level: '보조' },
-      { id: 'WBwtuUJ7MEw', title: 'MCP 서버 연결 및 활용 사례', ch: 'YouTube', level: '보조' }
+      { id: 'WBwtuUJ7MEw', title: '프롬프트 인젝션 | AI를 속이는 숨겨진 명령어, 시험 부정행위도 막을 수 있을까?', ch: 'IT의 답을 터득하다, 아답터', level: '보조', note: '외부 문서·메일에 숨은 악성 지시(프롬프트 인젝션) 주의점' }
     ],
     '4-5': [
       { id: 'uHZfh8t6pJg', title: '[Anthropic] AI 에이전트가 협업하는 5가지 방법: 언제 어떤 패턴이 유용한가', ch: '반월동 호랭이', level: '대표', note: '협업 패턴 5가지 (AI로 만든 영상이라 일부 오류가 있을 수 있음)' },
@@ -226,7 +226,7 @@
 
     '7-1': [
       { id: 'qGWRHEtB40A', title: '엑셀 자동화 | 하루한개 바이브코딩 자동화 1', ch: '과잉해석', start: 23, end: 176, level: '대표', note: '엑셀 구조, 읽을 때 걸리는 함정, 안전한 저장' },
-      { id: 'cNf5yANqOZk', title: '파이썬 pandas 엑셀 데이터 정리 보조 영상', ch: 'YouTube', level: '보조' },
+      { id: 'cNf5yANqOZk', title: '여러 엑셀파일을 하나로 합치기 (나중에 추가된 파일도 자동 취합)', ch: '공대녀의엑셀천재', level: '보조', note: '파이썬 없이 엑셀 파워쿼리로 폴더 안 엑셀 파일 합치기' },
       { id: 'EjTGSYCWmEo', title: '사무직 칼퇴 필수 기술 파이썬 엑셀 업무 자동화 배우기', ch: '스타트코딩', level: '보조' },
       { id: 'cCZchUbeGpI', title: '하루만에 끝내는 엑셀 자동화! 파이썬 강의', ch: '스타트코딩', start: 5646, end: 6241, level: '심화' }
     ],
@@ -245,8 +245,8 @@
       { id: 'oSdm1OBEdB8', title: '도면·문서 비교 실무 팁', ch: 'YouTube', start: 176, end: 234, level: '보조' }
     ],
     '7-5': [
-      { id: 'RjSZun-tIBA', title: '클로드 스킬의 실체, 에이전트 보다 스킬 사용이 좋을 때', ch: 'YouTube', start: 40, end: 472, level: '대표', note: 'SKILL.md를 열어 보고 직접 만들고 시험하기' },
-      { id: 'tPwVIxUhddM', title: '로그 분석과 SKILL.md 활용 심화', ch: 'YouTube', level: '심화' }
+      { id: 'RjSZun-tIBA', title: '클로드 스킬의 실체, 에이전트 보다 스킬 사용이 좋을 때, 클로드 스킬 만들기', ch: '기술노트with 알렉', start: 40, end: 472, level: '대표', note: 'SKILL.md를 열어 보고 직접 만들고 시험하기' },
+      { id: 'tPwVIxUhddM', title: '파이썬을 이용한 웹 로그 분석 IP 추출과 시각화 with ChatGTP', ch: '보안프로젝트', level: '심화', note: '파이썬으로 로그 파일을 파싱하고 이상 패턴을 추출하는 흐름 참고' }
     ],
     '7-6': [
       { id: 'sMhz4K11NZ0', title: 'Outlook 메일 첨부파일 저장 자동화 (MS Power Automate)', ch: 'YouTube', start: 24, level: '대표', note: '코딩 없이 Outlook 첨부 저장 (2021년 영상이라 화면이 다를 수 있음)' },
@@ -264,7 +264,42 @@
     ]
   };
 
+  // A-4: 유튜브 원제목·채널명 25건 정확히 복구 (영상 ID → [원제목, 채널])
+  var ORIGINAL = {
+    'ZeD8yNMYe-o': ['코딩이란? 프로그래밍 언어? 알고리즘? 기초 개념 정리해드립니다 (ft. 샌드위치 코딩)', '조코딩 JoCoding'],
+    '1ID6pfTViXo': ['JSON (존슨) 은 자바스크립트 문법이 아닙니다', '코딩애플'],
+    'hVGziS-JFs8': ['오픈 웨이트 vs 오픈소스 AI: 무료 다운로드가 진짜 오픈소스가 아닌 이유', '네오바이트 AI'],
+    'vVDIoGS5G9I': ["챗GPT·제미나이 쓸 때 '이것' 모르면 회사 기밀 다 샙니다! AI 보안 수칙 가이드", '커리어인'],
+    'Cvt4GZayADQ': ['클로드 AI 업무 보안의 정석은 이겁니다 | 회사 AI 도입 시작 가이드', '시스템빌더 개발곰곰'],
+    'NuvwS_VOo28': ['사내 문서 AI가 PDF 표를 못 읽는 이유 3가지 — 마크다운·OCR·청킹으로 고치기', '젊은오빠 | AI 치트키'],
+    'KHeoE9_B6jA': ['OpenAI Function Calling : 1. Function Calling이란?', '개발자 유미'],
+    'WBwtuUJ7MEw': ['프롬프트 인젝션 | AI를 속이는 숨겨진 명령어, 시험 부정행위도 막을 수 있을까?', 'IT의 답을 터득하다, 아답터'],
+    'HXsKNIz0VRk': ['Git과 Github 개념 및 코드 관리 사용 설명서 + VScode에서 사용 방법', '딥스푼 · DeepSpoon'],
+    'zJoqLKnq7oM': ['파이썬의 패키지 매니저 pip 사용법', '달레의 코드'],
+    'LXJhA3VWXFA': ['도커 한방에 정리 (모든 개발자들이 배워보고 싶어 하는 툴!) + 실습', '드림코딩'],
+    'Te_bZCtD9Rs': ['구글 AI 스튜디오 → GitHub → Vercel 수동 배포 방법 | index.html 단일 구조로 오류 없이 배포하기', '한지아 강사'],
+    '77ZT6H1Kpa8': ['코딩이 이렇게 쉬웠나? 바이브 코딩 왕기초로 평생 무제한 무료 웹 서비스 개발하기', '조코딩 JoCoding'],
+    'cNf5yANqOZk': ['여러 엑셀파일을 하나로 합치기 (나중에 추가된 파일도 자동 취합)', '공대녀의엑셀천재'],
+    'jYh-inVe1Hw': ['회의록 정리 1시간 → 5분: 녹음·메모를 결정사항·할 일 표로', 'AI에 날개를 달다'],
+    'H0XQfeLPbrc': ['AI로 회의록 쓰는 법 총정리 | 클로바노트 무료 받아쓰기 → ChatGPT 회의록·할 일 표', '브릿지AI에듀'],
+    '0gVEfw-AgAg': ['RAG와 오픈소스로 구축하는 사내 전용 로컬 AI (AnythingLLM, LlamaIndex, LangChain 완벽 비교)', '알쓸신잡 AI 이야기'],
+    'gryyG_ys4bU': ['두 문서를 비교하여 변경된 내용 쉽게 찾는 방법 - 워드 파일/엑셀 통합 문서 간 비교', '엑셀러TV'],
+    'eJRDNYMhvjk': ['오토캐드 도면 비교하기 _ 쉽고 정확한 도면 비교하기는 이렇게 하세요! [AutoCAD]', '커피나무설계실'],
+    'oSdm1OBEdB8': ['오토캐드스마트 블록 탐지 dwg 도면 비교 | AutoCAD 이렇게 쓰세요!', '오토데스크코리아'],
+    'RjSZun-tIBA': ['클로드 스킬의 실체, 에이전트 보다 스킬 사용이 좋을 때, 클로드 스킬 만들기', '기술노트with 알렉'],
+    'tPwVIxUhddM': ['파이썬을 이용한 웹 로그 분석 IP 추출과 시각화 with ChatGTP', '보안프로젝트'],
+    'sMhz4K11NZ0': ['Outlook 메일 첨부파일 저장 자동화(MS Power Automate Desktop, RPA)', '업무의 잔머리'],
+    'l4AxicCAOxE': ['Power Automate - 이메일 첨부 파일 자동으로 저장하기', '유앤더스 아카데미'],
+    '36nCy4kTD64': ['AI 도입했는데 왜 성과가 안 보일까? ROI·ROE·ROF로 보는 AI의 진짜 가치', 'AI 전환공식 김건우']
+  };
+
   Object.keys(VIDEO_MAP).forEach(function (uid) {
+    VIDEO_MAP[uid].forEach(function (v) {
+      if (ORIGINAL[v.id]) {
+        v.title = ORIGINAL[v.id][0];
+        v.ch = ORIGINAL[v.id][1];
+      }
+    });
     if (W.UNITS[uid]) {
       W.UNITS[uid].videos = VIDEO_MAP[uid];
     }

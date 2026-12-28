@@ -7,7 +7,9 @@
   'use strict';
   if (!W || typeof W.registerUnit !== 'function') return;
 
+  // A-2 ①: tip 자리에 tier 문자열('paid'/'free'/'mix')이 들어온 경우 자동 보정
   function mkTool(cat, name, badges, desc, when, start, tip, tier) {
+    if (tip === 'paid' || tip === 'free' || tip === 'mix') { tier = tip; tip = ''; }
     return { cat: cat, name: name, badges: badges, desc: desc, when: when, start: start, tip: tip, tier: tier || 'free' };
   }
 
@@ -80,11 +82,11 @@
         '잘 돌아가던 코드를 크게 고치기 전에 안전망을 만들어 두고 싶을 때',
         'GitHub Desktop을 설치해 작업 폴더를 등록하고, 수정이 끝날 때마다 Commit 버튼으로 이력을 남기세요.',
         '"최종_진짜최종2"처럼 파일을 복사해 쌓는 습관을 없애주는 핵심 도구입니다(5-4 상세).'),
-      mkTool('구글 AI 코딩 도구 안내 (2026-12 기준)', 'Google Antigravity 제품군 (구 Gemini Code Assist 개인용 중단)', ['2026-12 갱신', '무료 조건 확인 필요', '외부 통신'],
-        '※ 기존 **Gemini Code Assist 개인용(무료·AI Pro·Ultra)**은 2026-06-18 요청 처리가 중단되었으며, 구글은 **Google Antigravity 제품군**으로 이전을 안내하고 있습니다.',
-        'VS Code 등에서 구글 계열 무료 AI 코딩 보조를 찾아볼 때',
-        '도입 전 공식 페이지에서 현재 개인 무료 제공 범위와 지원 IDE를 반드시 확인하세요.',
-        '완전 오픈소스 무료 확장을 원한다면 VS Code의 **Cline**에 로컬 Ollama 모델을 연결해 쓸 수 있습니다.'),
+      mkTool('구글 AI 코딩 도구 안내 (2026-12 기준)', 'Google Antigravity 제품군 (구 Gemini Code Assist 개인용 중단)', ['2026-12 갱신', '개인 무료(주간 한도)', '외부 통신'],
+        '※ 기존 **Gemini Code Assist 개인용(무료·AI Pro·Ultra)**은 2026-06-18 요청 처리가 중단되었으며, 구글은 **Google Antigravity 제품군**으로 이전을 안내하고 있습니다. (개인 무료 플랜은 주간 사용량 한도 적용)',
+        'VS Code 등에서 구글 계열 개인 무료 AI 코딩 보조를 찾아볼 때',
+        '도입 전 공식 페이지에서 현재 주간 한도와 지원 IDE, 외부 통신 정책을 확인하세요.',
+        '완전 오픈소스 무료 확장을 원한다면 VS Code의 **Cline**에 로컬 Ollama 모델을 연결해 쓸 수 있습니다.', 'mix'),
       mkTool('초경량 텍스트 · 로그 뷰어', 'Notepad++', ['가벼움', '무료', '윈도우 실행 가능'],
         '윈도우에서 빠르게 열리는 경량 텍스트 편집기입니다. 수십 MB짜리 대형 로그 파일이나 CSV, JSON을 가볍게 열어볼 때 편리합니다. (로컬 실행)',
         '대용량 키오스크·업무 로그나 설정 파일 한 줄만 빠르게 확인·검색할 때',
@@ -100,11 +102,11 @@
         '기존 VS Code 환경을 그대로 유지하면서 AI 자동완성과 채팅 보조를 쓰고 싶을 때',
         'GitHub 무료 티어에서 먼저 자동완성과 크레딧 차감 방식을 확인한 뒤 구독 여부를 결정하세요.',
         '고비용 추론 모델을 무제한 쓰는 정액제가 아니므로 단순 질문은 기본 모델, 복잡한 설계만 상위 모델을 고르는 편이 알뜰합니다.', 'paid'),
-      mkTool('인기 유료 · 통합 파이썬 전문 IDE', 'JetBrains PyCharm (통합 배포 · 기본 무료 / Pro 구독)', ['인기 유료 TOP', '기본 무료·Pro 유료', '윈도우 실행 가능'],
+      mkTool('통합 파이썬 전문 IDE (무료로 시작 가능)', 'JetBrains PyCharm (통합 배포 · 기본 무료 / Pro 유료)', ['무료로 시작 가능', '기본 무료·Pro 구독', '윈도우 실행 가능'],
         '※ 별도 PyCharm Community 배포는 2025.2가 마지막이며, 현재는 **통합 PyCharm** 1종을 설치해 **30일 Pro 체험 후 기본 기능을 무료**로 계속 쓸 수 있습니다.',
         '파이썬 가상환경 자동 연결, 강력한 디버거, DB 통합 기능이 필요한 본격 파이썬 개발을 할 때',
         '통합 PyCharm을 설치해 먼저 써보고, 기본 무료 기능으로 충분하면 그대로 유지하고 Pro 고급 기능이 필요할 때만 구독하세요.',
-        '간단한 7장 실습 입문 단계에서는 가벼운 VS Code + Python 확장만으로도 충분합니다.', 'paid')
+        '간단한 7장 실습 입문 단계에서는 가벼운 VS Code + Python 확장만으로도 충분합니다.', 'mix')
     ],
     initialState: { box: '중형', weight: 8 },
     handlers: {
@@ -1457,11 +1459,11 @@
         '엑셀이 버벅이는 대용량 로그·매출 CSV 파일을 파이썬이나 SQL 한 줄로 집계할 때',
         '`pip install duckdb` 설치 후 `duckdb.sql("SELECT * FROM \'data.csv\' LIMIT 10")` 한 줄로 바로 조회됩니다.',
         '7-1 파이썬 자동화에서 데이터가 수십만 행 이상 커졌을 때 좋은 대안입니다.'),
-      mkTool('자연어 → SQL 변환 (보안 주의!)', 'PostgreSQL MCP / 복사본 DB 연결', ['AI 연동 · 주의', '무료', '윈도우 실행 가능'],
-        '자연어 질문을 SQL로 바꿔 조회하는 MCP 커넥터입니다. **※ 주의: 구 `mcp-server-sqlite` 패키지는 보관(archived) 상태이며 `--read-only` 읽기 전용 모드가 없고 SQL 인젝션 취약점이 보고되어 있습니다(4-4 참고).**',
-        'SQL 기초를 익힌 뒤 연습용 복사본 DB에서 자연어 → SQL 변환을 안전하게 체험할 때',
-        '운영 DB 원본은 절대 직접 연결하지 말고 **반드시 DB 복사본 파일** 또는 **DB 자체가 `SELECT`만 허용한 읽기 전용 계정(`readonly_user`)**으로 연결하세요.',
-        'AI가 만든 SQL 문장의 `SELECT`·`WHERE` 조건이 내 의도와 맞는지 실행 전 눈으로 확인하세요.'),
+      mkTool('복사본 DB 직접 조회 · 나만의 읽기 전용 MCP (4-4 연계)', 'DB Browser for SQLite 직접 조회 / 직접 만든 읽기 전용 서버', ['보안 안전', '오픈소스 무료', '윈도우 실행 가능'],
+        '운영 DB 원본에 AI를 바로 연결하지 말고, 먼저 복사본 파일을 **DB Browser for SQLite**로 직접 확인하거나 4-4 실습처럼 조회 함수만 넣은 **나만의 읽기 전용 파이썬 서버(`my_menu_server.py`)**를 연결하는 것이 안전합니다. (※ 옛 예제 DB MCP 서버들은 보관 처리되고 보안 약점이 알려져 새로 설치하지 마세요)',
+        'SQL 기초를 익힌 뒤 연습용 복사본 표를 안전하게 조회하거나 AI와 연동해 볼 때',
+        '1단계로 복사본 파일을 DB Browser로 직접 열어 `SELECT`를 실행해 보고, AI 연동이 필요하면 4-4의 30줄 읽기 전용 서버 실습으로 이어가세요.',
+        'AI가 만든 SQL 문장의 `SELECT`·`WHERE` 조건이 내 의도와 맞는지 실행 전 눈으로 확인하세요.', 'free'),
       mkTool('인기 유료 · 전문 SQL IDE · 관리형 클라우드 DB', 'JetBrains DataGrip / AWS RDS / BigQuery', ['인기 유료 TOP', '구독·종량제', '기업 표준'],
         '전문 SQL 편집기(DataGrip), 자동 백업 관리형 DB(AWS RDS), 대용량 데이터 창고(BigQuery)입니다.',
         '개인 실습을 넘어 팀·기업 규모 데이터베이스를 안정적으로 운영하거나 대용량 빅데이터를 집계할 때',

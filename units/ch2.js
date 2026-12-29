@@ -423,6 +423,7 @@
             '<div class="qa-stack">' +
               '<div class="qa-item"><div class="qa-q">Q. Temperature를 낮추면 AI가 거짓말(환각)을 안 하고 정확해지나요?</div><div class="qa-a"><strong>오해하기 쉬운 포인트입니다!</strong> Temperature를 낮추면 매번 비슷한 1순위 단어를 골라 <strong>일관성</strong>이 높아질 뿐, 사실 여부를 검증해 주지는 않습니다. 틀린 지식이라면 낮은 온도에서도 매번 똑같이 틀리게 답합니다.</div></div>' +
               '<div class="qa-item"><div class="qa-q">Q. 일반 채팅 앱에서 Temperature 설정이 안 보여요.</div><div class="qa-a">일반 웹 채팅 앱(ChatGPT, Claude, Gemini 웹)에는 조절 메뉴가 숨겨져 있습니다. 개발자용 워크벤치(Google AI Studio), API 호출, 또는 로컬 AI(LM Studio · Ollama)에서 주로 조절하며 일부 추론 모델은 아예 변경을 지원하지 않습니다.</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. AI가 최근 소식을 모르는 이유는 무엇인가요?</div><div class="qa-a">모델은 정해진 날짜(<strong>지식 컷오프</strong>)까지의 자료로 학습합니다. 그 뒤의 가격, 법령, 버전은 검색을 켜거나 자료를 직접 줘야 합니다. 모른다고 말하지 않고 옛 정보를 답할 수도 있습니다.</div></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -672,6 +673,7 @@
             '<div class="qa-stack">' +
               '<div class="qa-item"><div class="qa-q">Q. 긴 코드를 AI에게 한 번에 맡기면 왜 중간에 끊기나요?</div><div class="qa-a">AI가 한 번의 응답에서 <strong>출력할 수 있는 최대 토큰 한도(Max Output Tokens)</strong>는 전체 입력 책상 크기보다 훨씬 작기 때문입니다. 그래서 큰 프로젝트는 파일을 역할별 작은 모듈로 나누어 한 번에 1개 파일씩 작업하는 것이 안정적입니다.</div></div>' +
               '<div class="qa-item"><div class="qa-q">Q. 컨텍스트 한도가 꽉 차면 무조건 맨 앞 대화가 사라지나요?</div><div class="qa-a"><strong>서비스마다 다릅니다!</strong> 옛 대화가 밀려나는 곳도 있지만, 한도 초과 오류를 띄우며 새 대화를 권하는 서비스나 앞 대화를 자동으로 짧게 요약(압축)해 이어가는 코딩 에이전트도 있습니다.</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. 같은 문서로 여러 번 질문하면 매번 요금을 다 내나요?</div><div class="qa-a">API에서는 앞부분이 똑같으면 다시 계산하지 않고 할인해 주는 <strong>프롬프트 캐싱</strong>을 쓸 수 있습니다. 문서는 앞에 고정하고 질문만 뒤에서 바꾸세요. 9-1에서 비용 차이를 계산해 볼 수 있습니다.</div></div>' +
             '</div>' +
           '</div>' +
         '</section>' +

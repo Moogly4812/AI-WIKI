@@ -1,7 +1,7 @@
 /**
  * 나만의 IT·AI 백과사전 — 유튜브 추천 영상 재배치 모듈 (units/videos.js)
  * 검수 보고서 7-E 판정표(2026-12 기준) 반영:
- * - 57개 단원 원제목 유지 (P1-33)
+ * - 81개 단원 원제목 유지 (P1-33)
  * - 볼 구간(start/end 초) 연동으로 '&t=Ns' 바로 재생 (V-1)
  * - 영어 영상 lang:'en' 명시 (P1-34)
  * - 대표 1개 + 보조/심화 구분 및 단원 간 구간 연결
@@ -16,7 +16,8 @@
     ],
     '1-2': [
       { id: '6fc9NAQkcv0', title: 'DNS가 뭔가요? + 도메인, A Record, CName', ch: '얄팍한 코딩사전', level: '대표', note: '도메인 이름이 숫자 IP 주소로 바뀌는 과정' },
-      { id: 'g-u3voTIIA0', title: 'DNS(Domain Name System)이란? (이론편)', ch: 'IT블루', level: '보조' }
+      { id: 'g-u3voTIIA0', title: 'DNS(Domain Name System)이란? (이론편)', ch: 'IT블루', level: '보조' },
+      { id: "cLKkpE6kdQA", title: "딱 이것만 기억하세요. 인터넷 vs 웹 차이, 웹서버, 네트워크, IP, Port | 구글사이트 소스보기 | 바이브코딩 시 꼭 알아야 하는 IT지식 기술노트", ch: "기술노트with 알렉", level: "보조", note: "인터넷과 웹의 차이, IP와 포트까지" }
     ],
     '1-3': [
       { id: 'ffENjt7aEdc', title: 'HTML, CSS, JavaScript가 뭔가요?', ch: '얄팍한 코딩사전', level: '대표', note: '세 언어를 갖다놓고·꾸미고·시킨다로 명확히 구분' },
@@ -37,7 +38,8 @@
     ],
     '1-7': [
       { id: 'IAMdPn3YCG4', title: '데이터베이스? SQL? NoSQL? 4분만에 정리해드립니다.', ch: '조코딩', start: 20, end: 190, level: '대표', note: '뒤쪽 행사 안내는 생략하고 핵심 구간만 시청' },
-      { id: 'muOKnEIUA8Y', title: '개발 필수 지식 데이터베이스 DB · SQL 개념 한 번에 이해', ch: '기술노트 with 알렉', level: '보조' }
+      { id: 'muOKnEIUA8Y', title: '개발 필수 지식 데이터베이스 DB · SQL 개념 한 번에 이해', ch: '기술노트 with 알렉', level: '보조' },
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 4737, end: 5685, level: "심화", note: "데이터베이스 구간" }
     ],
     '1-8': [
       { id: 'gbTknWju8H4', title: 'HTTP와 HTTPS 차이점 (현업에 적용하는 CS 5탄)', ch: 'Code ON 코드온', level: '대표', note: 'HTTP와 HTTPS의 핵심 차이만 짧게 정리' },
@@ -57,7 +59,8 @@
     '2-3': [
       { id: 'qRyIFdedtH0', title: '컨텍스트 윈도우란? AI가 앞 대화를 까먹는 이유, 제대로 이해하기', ch: '아잇 AIT', start: 40, end: 179, level: '대표', note: '컨텍스트 윈도우를 책상 크기로 직관적 설명' },
       { id: 'n498LOQQlDM', title: 'AI가 처음 한 말을 자꾸 놓치는 이유 | 컨텍스트 윈도우 쉽게 이해하기', ch: 'IT도감', level: '보조' },
-      { id: 'eIYdcREmU58', title: 'Claude Code 사용법 5강 : 클로드 컨텍스트 관리법 7가지', ch: '카일스쿨', start: 52, end: 296, level: '심화' }
+      { id: 'eIYdcREmU58', title: 'Claude Code 사용법 5강 : 클로드 컨텍스트 관리법 7가지', ch: '카일스쿨', start: 52, end: 296, level: '심화' },
+      { id: "MMXW4rH6wrA", title: "2027년, 상위 1%만 아는 AI 작동 원리 | AI 핵심 용어 15가지 총정리", ch: "네이티", level: "심화", note: "추론, 컷오프, 캐시로 넓혀 보기" }
     ],
     '2-4': [
       { id: 'beAoDJc8Mh8', title: '[구글 AI 프롬프트 올인원 가이드] 실무 프롬프트 3단계 & 업무 자동화를 위한 AI 입·출력 데이터 포맷', ch: '미드옵의 AX,DX', start: 93, end: 348, level: '대표', note: '프롬프트 4대 기둥(역할·작업·맥락·형식)' },
@@ -93,11 +96,13 @@
     ],
     '3-2': [
       { id: 'dcD-5y9cIrY', title: '로컬 LLM, 내 컴퓨터에서 돌아갈까? 개념 쉽게 쏙쏙', ch: 'tilnote - AI, 테크', start: 20, end: 305, level: '대표', note: '모델 이름의 B로 필요한 VRAM 어림하기 (3-4와 연결)' },
-      { id: 'R731a4VVqR0', title: 'GPU 성능을 최대로 활용하는 llama.cpp 완전 가이드', ch: '소울시커 Soul Seeker', level: '심화' }
+      { id: 'R731a4VVqR0', title: 'GPU 성능을 최대로 활용하는 llama.cpp 완전 가이드', ch: '소울시커 Soul Seeker', level: '심화' },
+      { id: "QVXWn7_Uw2w", title: "AI하려면 PC 뭘 사야 하죠? 클라우드 vs 에이전트 vs 로컬LLM 총정리", ch: "소울시커 Soul Seeker", level: "심화", note: "내 용도에 그래픽카드가 필요한지 판단하기" }
     ],
     '3-3': [
       { id: 'hVGziS-JFs8', title: '오픈 웨이트 vs 오픈소스 AI: 무료 다운로드가 진짜 오픈소스일까?', ch: 'YouTube', start: 18, end: 213, level: '대표', note: '케이크 비유로 공개 범위와 오픈웨이트 구분' },
-      { id: 'q7cqgL3LlAM', title: '고작 27B로 이정도나 된다고? 로컬 AI 리뷰 (QWEN 3.8 27B)', ch: '소울시커 Soul Seeker', start: 26, end: 349, level: '심화' }
+      { id: 'q7cqgL3LlAM', title: '고작 27B로 이정도나 된다고? 로컬 AI 리뷰 (QWEN 3.8 27B)', ch: '소울시커 Soul Seeker', start: 26, end: 349, level: '심화' },
+      { id: "YOaOLuXYK_A", title: "내가 만든 소스도 오픈 해야 하는 경우 | 무조건 알아야 하는 오픈 소스 정책", ch: "기술노트with 알렉", level: "보조", note: "오픈소스 라이선스와 조건 변경 사례" }
     ],
     '3-4': [
       { id: 'dcD-5y9cIrY', title: '로컬 LLM, 내 컴퓨터에서 돌아갈까? 개념 쉽게 쏙쏙', ch: 'tilnote - AI, 테크', start: 74, end: 179, level: '대표', note: '3-2 영상 중 비트와 바이트(양자화) 부분만 다시 보기' },
@@ -131,16 +136,19 @@
     '4-3': [
       { id: 'wKIQbRMZ4Cs', title: '클로드 스킬 이 영상으로 끝! | Subagent, MCP, 스킬 차이', ch: '짐코딩', start: 34, end: 532, level: '대표', note: '스킬이 무엇이고 어떻게 만드는지 (15:18부터는 MCP 비교)' },
       { id: 'B5czLVpDZGA', title: 'AI 에이전트 만들기 전, MCP와 API 차이를 꼭 알아야 하는 이유', ch: 'AI 비밀무기 | 직장인 AI 실전 공략', level: '보조', note: 'MCP가 있어도 API가 사라지지 않는 이유와 Claude 커넥터 연결' },
-      { id: 'rGaOM8tpy8w', title: 'Agent Skills랑 MCP랑 뭐가 달라요?', ch: 'ZeroCho TV', level: '보조' }
+      { id: 'rGaOM8tpy8w', title: 'Agent Skills랑 MCP랑 뭐가 달라요?', ch: 'ZeroCho TV', level: '보조' },
+      { id: "u9fCkcyQJTw", title: "클로드 코드 필수 지식 3가지 MCP 스킬 에이전트", ch: "기술노트with 알렉", level: "보조", note: "MCP, 스킬, 에이전트를 비유로 구분" }
     ],
     '4-4': [
       { id: '46HxP7kO9oY', title: 'AI 시대의 필수 지식 MCP 이 영상 하나로 끝내세요!', ch: '조코딩', start: 460, end: 778, level: '대표', note: 'Claude에 MCP를 연결하는 실제 과정 (7:40부터 시작)' },
       { id: 'ycSLHc6Pb20', title: 'MCP로 사내 파일서버 연결하기 | 사내 AI 구축 5편', ch: '젊은오빠 | AI 치트키', start: 159, end: 469, level: '보조' },
-      { id: 'WBwtuUJ7MEw', title: '프롬프트 인젝션 | AI를 속이는 숨겨진 명령어, 시험 부정행위도 막을 수 있을까?', ch: 'IT의 답을 터득하다, 아답터', level: '보조', note: '외부 문서·메일에 숨은 악성 지시(프롬프트 인젝션) 주의점' }
+      { id: 'WBwtuUJ7MEw', title: '프롬프트 인젝션 | AI를 속이는 숨겨진 명령어, 시험 부정행위도 막을 수 있을까?', ch: 'IT의 답을 터득하다, 아답터', level: '보조', note: '외부 문서·메일에 숨은 악성 지시(프롬프트 인젝션) 주의점' },
+      { id: "PrKBMj2GjAQ", title: "MCP와 API의 차이 | MCP vs API 헤깔린다면 꼭 보세요", ch: "기술노트with 알렉", level: "보조", note: "API는 주문서, MCP는 메뉴판" }
     ],
     '4-5': [
       { id: 'uHZfh8t6pJg', title: '[Anthropic] AI 에이전트가 협업하는 5가지 방법: 언제 어떤 패턴이 유용한가', ch: '반월동 호랭이', level: '대표', note: '협업 패턴 5가지 (AI로 만든 영상이라 일부 오류가 있을 수 있음)' },
-      { id: '1n_Kui6B43Y', title: 'AI 에이전트의 원리와 단일, 멀티 에이전트', ch: '모두의AI', start: 272, end: 1662, level: '심화' }
+      { id: '1n_Kui6B43Y', title: 'AI 에이전트의 원리와 단일, 멀티 에이전트', ch: '모두의AI', start: 272, end: 1662, level: '심화' },
+      { id: "wKzayyHKOy4", title: "사람은 나 혼자, AI 직원 16명과 게임 같은 가상 사무실 — Claude Code로 만든 판타지 오피스 | 제리랩", ch: "제리랩", level: "보조", note: "AI 직원 16명을 돌려 본 비용과 사고" }
     ],
     '4-6': [
       { id: '1HPSTeOVkLo', title: '20분만에 끝내는 make 초보자 완벽가이드 | 반복업무 해결하는 AI 자동화 도구', ch: '그린코끼리 AI', start: 40, level: '대표', note: '설문 → 시트 → 메일로 이어지는 첫 자동화' },
@@ -153,7 +161,8 @@
     ],
     '4-8': [
       { id: 'x6PAVM2nkio', title: 'AI 에이전트의 정체 | 챗봇과 뭐가 다를까?', ch: '키핑 스튜디오', start: 643, end: 816, level: '대표', note: '오류가 쌓이는 이유와 사람이 확인해야 하는 이유' },
-      { id: 'ud4L4lCAGSg', title: '15.Human-in-the-Loop Agents 완벽 가이드', ch: 'Codedeck', level: '심화' }
+      { id: 'ud4L4lCAGSg', title: '15.Human-in-the-Loop Agents 완벽 가이드', ch: 'Codedeck', level: '심화' },
+      { id: "kCQ68CTXQhI", title: "사람은 나 혼자, AI 직원 16명의 가상 사무실은 이렇게 만들었습니다 — Claude Code 제작 과정", ch: "제리랩", level: "보조", note: "불필요한 승인을 줄인 실제 기록" }
     ],
 
     '5-1': [
@@ -195,7 +204,8 @@
 
     '6-1': [
       { id: 'TImjZnT87ys', title: '바이브코딩 딱 15분만에 전부 알려드립니다 l 개념, 툴, 사용법', ch: '이동훈의 루트AI', start: 21, end: 733, level: '대표', note: '개념, 도구, 성공률을 높이는 원칙' },
-      { id: 'HNtS6WGGhNU', title: '바이브코딩 이 지도 한장으로 속시원하게 끝내드립니다', ch: '혼잡스', level: '보조' }
+      { id: 'HNtS6WGGhNU', title: '바이브코딩 이 지도 한장으로 속시원하게 끝내드립니다', ch: '혼잡스', level: '보조' },
+      { id: "tOzYeGSazac", title: "AI 시대, 공부해야 할까? | 30년간 IT업계에서 버텨온 고인물의 솔직한 마음 | 이음오피스 슬롯바운스 보고 느낀 점", ch: "기술노트with 알렉", level: "보조", note: "무엇을 공부할지에 대한 경력자 의견" }
     ],
     '6-2': [
       { id: 'J9M6ChknPyc', title: "AI한테 코딩 시켰더니 괴물 코드가 나오는 이유? 커서·클로드 코드 시대의 '진짜 PRD' 작성법", ch: 'AI Agent 교육', start: 41, end: 355, level: '대표', note: '조건 쪼개기, 하지 않을 일 정하기, 검증 계획' },
@@ -217,7 +227,8 @@
     '6-6': [
       { id: 'rd1C-LFz8fU', title: 'GitHub Pages로 웹사이트 무료 호스팅하기', ch: '달레의 코드', start: 50, end: 557, level: '대표', note: 'GitHub Pages 켜기부터 주소 확인까지' },
       { id: '9hOLxgW3P10', title: 'AI로 만든 홈페이지 무료로 인터넷에 올리는 방법｜GitHub + Vercel 무료호스팅', ch: '마케터의 시선', start: 58, end: 488, level: '보조' },
-      { id: 'XPfUXMsZ-vs', title: 'Vercel로 AI 앱 배포, 이렇게 쉬울 줄이야?! | 바이브코딩 9편', ch: 'GPT PARK의 AI팩트', start: 599, end: 753, level: '보조' }
+      { id: 'XPfUXMsZ-vs', title: 'Vercel로 AI 앱 배포, 이렇게 쉬울 줄이야?! | 바이브코딩 9편', ch: 'GPT PARK의 AI팩트', start: 599, end: 753, level: '보조' },
+      { id: "lJ8MyHQGcBw", title: "누구나 쉽게 서비스 배포 | 바이브코딩 시 필요한 IT 기술", ch: "기술노트with 알렉", level: "보조", note: "폴더 끌어 놓기 배포와 도메인" }
     ],
     '6-7': [
       { id: '77ZT6H1Kpa8', title: '코딩이 이렇게 쉬웠나? 바이브 코딩 왕기초로 작은 웹 도구 만들어 배포까지', ch: 'YouTube', start: 950, end: 1447, level: '대표', note: '작은 웹 도구를 직접 만들어 배포까지 완성하는 흐름' }
@@ -239,7 +250,8 @@
     '7-3': [
       { id: '0gVEfw-AgAg', title: 'RAG와 오픈소스로 구축하는 사내 전용 로컬 AI (AnythingLLM)', ch: 'YouTube', start: 118, end: 376, level: '대표', note: 'RAG·문서 자르기·도구 고르기 (영상 속 "100% 안전" 표현은 걸러 듣기)' },
       { id: 'Z9QGElmoa7g', title: '사내 문서 검색 AI 외부 API 0개로 구축', ch: '젊은오빠 | AI 치트키', start: 630, end: 740, level: '보조' },
-      { id: 'UTyY3bnyw8A', title: 'LLM RAG 성능의 90%는 여기서 결정됩니다: 정교한 데이터 청킹(Chunking) 전략', ch: '달핀챗 TV', level: '심화' }
+      { id: 'UTyY3bnyw8A', title: 'LLM RAG 성능의 90%는 여기서 결정됩니다: 정교한 데이터 청킹(Chunking) 전략', ch: '달핀챗 TV', level: '심화' },
+      { id: "5gMY3bIvRgo", title: "탐색기 검색 속도 * 100배 빠른 미친 검색 속도의 탐색기! 로컬 LLM과 RAG까지 | 에브리씽 보다 좋음 ㅋㅋㅋ", ch: "기술노트with 알렉", level: "보조", note: "로컬 색인과 RAG 예 (제작자 프로그램 소개)" }
     ],
     '7-4': [
       { id: 'gryyG_ys4bU', title: '두 문서를 비교하여 변경된 내용 쉽게 찾는 방법 - 워드·엑셀 비교', ch: 'YouTube', level: '대표', note: '워드와 엑셀의 변경 전후 비교 · 쉬운 연습용' },
@@ -263,6 +275,96 @@
     '7-8': [
       { id: 'wP48xJLWuB0', title: 'AI 열심히 써도 달라지는 게 없다면, 이 3단계를 모르는 겁니다 (2026 AI 활용 개념 잡기)', ch: '일잘러 장피엠', start: 22, end: 571, level: '대표', note: '증강 → 자동화 → 조직화 3단계 로드맵' },
       { id: 'hLFnGFYJ3vs', title: '프롬프트 엔지니어링은 끝났습니다. 이제 AI는 "이렇게" 써야합니다.', ch: '커리어해커 알렉스', level: '보조' }
+    ],
+
+    // 8~10장 (2026-12-29 추가, 메모는 직접 본 뒤 작성)
+    '8-1': [
+      { id: "bieRrMRc-bg", title: "함수 클래스 모듈 패키지 API OpenAPI | 바이브코딩 하시는 분들 끝까지 들어보세요.", ch: "기술노트with 알렉", level: "대표", note: "함수부터 패키지까지 묶이는 순서" },
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 4110, end: 4737, level: "심화", note: "프로그래밍 기본 구간" }
+    ],
+    '8-2': [
+      { id: "IJMOjJ3I0FY", title: "리액트 vs 리액트 네이티브 | 노드JS vs 스프링부트 프레임워크가 도대체 모야? 라는 생각이 드신다면 바로 보세요! | 바이브코딩 할 때 알아야 하는 필수 IT 지식 기술노트", ch: "기술노트with 알렉", level: "대표", note: "전체 지도로 보기 좋음. 아이폰 앱 언어와 React 분류는 본문의 바로잡기 참고" },
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 3556, end: 4110, level: "심화", note: "프론트엔드 언어 구간" }
+    ],
+    '8-3': [
+      { id: "MDgb7LR8HVk", title: "바이브코딩 시작할 때 꼭 들어야 하는 웹 vs 웹앱 vs 하이브리드앱 vs 네이티브앱 | 처음 잘 못 선택 두고두고 후회합니다..", ch: "기술노트with 알렉", level: "대표", note: "종류별 장단점. Flutter와 React Native 분류는 본문 기준으로 보기" },
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 1061, end: 1759, level: "심화", note: "서비스 유형 구간" }
+    ],
+    '8-4': [
+      { id: "cLKkpE6kdQA", title: "딱 이것만 기억하세요. 인터넷 vs 웹 차이, 웹서버, 네트워크, IP, Port | 구글사이트 소스보기 | 바이브코딩 시 꼭 알아야 하는 IT지식 기술노트", ch: "기술노트with 알렉", level: "대표", note: "인터넷과 웹의 차이, IP와 포트" },
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 6176, end: 7532, level: "심화", note: "네트워크 구간. SSH 기본 포트는 22번으로 기억하기" }
+    ],
+    '8-5': [
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 4737, end: 5685, level: "대표", note: "데이터베이스 구간: 테이블, 관계, CRUD" }
+    ],
+    '8-6': [
+      { id: "q0sihHc2eLA", title: "AI 브라우저 ego lite로 소셜 로그인 개발 | 콜백 callback 개념 | 바이브코딩하는 분들 꼭 끝까지 보세요~", ch: "기술노트with 알렉", level: "대표", note: "콜백 개념 중심으로 보기. AI 브라우저 홍보가 섞여 있어 계정과 키는 직접 다루기" },
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 8857, level: "심화", note: "보안 구간: 인증과 인가, JWT" }
+    ],
+    '8-7': [
+      { id: "2cuYpywrPZk", title: "서비스 만들 때 필수 클라우드 구성도 바로 이해할 수 있습니다. | 바이브코딩 하시는 분들 꼭 끝까지 보세요.", ch: "기술노트with 알렉", level: "대표", note: "AWS 구성도를 부품별로 설명" },
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 7532, end: 8857, level: "심화", note: "클라우드 구간" }
+    ],
+    '8-8': [
+      { id: "w7scifW4FpY", title: "서비스 설계 및 개발, 서버 배포, 출시 과정 전체를 20분 만에 보여드립니다. | 바이브코딩 하는 분 꼭 끝까지 들어보세요.", ch: "기술노트with 알렉", level: "대표", note: "기획부터 출시까지 한 번에 훑기" }
+    ],
+    '8-9': [
+      { id: "lJ8MyHQGcBw", title: "누구나 쉽게 서비스 배포 | 바이브코딩 시 필요한 IT 기술", ch: "기술노트with 알렉", level: "대표", note: "끌어 놓기 배포와 도메인 연결" }
+    ],
+    '8-10': [
+      { id: "Eisi3hnw3l8", title: "클로드 코드 개발부터 배포, 보안까지 이 영상 하나로 끝내줍니다. | AI 제대로 쓰려면 이 정도는 알아야 합니다.", ch: "기술노트with 알렉", start: 8857, level: "대표", note: "보안 구간. 해시와 암호화 구분은 본문 기준으로 보기" }
+    ],
+    '9-1': [
+      { id: "MMXW4rH6wrA", title: "2027년, 상위 1%만 아는 AI 작동 원리 | AI 핵심 용어 15가지 총정리", ch: "네이티", level: "대표", note: "추론, 컷오프, 캐시 등 핵심 용어 15개" },
+      { id: "N3st1ZrB_zc", title: "모르면 따라가기 힘든 Ai 용어정리 12개 딱 한장으로 끝! (바이브코딩 지도 2부)", ch: "혼잡스", level: "보조", note: "용어 12개를 한 장 지도로. 과장된 표현은 본문 참고" }
+    ],
+    '9-2': [
+      { id: "NjeG2Uu6ThA", title: "새로워진 클로드 프로젝트, 제대로 쓰면 정말 엄청납니다 [Claude Project]", ch: "Aiden의 친절한 AI", level: "대표", note: "새 클로드 프로젝트 둘러보기 (베타라 화면이 다를 수 있음)" },
+      { id: "EWBjw4iTMrM", title: "AI 직원 만들지 마세요. 올바른 AI 사용법 4가지", ch: "복리부자", level: "보조", note: "지침을 한 줄씩 쌓는 방법" }
+    ],
+    '9-3': [
+      { id: "1fi37Exy-LM", title: "구글 안티그래비티 2.0 총정리", ch: "Jay Choi | 인디해커 라이프", level: "대표", note: "Antigravity 2.0과 하네스 이야기" },
+      { id: "ikHsb95BhyQ", title: "구글 안티그래비티 12월 대개편, 폰·웹 배포 무료로 어디까지 되나?", ch: "이안의 AI 연구소", level: "보조", note: "12월 변경점. 배포 조건은 가입 전 직접 확인" }
+    ],
+    '9-4': [
+      { id: "_RYYWmEcwUw", title: "클로드 코드·코덱스 여러 개, 한 화면에서 돌리는 앱 3개 완벽 비교", ch: "AI학과 민둥이 | 요즘 AI 사용법", level: "대표", note: "관리 앱 세 가지 비교" },
+      { id: "IoRV8nEj-2A", title: "클로드, 코덱스, 안티그래비티 한 팀으로 굴리는 법 (토큰 3만 달러 쓰고 정착한 앱)", ch: "달비의 작업실 | AI 영상편집", level: "심화", note: "Orca 실제 사용. 승인 끄기와 전체 디스크 허용은 따라 하지 않기" }
+    ],
+    '9-5': [
+      { id: "EWBjw4iTMrM", title: "AI 직원 만들지 마세요. 올바른 AI 사용법 4가지", ch: "복리부자", level: "대표", note: "단순하게 시작하고 결과를 확인하는 법" },
+      { id: "kCQ68CTXQhI", title: "사람은 나 혼자, AI 직원 16명의 가상 사무실은 이렇게 만들었습니다 — Claude Code 제작 과정", ch: "제리랩", level: "보조", note: "승인 196건을 분석해 권한을 나눈 과정" },
+      { id: "wKzayyHKOy4", title: "사람은 나 혼자, AI 직원 16명과 게임 같은 가상 사무실 — Claude Code로 만든 판타지 오피스 | 제리랩", ch: "제리랩", level: "보조", note: "가상 사무실 운영과 실패 사례" }
+    ],
+    '9-6': [
+      { id: "QVXWn7_Uw2w", title: "AI하려면 PC 뭘 사야 하죠? 클라우드 vs 에이전트 vs 로컬LLM 총정리", ch: "소울시커 Soul Seeker", level: "대표", note: "용도별 PC 구성 (83분). 가격과 단종 전망은 촬영 시점 의견" }
+    ],
+    '9-7': [
+      { id: "tOzYeGSazac", title: "AI 시대, 공부해야 할까? | 30년간 IT업계에서 버텨온 고인물의 솔직한 마음 | 이음오피스 슬롯바운스 보고 느낀 점", ch: "기술노트with 알렉", level: "대표", note: "30년 경력자의 의견. 통계와 전망은 근거를 확인하지 못함" }
+    ],
+    '10-1': [
+      { id: "YOaOLuXYK_A", title: "내가 만든 소스도 오픈 해야 하는 경우 | 무조건 알아야 하는 오픈 소스 정책", ch: "기술노트with 알렉", level: "대표", note: "라이선스별 의무와 조건이 바뀐 사례" }
+    ],
+    '10-2': [
+      { id: "g2z7yuL_eao", title: "이번 주 GitHub 주목해야 할 저장소 7가지 — 주목할 신규 저장소, 꾸준히 인기 있는 저장소, 주의해야 할 저장소 구별 방법 | 제리랩", ch: "제리랩", start: 385, level: "대표", note: "주의할 저장소 구별법은 6분 25초부터" },
+      { id: "RuW2BAtTaa8", title: "2026년 12월 결산, 깃허브를 뒤집은 AI 오픈소스 TOP10 (1위 별 34만 개)", ch: "깃잔디", level: "보조", note: "2026년 오픈소스 결산. 별 수는 12월 4일 기준" }
+    ],
+    '10-3': [
+      { id: "9hXzTmxbkp4", title: "로컬 ComfyUI vs 힉스필드, 게임 그래픽을 두 방법으로 만들어 봤습니다 (2D 도트·3D 캐릭터) | 제리랩", ch: "제리랩", level: "대표", note: "ComfyUI와 Higgsfield를 직접 비교 (개인 사용 기록)" },
+      { id: "ZmugrBuT4Yc", title: "AI로 영상 제작, 이미지 만들기 쉽게 만들기", ch: "기술노트with 알렉", level: "보조", note: "Claude에 Higgsfield를 연결하는 과정. 홍보 성격 감안" }
+    ],
+    '10-4': [
+      { id: "E1SvCy-xDiY", title: "AI 도트 캐릭터 만들기, 스프라이트 시트까지 무료 도구 10개 — 클로드 코드 · 코덱스 (2026)", ch: "블루오울", level: "대표", note: "도트와 스프라이트 도구 10개" },
+      { id: "o4wdTQ1rHvY", title: "내가 클로드로 3D 캐릭터를 만드는 방법", ch: "개발자함", level: "보조", note: "말로 3D 캐릭터를 다듬는 과정" }
+    ],
+    '10-5': [
+      { id: "kyYqzfQasE0", title: "PPT, 웹사이트는 AI 중 최고입니다. | 젠스파크 AI Genspark 실전 활용 사례 3가지 포함", ch: "기술노트with 알렉", level: "대표", note: "젠스파크 사용 예. 광고라고 밝힌 영상" }
+    ],
+    '10-6': [
+      { id: "5gMY3bIvRgo", title: "탐색기 검색 속도 * 100배 빠른 미친 검색 속도의 탐색기! 로컬 LLM과 RAG까지 | 에브리씽 보다 좋음 ㅋㅋㅋ", ch: "기술노트with 알렉", level: "대표", note: "색인 검색과 로컬 AI. 제작자 본인 프로그램 소개" },
+      { id: "9fbzQ3pVwBA", title: "각종 파일 읽기 속도 30배 빠름 - 강력하게 돌아온 패스트 서치 2탄 (C드라이브 용량 정리, 핸드폰 파일 검색)", ch: "기술노트with 알렉", level: "보조", note: "C드라이브 정리 참고. APK 경고 무시는 따라 하지 않기" }
+    ],
+    '10-7': [
+      { id: "9kuXwgkKsVg", title: "스팀 게임 출시 댓글 질문 총정리", ch: "상상개발자", level: "대표", note: "스팀 출시 질문 모음. 법률·세무 검토를 받은 내용은 아님" }
     ]
   };
 

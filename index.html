@@ -753,13 +753,13 @@
       <div class="sb-head">
         <input id="sbSearch" type="search" class="sb-search" placeholder="단원 · 용어 검색 (예: MCP, RAG, 7-1)" oninput="onSearchInput(this.value)" />
         <div class="sb-tabs">
-          <button type="button" id="sbTabCur" class="active" onclick="setSbTab('curriculum')">목차 (57)</button>
+          <button type="button" id="sbTabCur" class="active" onclick="setSbTab('curriculum')">목차 (81)</button>
           <button type="button" id="sbTabGloss" onclick="setSbTab('glossary')">용어 사전</button>
         </div>
         <div class="sb-progress">
           <div style="display:flex;justify-content:space-between;">
             <span>학습 완료율</span>
-            <strong id="sbProgText" style="color:var(--green);">0 / 57 (0%)</strong>
+            <strong id="sbProgText" style="color:var(--green);">0 / 81 (0%)</strong>
           </div>
           <div class="sb-prog-track"><div id="sbProgFill" class="sb-prog-fill" style="width:0%;"></div></div>
         </div>
@@ -885,7 +885,7 @@
       }
 
       // =======================================================================
-      // 2. CURRICULUM (7 CHAPTERS · 57 UNITS)
+      // 2. CURRICULUM (10 CHAPTERS · 81 UNITS)
       // =======================================================================
       var CURRICULUM = [
         {
@@ -986,6 +986,48 @@
             { id: '7-7', title: '사내 파일럿 도입과 ROI 측정', mode: '화면 체험' },
             { id: '7-8', title: '나만의 AI 업무 시스템 로드맵 (run_all.py)', mode: '졸업 과제' }
           ]
+        },
+        {
+          ch: 8, title: "서비스를 설계하고 출시하기",
+          desc: "함수·프레임워크·앱 종류부터 네트워크, 데이터 설계, 소셜 로그인, 클라우드 구성도, 배포, 보안 점검까지",
+          lessons: [
+            { id: '8-1', title: "함수·클래스·모듈·패키지 구분하기", mode: '개념·체험' },
+            { id: '8-2', title: "라이브러리와 프레임워크 고르기", mode: '개념·체험' },
+            { id: '8-3', title: "웹·PWA·하이브리드·네이티브 앱 고르기", mode: '개념·체험' },
+            { id: '8-4', title: "IP·포트·방화벽·CDN", mode: '개념·체험' },
+            { id: '8-5', title: "테이블 설계와 ERD·CRUD", mode: '개념·체험' },
+            { id: '8-6', title: "소셜 로그인과 콜백·JWT", mode: '개념·체험' },
+            { id: '8-7', title: "클라우드 구성도 읽기", mode: '개념·체험' },
+            { id: '8-8', title: "기획부터 운영까지 전 과정", mode: '개념·체험' },
+            { id: '8-9', title: "도메인 연결과 정적 배포", mode: '개념·체험' },
+            { id: '8-10', title: "출시 전 보안 점검", mode: '개념·체험' }
+          ]
+        },
+        {
+          ch: 9, title: "AI에게 일을 제대로 맡기는 법",
+          desc: "추론과 캐시, 지침과 메모리, 하네스, 에이전트 관리 앱, 권한 설계, AI용 PC, 공부 방법",
+          lessons: [
+            { id: '9-1', title: "추론 모델·지식 컷오프·캐시와 요금", mode: '개념·체험' },
+            { id: '9-2', title: "지침 파일·메모리·프로젝트", mode: '개념·체험' },
+            { id: '9-3', title: "하네스와 Antigravity", mode: '개념·체험' },
+            { id: '9-4', title: "여러 에이전트 관리하기 (Orca·Paseo·T3 Code)", mode: '개념·체험' },
+            { id: '9-5', title: "권한·결재·검증 설계", mode: '개념·체험' },
+            { id: '9-6', title: "용도별 AI PC 고르기", mode: '개념·체험' },
+            { id: '9-7', title: "AI 시대에 무엇을 공부할까", mode: '개념·체험' }
+          ]
+        },
+        {
+          ch: 10, title: "오픈소스 활용과 AI 창작",
+          desc: "라이선스, 안전한 저장소 고르기, 이미지·영상·게임 그래픽, 발표자료, 파일 검색, 게임 출시 서류",
+          lessons: [
+            { id: '10-1', title: "오픈소스 라이선스 읽기", mode: '개념·체험' },
+            { id: '10-2', title: "믿을 만한 GitHub 저장소 고르기", mode: '개념·체험' },
+            { id: '10-3', title: "AI 이미지·영상: 로컬과 클라우드", mode: '개념·체험' },
+            { id: '10-4', title: "도트·3D 게임 그래픽 만들기", mode: '개념·체험' },
+            { id: '10-5', title: "AI 발표자료와 웹페이지", mode: '개념·체험' },
+            { id: '10-6', title: "내 PC 파일 검색과 정리", mode: '개념·체험' },
+            { id: '10-7', title: "게임 출시 전 서류 확인", mode: '개념·체험' }
+          ]
         }
       ];
 
@@ -1058,7 +1100,49 @@
         'GitHub': { short: '내 PC의 Git 기록을 온라인에 백업·협업(PR)·무료 정적 배포(Pages)하는 플랫폼', desc: 'Public 무료 저장소는 현재 코드와 과거 커밋까지 전 세계에 공개되며, Private도 외부 클라우드이므로 1급 사내 기밀은 올리지 마세요.', analogy: '내 PC 세이브 기록을 올려 두고 공유·검수하는 온라인 코드 도서관입니다.', use: 'PR 협업·무료 웹 배포(5-5, 6-6)', rel: ['Git', '클라우드', '브랜치'] },
         '환경변수': { short: 'API 키·비밀번호·보안 설정을 코드 밖(.env · OS)에 분리 보관하는 설정값', desc: '코드에 비밀 키를 직접 적지 않고 .env 금고에서 os.getenv()로 읽어 들이며, .gitignore로 업로드 차단과 API 월 예산 상한(Hard Cap)을 함께 겁니다.', analogy: '레시피에 열쇠 번호를 적지 않고 "금고 1번 칸 열쇠 사용"이라고만 적어 두는 방식입니다.', use: 'API 키 보호·OLLAMA_NO_CLOUD(5-7)', rel: ['API 키', 'Git', '로컬'] },
         '도커': { short: '복잡한 서버 앱(Open WebUI · n8n · Qdrant)을 격리된 컨테이너 상자로 1줄 실행하는 기술', desc: '이미지(설계도)·컨테이너(실행 상자)·볼륨(-v 영구 저장)으로 구성됩니다. Docker Desktop 소기업 무료 조건(250명 미만 동시에 연매출 $1,000만 미만)을 확인하세요.', analogy: '어느 배나 트럭에도 그대로 실어 똑같이 옮기는 표준 해상 컨테이너입니다.', use: '사내 AI 포털·로컬 n8n(5-8, 3-8)', rel: ['로컬', '서버', '가상환경'] },
-        '세컨드 브레인': { short: '메모·회의 기록·과거 의사결정 맥락을 체계적으로 쌓아 AI가 검색하게 만드는 개인 지식 창고', desc: 'Obsidian 같은 마크다운 노트 폴더와 로컬 RAG(7-3)를 연결해 과거에 정리한 자료와 판단 근거를 새 기획 때 즉시 꺼내 쓰는 활용 패턴입니다.', analogy: '내 머릿속 기억을 대신 정리해 두고 필요할 때 바로 찾아 주는 제2의 서재입니다.', use: '주말 자동화 프로젝트(7-8, 7-3)', rel: ['RAG', '임베딩', 'SKILL.md'] }
+        '세컨드 브레인': { short: '메모·회의 기록·과거 의사결정 맥락을 체계적으로 쌓아 AI가 검색하게 만드는 개인 지식 창고', desc: 'Obsidian 같은 마크다운 노트 폴더와 로컬 RAG(7-3)를 연결해 과거에 정리한 자료와 판단 근거를 새 기획 때 즉시 꺼내 쓰는 활용 패턴입니다.', analogy: '내 머릿속 기억을 대신 정리해 두고 필요할 때 바로 찾아 주는 제2의 서재입니다.', use: '주말 자동화 프로젝트(7-8, 7-3)', rel: ['RAG', '임베딩', 'SKILL.md'] },
+        '함수': { short: "입력을 받아 정해진 일 하나를 하고 결과를 돌려주는 코드 묶음", desc: "같은 일을 여러 번 적지 않도록 이름을 붙여 둔 코드입니다. 고칠 곳이 한 군데로 모입니다.", analogy: "재료를 넣고 누르면 주스가 나오는 믹서기 버튼입니다.", use: "코드 고치기 지시(8-1), 도구 호출(4-2)", rel: ["코드", "클래스", "라이브러리"] },
+        '클래스': { short: "관련 있는 값과 함수를 한 덩어리로 묶은 설계도", desc: "이 틀로 만든 실물을 객체(인스턴스)라고 부릅니다. 작은 자동화는 클래스 없이도 충분합니다.", analogy: "붕어빵 틀이 클래스, 구워 낸 붕어빵이 객체입니다.", use: "코드 구조 읽기(8-1)", rel: ["함수", "코드"] },
+        '라이브러리': { short: "내 코드가 필요할 때 불러 쓰는 남이 만든 코드 모음", desc: "pandas, React가 대표적입니다. 전체 흐름은 내 코드가 쥐고 있습니다.", analogy: "필요할 때 꺼내 쓰는 공구함입니다.", use: "도구 고르기(8-2), 패키지 설치(5-6)", rel: ["프레임워크", "함수", "라이선스"] },
+        '프레임워크': { short: "정해진 뼈대 안에 내 코드를 채워 넣는 개발 틀", desc: "Next.js, FastAPI, Spring Boot 등이 있습니다. 틀이 흐름을 쥐고 내 코드를 불러 줍니다.", analogy: "뼈대가 서 있는 조립식 주택입니다.", use: "도구 고르기(8-2)", rel: ["라이브러리", "프론트엔드", "백엔드"] },
+        'PWA': { short: "홈 화면에 설치해 앱처럼 쓰는 웹", desc: "웹에 설정 파일과 서비스 워커를 더해 설치와 일부 오프라인 사용을 지원합니다. 기능은 브라우저와 기종마다 다릅니다.", analogy: "매장 바로가기 카드를 지갑에 넣어 두는 것입니다.", use: "앱 종류 고르기(8-3)", rel: ["네이티브 앱", "하이브리드 앱", "프론트엔드"] },
+        '네이티브 앱': { short: "안드로이드나 아이폰 한 기종에 맞춰 만든 앱", desc: "안드로이드는 Kotlin, 아이폰은 Swift를 주로 씁니다. 속도와 기능이 가장 좋지만 기종마다 따로 만듭니다.", analogy: "손님 집 구조에 맞춰 지은 전용 주방입니다.", use: "앱 종류 고르기(8-3)", rel: ["크로스플랫폼 앱", "PWA"] },
+        '하이브리드 앱': { short: "앱 껍데기 안에 웹 화면을 띄우는 앱", desc: "Capacitor 같은 도구로 이미 만든 웹을 앱으로 감쌉니다. Flutter나 React Native와는 방식이 다릅니다.", analogy: "매장을 그대로 옮겨 실은 푸드트럭입니다.", use: "앱 종류 고르기(8-3)", rel: ["PWA", "크로스플랫폼 앱"] },
+        '크로스플랫폼 앱': { short: "한 코드로 여러 기종의 앱 화면을 만드는 방식", desc: "Flutter와 React Native가 대표입니다. 웹 화면을 띄우는 하이브리드와 달리 앱 화면을 직접 그리거나 기종의 부품을 씁니다.", analogy: "설계도 한 장으로 두 도시에 짓는 집입니다.", use: "앱 종류 고르기(8-2, 8-3)", rel: ["네이티브 앱", "하이브리드 앱", "프레임워크"] },
+        '포트': { short: "한 컴퓨터 안에서 프로그램을 구분하는 번호", desc: "443은 HTTPS, 22는 SSH, 3306은 MySQL처럼 널리 쓰는 번호가 있습니다.", analogy: "건물 주소가 IP라면 포트는 호실 번호입니다.", use: "접속 문제 찾기(8-4), 도커(5-8)", rel: ["IP 주소", "방화벽", "서버"] },
+        '방화벽': { short: "허용한 통신만 통과시키는 문지기", desc: "출발지, 목적지, 포트를 보고 막거나 통과시킵니다. 필요한 것만 여는 허용 목록 방식이 안전합니다.", analogy: "명단에 있는 사람만 들여보내는 경비실입니다.", use: "네트워크(8-4), 보안 점검(8-10)", rel: ["포트", "IP 주소", "VPC"] },
+        'CDN': { short: "파일 사본을 여러 지역에 두고 가까운 곳에서 보내는 전송망", desc: "이미지와 정적 파일을 빠르게 보내고 원본 서버의 부담을 줄입니다. 고친 파일이 늦게 바뀌면 캐시를 의심합니다.", analogy: "동네마다 둔 물품 보관소입니다.", use: "네트워크(8-4), 배포(8-9)", rel: ["서버", "DNS", "클라우드"] },
+        '로드밸런서': { short: "들어온 요청을 여러 서버에 나눠 보내는 장치", desc: "한 대가 고장 나도 나머지로 보내 서비스를 잇습니다. 서버가 두 대 이상일 때 의미가 있습니다.", analogy: "빈 창구로 손님을 안내하는 은행 직원입니다.", use: "네트워크(8-4), 클라우드 구성도(8-7)", rel: ["서버", "VPC", "CDN"] },
+        'ERD': { short: "데이터 표와 표 사이의 관계를 그린 그림", desc: "고객 한 명이 주문을 여러 번 한다는 식의 관계를 선으로 잇습니다. 코드를 쓰기 전에 그립니다.", analogy: "가족 관계도처럼 누가 누구와 이어지는지 보여 줍니다.", use: "표 설계(8-5), 서비스 설계(8-8)", rel: ["기본키와 외래키", "CRUD"] },
+        'CRUD': { short: "만들기·읽기·고치기·지우기, 데이터의 네 가지 기본 동작", desc: "Create, Read, Update, Delete의 앞 글자입니다. 대부분의 업무 화면이 이 조합으로 되어 있습니다.", analogy: "주소록에 추가하고, 찾아보고, 고치고, 지우는 일입니다.", use: "표 설계(8-5)", rel: ["ERD", "API"] },
+        '기본키와 외래키': { short: "한 줄을 콕 집는 번호와, 다른 표의 그 번호를 가리키는 칸", desc: "기본키는 겹치지 않아야 하고, 외래키는 존재하는 번호만 가리키도록 막을 수 있습니다.", analogy: "주민번호 같은 고유 번호와, 서류에 적은 담당자 사번입니다.", use: "표 설계(8-5)", rel: ["ERD", "CRUD"] },
+        '인증과 인가': { short: "누구인지 확인하는 것과 무엇을 해도 되는지 정하는 것", desc: "로그인은 인증, 관리자만 삭제할 수 있게 막는 것은 인가입니다. 인가는 반드시 서버에서 확인합니다.", analogy: "사원증 확인이 인증, 서버실 출입 권한이 인가입니다.", use: "소셜 로그인(8-6), 보안 점검(8-10)", rel: ["OAuth", "JWT", "IAM"] },
+        '리다이렉트 URI': { short: "로그인을 마친 사용자를 돌려보내는 등록된 내 주소", desc: "콜백 주소라고도 합니다. 등록한 값과 프로토콜, 경로, 끝의 슬래시까지 같아야 합니다.", analogy: "신분 확인 뒤 돌아오라고 미리 적어 둔 창구 번호입니다.", use: "소셜 로그인(8-6)", rel: ["OAuth", "인증과 인가"] },
+        'JWT': { short: "서명을 붙여 고치지 못하게 만든 로그인 증표", desc: "헤더, 내용, 서명 세 부분입니다. 보통 내용은 암호화되지 않아 누구나 읽을 수 있으므로 비밀을 넣지 않습니다.", analogy: "봉인 도장이 찍힌 투명 봉투입니다. 읽히지만 고치면 티가 납니다.", use: "소셜 로그인(8-6)", rel: ["인증과 인가", "OAuth"] },
+        'IAM': { short: "클라우드에서 누가 무엇을 할 수 있는지 정하는 권한 관리", desc: "사람과 프로그램마다 필요한 권한만 줍니다. 최고 관리자 계정은 평소에 쓰지 않습니다.", analogy: "부서와 직급에 따라 열리는 문이 다른 출입 카드입니다.", use: "클라우드 구성도(8-7)", rel: ["인증과 인가", "VPC", "클라우드"] },
+        'VPC': { short: "클라우드 안에 만든 내 전용 네트워크 구역", desc: "데이터베이스를 안쪽에 숨기고 웹 서버만 밖과 만나게 나눌 수 있습니다.", analogy: "큰 빌딩에서 우리 회사만 쓰는 층입니다.", use: "클라우드 구성도(8-7)", rel: ["클라우드", "방화벽", "IAM"] },
+        'MVP': { short: "핵심 불편 하나만 해결하는 가장 작은 첫 버전", desc: "빨리 써 보게 하고 실제 반응으로 다음을 정하기 위한 버전입니다.", analogy: "정식 메뉴판을 만들기 전에 한 가지 요리로 여는 시식회입니다.", use: "프로토타입(6-7), 서비스 전 과정(8-8)", rel: ["스테이징"] },
+        '스테이징': { short: "운영과 비슷하게 꾸민 출시 전 시험 공간", desc: "실제 사용자와 자료에 영향을 주지 않고 마지막 확인을 합니다.", analogy: "공연 전날 무대에서 하는 총연습입니다.", use: "서비스 전 과정(8-8)", rel: ["MVP", "브랜치"] },
+        '도메인': { short: "숫자 주소 대신 쓰는 사람이 읽기 쉬운 웹 주소", desc: "보통 연 단위로 빌립니다. DNS 기록으로 실제 호스팅과 잇습니다.", analogy: "가게 간판입니다. 가게를 옮겨도 간판은 가져갈 수 있습니다.", use: "배포(8-9), DNS(1-2)", rel: ["DNS", "HTTP/HTTPS", "CDN"] },
+        'OWASP Top 10': { short: "웹에서 특히 위험한 보안 문제를 모은 국제 목록", desc: "비영리 단체 OWASP가 몇 년마다 고칩니다. 2025년판 1위는 접근 권한 문제입니다.", analogy: "건물 안전 점검에서 가장 자주 걸리는 열 가지 항목입니다.", use: "보안 점검(8-10)", rel: ["SQL 인젝션", "XSS", "인증과 인가"] },
+        'SQL 인젝션': { short: "입력칸에 넣은 글이 데이터베이스 명령으로 실행되는 공격", desc: "글자를 이어 붙여 SQL을 만들 때 생깁니다. 값을 따로 넘기는 파라미터 방식으로 막습니다.", analogy: "신청서 이름 칸에 \"금고를 열 것\"이라고 적었더니 직원이 그대로 따르는 상황입니다.", use: "보안 점검(8-10)", rel: ["XSS", "OWASP Top 10"] },
+        'XSS': { short: "남의 화면에서 공격자의 스크립트가 실행되는 문제", desc: "사용자가 쓴 글을 그대로 HTML로 보여 줄 때 생깁니다. 글자로만 표시하면 막을 수 있습니다.", analogy: "게시판에 붙인 종이가 읽는 사람의 손을 움직이는 셈입니다.", use: "보안 점검(8-10)", rel: ["SQL 인젝션", "OWASP Top 10", "JavaScript"] },
+        '추론 모델': { short: "답하기 전에 풀이 과정을 길게 만들어 보는 AI 모델", desc: "여러 단계를 따져야 하는 일에 강합니다. 생각에 쓴 토큰만큼 시간과 요금이 늡니다.", analogy: "연습장에 풀이를 써 본 뒤 답을 적는 학생입니다.", use: "요금과 모델 고르기(9-1), LLM 원리(2-2)", rel: ["LLM", "토큰", "프롬프트 캐싱"] },
+        '지식 컷오프': { short: "모델이 학습한 자료가 끝나는 날짜", desc: "그 뒤의 소식은 검색이나 자료를 주지 않으면 모릅니다. 모르면서 아는 듯 답할 수 있습니다.", analogy: "그날까지의 신문만 읽고 여행을 떠난 사람입니다.", use: "모델 고르기(9-1)", rel: ["환각", "RAG", "LLM"] },
+        '프롬프트 캐싱': { short: "똑같은 앞부분을 다시 계산하지 않고 재사용하는 기능", desc: "긴 지침이나 문서를 앞에 고정하면 비용과 대기 시간이 줄어듭니다. 앞부분이 바뀌거나 모델을 바꾸면 새로 계산합니다.", analogy: "펼쳐 둔 참고서를 덮지 않고 이어서 보는 것입니다.", use: "요금 줄이기(9-1)", rel: ["토큰", "컨텍스트"] },
+        'RLHF': { short: "사람이 고른 더 나은 답을 바탕으로 모델을 다듬는 학습", desc: "말투와 안전성을 맞추는 데 쓰입니다. 사람 비위를 맞추는 답이 늘 수도 있습니다.", analogy: "손님 평가를 보고 응대를 고치는 직원 교육입니다.", use: "LLM 원리(2-2, 9-1)", rel: ["LLM", "파인튜닝"] },
+        '지침 파일': { short: "AI가 작업할 때마다 읽는 규칙 문서", desc: "Claude Code의 CLAUDE.md, 여러 도구가 읽는 AGENTS.md가 있습니다. 짧고 확인 가능한 문장으로 적습니다.", analogy: "신입에게 주는 한 장짜리 근무 수칙입니다.", use: "AI에게 규칙 주기(9-2)", rel: ["프롬프트", "스킬", "하네스"] },
+        '하네스': { short: "모델에 도구·지침·권한·확인 절차를 붙인 작업 틀", desc: "같은 모델도 하네스에 따라 결과가 달라집니다. Claude Code, Codex, Antigravity가 저마다의 하네스입니다.", analogy: "힘센 말에게 채우는 안장과 고삐, 마차입니다.", use: "에이전트 도구 비교(9-3)", rel: ["에이전트", "지침 파일", "훅(Hooks)"] },
+        '멀티 에이전트': { short: "여러 에이전트가 일을 나눠 맡는 구성", desc: "독립된 조사나 대량 처리에 알맞습니다. 동시에 도는 만큼 비용과 확인할 양이 늘어납니다.", analogy: "한 명에게 맡길 일을 팀에 나눠 주는 것입니다.", use: "권한 설계(9-5), 병렬 작업(4-5)", rel: ["서브에이전트", "오케스트레이션", "에이전트"] },
+        '라이선스': { short: "남의 코드나 작품을 어떤 조건으로 써도 되는지 적은 허락서", desc: "MIT, Apache 2.0, GPL이 대표적입니다. 아무 표시가 없으면 허락받지 않은 것으로 봅니다.", analogy: "요리법에 붙은 \"이름만 적어 주세요\" 같은 조건입니다.", use: "오픈소스 쓰기(10-1), 모델 고르기(3-3)", rel: ["카피레프트", "오픈웨이트", "GitHub"] },
+        '카피레프트': { short: "고쳐서 나눠 줄 때 같은 조건으로 소스를 공개하게 하는 방식", desc: "GPL과 AGPL이 대표적입니다. 의무가 생기는 시점과 범위는 사용 방식에 따라 다릅니다.", analogy: "받은 요리법을 고쳐 나눠 줄 때 고친 요리법도 함께 나누라는 약속입니다.", use: "오픈소스 쓰기(10-1)", rel: ["라이선스"] },
+        '공급망 공격': { short: "내가 믿고 쓰는 부품이나 설치 경로에 악성코드를 넣는 공격", desc: "패키지, 저장소, 업데이트가 통로가 됩니다. 출처 확인과 격리 시험으로 줄입니다.", analogy: "식당이 아니라 식당에 오는 식재료에 문제를 일으키는 것입니다.", use: "저장소 고르기(10-2), 보안 점검(8-10)", rel: ["GitHub", "라이브러리"] },
+        '확산 모델': { short: "잡음에서 조금씩 그림을 찾아내는 이미지 생성 방식", desc: "시드라는 시작 번호와 설명 글에 따라 결과가 달라집니다.", analogy: "뿌연 유리를 조금씩 닦아 풍경이 드러나는 과정입니다.", use: "이미지 만들기(10-3)", rel: ["ComfyUI", "프롬프트", "VRAM"] },
+        'ComfyUI': { short: "블록을 선으로 이어 이미지와 영상을 만드는 오픈소스 도구", desc: "내 PC에서 실행할 수 있습니다. 추가 노드는 코드가 실행되므로 출처를 확인합니다.", analogy: "원하는 순서로 기계를 이어 붙이는 작은 공장입니다.", use: "이미지 만들기(10-3)", rel: ["확산 모델", "VRAM", "라이선스"] },
+        '스프라이트 시트': { short: "동작의 장면들을 한 장에 모은 게임 그림", desc: "게임이 한 칸씩 빠르게 바꿔 보여 주어 움직임을 만듭니다.", analogy: "넘기는 만화를 한 장에 펼쳐 놓은 것입니다.", use: "게임 그래픽(10-4)", rel: ["리토폴로지"] },
+        '리토폴로지': { short: "3D 모델의 면을 움직이기 좋게 다시 정리하는 작업", desc: "AI가 만든 모델은 면이 많고 불규칙해 관절이 어색하게 접히기 쉽습니다.", analogy: "천 조각을 관절에 맞춰 다시 재단하는 일입니다.", use: "게임 그래픽(10-4)", rel: ["스프라이트 시트"] },
+        '색인': { short: "빨리 찾기 위해 미리 만들어 둔 목록", desc: "파일 이름이나 본문 단어를 정리해 두고 검색할 때는 이 목록만 봅니다.", analogy: "책 뒤의 찾아보기입니다.", use: "파일 검색(10-6), 문서 RAG(7-3)", rel: ["RAG", "임베딩"] },
+        '등급분류': { short: "게임을 이용할 수 있는 연령을 심사해 정하는 제도", desc: "국내에 유통하려면 원칙적으로 필요합니다. 비영리 단순 공개 등 예외는 게임물관리위원회에 확인합니다.", analogy: "영화 포스터에 붙는 관람 등급입니다.", use: "게임 출시(10-7)", rel: ["라이선스"] }
       };
 
       // =======================================================================
@@ -1082,7 +1166,31 @@
         '4-8': { q: '외부 메일 발송 승인 관문(HITL)에서 담당자가 휴가 중이라 승인 시간이 초과되었을 때 올바른 기본 동작은?', opts: ['업무가 밀리지 않게 자동으로 메일을 발송한다', '절대 자동 실행하지 않고 보류(Hold) 상태를 유지한다', '임시보관함 원본을 자동 삭제한다'], ans: 1, exp: '비가역·외부 노출 작업은 타임아웃 시 반드시 보류(Fail-Safe)로 설계해야 대형 사고를 막습니다.' },
         '5-3': { q: 'VS Code PowerShell에서 .venv 활성화 시 "스크립트를 실행할 수 없으므로..." 빨간 오류가 날 때 해결법은?', opts: ['가상환경을 포기하고 전역 PC에 모든 패키지를 깐다', 'Set-ExecutionPolicy -Scope CurrentUser RemoteSigned 1회 실행 또는 cmd 터미널(activate.bat)을 사용한다', '.venv 폴더를 통째로 GitHub에 올린다'], ans: 1, exp: 'RemoteSigned 허용 또는 Command Prompt(cmd)의 activate.bat을 쓰면 안전하게 가상환경을 켤 수 있습니다.' },
         '6-6': { q: '개인 학습 웹앱을 GitHub Pages 무료 배포로 올리기 전 체크할 사항으로 틀린 것은?', opts: ['최상위 파일명이 소문자 index.html인지 확인한다', 'JS 수정 시 캐시 혼용을 막기 위해 ?v=날짜 버전을 갱신한다', 'robots noindex 메타 태그를 넣으면 보안 잠금이 되므로 사내 기밀을 올려도 안전하다'], ans: 2, exp: 'noindex는 검색 엔진 수집만 줄일 뿐 보안 잠금이 아닙니다. 주소와 공개 저장소를 알면 누구나 열람할 수 있습니다.' },
-        '7-1': { q: '엑셀 시험 데이터에 빈칸(NaN)과 "미측정" 문자열, 그리고 우연히 수치가 같은 정상 시편 2개가 섞여 있을 때 가장 안전한 처리는?', opts: ['drop_duplicates()로 중복을 지우고 단순 < 12.0 비교로 통과시킨다', '필수 열 확인 후 빈칸은 "확인필요", 문자열은 "형식오류"로 분리하고 중복 의심 행은 삭제 대신 별도 파일로 분리 저장한다', '에러가 나지 않게 빈칸과 문자열을 모두 0으로 덮어쓴다'], ans: 1, exp: '빈칸이 PASS로 통과하거나 정상 시편이 삭제되지 않도록 예외와 중복을 모두 별도로 분리해 사람이 확인해야 합니다.' }
+        '7-1': { q: '엑셀 시험 데이터에 빈칸(NaN)과 "미측정" 문자열, 그리고 우연히 수치가 같은 정상 시편 2개가 섞여 있을 때 가장 안전한 처리는?', opts: ['drop_duplicates()로 중복을 지우고 단순 < 12.0 비교로 통과시킨다', '필수 열 확인 후 빈칸은 "확인필요", 문자열은 "형식오류"로 분리하고 중복 의심 행은 삭제 대신 별도 파일로 분리 저장한다', '에러가 나지 않게 빈칸과 문자열을 모두 0으로 덮어쓴다'], ans: 1, exp: '빈칸이 PASS로 통과하거나 정상 시편이 삭제되지 않도록 예외와 중복을 모두 별도로 분리해 사람이 확인해야 합니다.' },
+        '8-1': { q: "AI에게 코드 수정을 시킬 때 가장 정확한 말은?", opts: ["코드가 이상하니 전부 고쳐 줘", "calc_total 함수에서 빈 칸을 0으로 처리하고 다른 함수는 그대로 둬", "더 전문가답게 바꿔 줘"], ans: 1, exp: "고칠 함수와 건드리지 않을 범위를 함께 말하면 엉뚱한 변경이 줄어듭니다." },
+        '8-2': { q: "다음 설명 중 맞는 것은?", opts: ["Node.js는 화면을 만드는 프레임워크다", "아이폰 앱은 주로 C#으로 만든다", "React는 화면을 만드는 라이브러리이고 Next.js는 그 위의 프레임워크다"], ans: 2, exp: "Node.js는 실행 환경이고, 아이폰 앱은 Swift가 기본입니다." },
+        '8-3': { q: "Flutter와 React Native는 어디에 속하나요?", opts: ["크로스플랫폼", "웹뷰를 감싼 하이브리드", "PWA"], ans: 0, exp: "웹 화면을 띄우는 하이브리드와 달리, 한 코드로 여러 기종의 앱 화면을 만듭니다." },
+        '8-4': { q: "내 PC의 http://localhost:8000 주소를 동료에게 보냈더니 안 열립니다. 이유는?", opts: ["동료의 인터넷이 느려서", "localhost는 주소를 연 그 PC 자신을 가리키므로", "8000번은 쓸 수 없는 번호라서"], ans: 1, exp: "동료의 PC에서는 동료 자신의 PC를 찾습니다. 사내 주소와 방화벽 허용이 필요합니다." },
+        '8-5': { q: "주문 표에 고객 이름과 전화번호를 매번 적는 대신 무엇을 두는 것이 좋나요?", opts: ["고객 번호(외래키)", "고객 사진", "아무것도 두지 않음"], ans: 0, exp: "번호로 고객 표를 가리키면 전화번호가 바뀌어도 한 줄만 고치면 됩니다." },
+        '8-6': { q: "보통의 JWT에 대한 설명으로 맞는 것은?", opts: ["내용이 암호화되어 아무도 읽을 수 없다", "누구나 읽을 수 있지만 서명 검사로 고친 것을 알아낸다", "비밀번호를 넣기에 알맞다"], ans: 1, exp: "서명은 위조를 막을 뿐 내용을 숨기지 않습니다. 비밀 정보를 넣지 마세요." },
+        '8-7': { q: "클라우드 계정을 만든 직후 먼저 할 일은?", opts: ["가장 큰 서버 만들기", "최고 관리자 다중 인증과 예산 알림 켜기", "데이터베이스를 인터넷에 공개하기"], ans: 1, exp: "계정 탈취와 요금 폭탄을 먼저 막고 시작합니다." },
+        '8-8': { q: "1인 개발이라도 꼭 지켜야 할 것은?", opts: ["두꺼운 기획서", "시험용과 운영용 자료를 나누고 복원해 보기", "모든 기능을 다 만든 뒤 출시"], ans: 1, exp: "문서는 짧아도 되지만 운영 자료를 시험 중에 지우면 되돌릴 수 없습니다." },
+        '8-9': { q: "정적 호스팅에 폴더를 올리기 전 확인할 것은?", opts: [".env나 원본 자료가 섞이지 않았는지", "폴더 이름이 한글인지만", "파일이 100개를 넘는지만"], ans: 0, exp: "주소를 알리지 않아도 올리면 공개입니다. 비밀 파일부터 뺍니다." },
+        '8-10': { q: "로그인 기능을 만든 뒤 남의 자료가 보이는지 확인하는 좋은 방법은?", opts: ["버튼을 숨긴다", "시험 계정 두 개로 A가 B의 자료 주소를 열어 본다", "포트 번호를 바꾼다"], ans: 1, exp: "서버가 요청마다 소유자를 확인하는지 직접 시험해야 합니다." },
+        '9-1': { q: "같은 긴 문서에 여러 번 질문할 때 비용을 줄이는 방법은?", opts: ["문서를 앞에 그대로 고정하고 질문만 뒤에 바꾼다", "질문마다 모델을 바꾼다", "문서 맨 앞에 현재 시각을 넣는다"], ans: 0, exp: "앞부분이 같아야 캐시를 쓸 수 있습니다. 모델을 바꾸거나 앞에 시각을 넣으면 새로 계산합니다." },
+        '9-2': { q: "지침 파일에 적기 좋은 문장은?", opts: ["항상 최선을 다해 줘", "원본은 읽기만 하고 결과는 output 폴더에 새 파일로 저장해", "똑똑하게 해 줘"], ans: 1, exp: "지켰는지 확인할 수 있는 문장이어야 효과가 있습니다." },
+        '9-3': { q: "하네스에 대한 설명으로 맞는 것은?", opts: ["모델의 다른 이름이다", "모델에 도구, 권한, 확인 절차를 붙인 작업 틀이다", "그래픽카드의 한 종류다"], ans: 1, exp: "같은 모델도 어떤 하네스에서 돌리느냐에 따라 결과가 달라집니다." },
+        '9-4': { q: "두 에이전트에게 동시에 맡기기 좋은 일은?", opts: ["같은 파일을 함께 고치기", "표 구조를 바꾸는 일과 그 표를 쓰는 화면", "서로 다른 문서 묶음 요약하기"], ans: 2, exp: "서로 기다리거나 같은 파일을 고치지 않는 일이 알맞습니다." },
+        '9-5': { q: "AI에게 맡기더라도 사람이 마지막에 눌러야 하는 일은?", opts: ["폴더 목록 보기", "고객에게 메일 보내기", "새 요약 파일 만들기"], ans: 1, exp: "밖으로 나가거나 되돌릴 수 없는 일은 사람이 결정합니다." },
+        '9-6': { q: "웹으로 ChatGPT나 Claude만 쓰는 사람에게 필요한 것은?", opts: ["VRAM 24GB 그래픽카드", "지금 쓰는 PC와 인터넷", "서버용 메인보드"], ans: 1, exp: "계산은 업체 서버에서 하므로 비싼 그래픽카드가 필요 없습니다." },
+        '9-7': { q: "AI의 답을 공부로 바꾸는 방법은?", opts: ["그대로 복사해 제출한다", "확신 없는 부분과 다른 방법을 되묻고 원본과 대조한다", "새 도구가 나올 때마다 바꾼다"], ans: 1, exp: "되묻고 확인하는 과정에서 내 실력이 남습니다." },
+        '10-1': { q: "GitHub에 공개됐지만 라이선스 표시가 없는 코드는?", opts: ["누구나 상업용으로 써도 된다", "허락이 없으므로 원칙적으로 쓰지 않는다", "별이 많으면 써도 된다"], ans: 1, exp: "볼 수 있다는 것이 써도 된다는 허락은 아닙니다." },
+        '10-2': { q: "가장 위험한 신호는?", opts: ["최근 이슈에 답변이 달려 있다", "소스 없이 실행 파일만 있고 백신을 끄라고 한다", "별이 300개뿐이다"], ans: 1, exp: "별 수가 적은 것은 위험 신호가 아닙니다. 소스가 없고 경고를 끄게 하면 멈추세요." },
+        '10-3': { q: "미공개 제품 사진으로 배경 이미지를 만들 때 알맞은 선택은?", opts: ["무료 웹 서비스에 올린다", "내 PC의 도구나 회사가 승인한 도구를 쓴다", "SNS에서 도움을 구한다"], ans: 1, exp: "올린 자료의 이용 범위는 약관에 따라 다릅니다. 미공개 자료는 밖으로 보내지 않습니다." },
+        '10-4': { q: "AI로 캐릭터 동작 여러 장을 만들 때 먼저 할 일은?", opts: ["기준이 되는 참고 시트를 확정하고 원본을 잠근다", "모든 방향과 동작을 한꺼번에 만든다", "1.5배로 확대한다"], ans: 0, exp: "기준이 있어야 장면마다 옷과 얼굴이 바뀌는 문제를 잡을 수 있습니다." },
+        '10-5': { q: "AI 발표자료를 쓰기 전에 꼭 할 일은?", opts: ["글꼴을 다섯 개로 늘린다", "AI가 덧붙인 숫자와 사례를 원본과 대조한다", "아이콘을 더 넣는다"], ans: 1, exp: "그럴듯한 가짜 숫자가 섞일 수 있습니다." },
+        '10-6': { q: "문서 안의 품번 A-1032를 찾을 때 가장 확실한 방법은?", opts: ["내용 검색", "뜻으로 찾는 AI 검색", "파일 크기순 정렬"], ans: 0, exp: "정확한 글자를 찾는 일은 내용 검색이 AI보다 확실합니다." },
+        '10-7': { q: "국내 이용자에게 유료 게임을 팔 때 맞는 설명은?", opts: ["한국어가 없으면 등급분류가 필요 없다", "사업자등록만 하면 끝난다", "등급분류, 사업자등록, 게임제작업 등록을 각각 확인한다"], ans: 2, exp: "세 가지는 서로 다른 절차이고 담당 기관도 다릅니다." }
       };
 
       // =======================================================================
@@ -1098,7 +1206,7 @@
         completed: Object.assign({}, readJson('wiki_done_units', {}), readJson('wiki_completed_v2', {})) /* 예전 완료 기록도 이어받기 */,
         quizPicked: {},
         labStates: {},
-        openChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true },
+        openChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true },
         theme: readJson('wiki_theme_v3', 'light'),
         scale: readJson('wiki_scale_v2', 1)
       };
@@ -1175,6 +1283,10 @@
         '7-7': { goal: '자동화 1개의 전후 시간(검수 포함)을 실측해 정직한 효과를 계산한다', need: ['4-8'], ref: ['6-7'] }
       };
 
+      // 기존 단원에서 이어서 볼 심화 단원 (8~10장 화면에는 거꾸로 '먼저 보면 좋은 단원'으로 나온다)
+      var NEXT = {"1-1": ["8-1"], "1-2": ["8-4", "8-9"], "1-3": ["8-2"], "1-4": ["8-1", "8-6"], "1-5": ["8-2", "8-3"], "1-6": ["8-7"], "1-7": ["8-5"], "1-8": ["8-9", "8-10"], "2-2": ["9-1"], "2-3": ["9-1"], "2-4": ["9-2"], "2-5": ["10-3"], "2-7": ["10-6"], "3-1": ["9-6"], "3-2": ["9-6"], "3-3": ["10-1"], "4-1": ["9-3", "10-2"], "4-3": ["9-2", "10-2"], "4-4": ["10-2"], "4-5": ["9-4", "9-5"], "4-6": ["9-5"], "4-8": ["9-5"], "5-1": ["8-1"], "5-4": ["9-4"], "5-5": ["10-1", "10-2"], "5-6": ["8-2", "10-2"], "5-7": ["8-10"], "5-8": ["8-4"], "6-1": ["9-7", "9-3"], "6-2": ["8-8"], "6-3": ["8-2", "8-3"], "6-4": ["10-5"], "6-6": ["8-9"], "6-7": ["8-8"], "6-8": ["8-10"], "7-2": ["10-5"], "7-3": ["10-6"], "7-5": ["9-2"], "7-7": ["9-5"], "7-8": ["8-8", "9-5"]};
+      var EXTRA_PRE = {"10-4": ["10-3"], "10-7": ["10-1", "10-4"]};
+
       function renderPathRow(label, ids) {
         if (!ids || !ids.length) return '';
         return '<p style="margin-top:8px;"><strong>' + label + '</strong></p>' +
@@ -1186,9 +1298,13 @@
       }
 
       function renderPathBox(id) {
-        if (id === '7-8') return '';
         var g = GOALS[id];
         var html = '';
+        if (+id.split('-')[0] > 7) {
+          var pre = Object.keys(NEXT).filter(function (k) { return NEXT[k].indexOf(id) !== -1; }).concat(EXTRA_PRE[id] || []);
+          return pre.length ? '<div class="tip-box path-box" style="margin-top:16px;">' + renderPathRow('먼저 보면 좋은 단원', pre) + '</div>' : '';
+        }
+        if (id === '7-8') return '<div class="tip-box path-box" style="margin-top:16px;">' + renderPathRow('다 만든 뒤 이어서 볼 심화 단원', NEXT[id]) + '</div>';
         if (g) {
           html = '<p><strong>완성 목표:</strong> ' + esc(g.goal) + '</p>' +
             renderPathRow('먼저 볼 단원', g.need) +
@@ -1204,6 +1320,7 @@
             renderPathRow('이 내용이 도움이 되는 7장 실습', ref) ||
             '<p>7장 핵심 실습에 꼭 필수는 아닌 참고 단원입니다. 필요할 때 사전처럼 찾아보세요.</p>';
         }
+        html += renderPathRow('이어서 볼 심화 단원', NEXT[id]);
         return '<div class="tip-box path-box" style="margin-top:16px;border-left:3px solid var(--green);">' + html + '</div>';
       }
 
@@ -1384,9 +1501,11 @@
         { t: '회의록과 보고서를 빨리 쓰고 싶다', ids: ['2-4', '2-6', '7-2'] },
         { t: '엑셀 반복 작업을 없애고 싶다', ids: ['5-1', '5-3', '7-1', '7-8'] },
         { t: '기밀 자료를 안전하게 AI로 다루고 싶다', ids: ['3-1', '3-5', '3-6', '7-3'] },
-        { t: 'AI 여러 개에 일을 나눠 맡기고 싶다', ids: ['4-3', '4-4', '4-5', '4-6'] }
+        { t: 'AI 여러 개에 일을 나눠 맡기고 싶다', ids: ['4-3', '4-4', '4-5', '9-5'] },
+        { t: '내 웹서비스를 만들어 공개하고 싶다', ids: ['8-8', '8-5', '8-9', '8-10'] },
+        { t: 'AI로 그림, 게임, 발표자료를 만들고 싶다', ids: ['10-3', '10-4', '10-5', '10-1'] }
       ];
-      var CH_COVER = ['1-7', '2-7', '3-2', '4-2', '5-1', '6-2', '7-4'];
+      var CH_COVER = ['1-7', '2-7', '3-2', '4-2', '5-1', '6-2', '7-4', '8-7', '9-3', '10-4'];
 
       function renderHome() {
         var loadedCnt = ALL_LESSONS.filter(function (l) { return !!WIKI.UNITS[l.id]; }).length;
@@ -1398,7 +1517,7 @@
         }
         return '<section class="front"><div class="front-txt"><div>' +
             '<h1>기밀은 내 PC에,<br/>반복 업무는 AI에게</h1>' +
-            '<p>컴퓨터의 기본 원리에서 시작해 엑셀, 메일, 도면을 처리하는 업무 시스템을 직접 만드는 데까지 갑니다. 처음 배우는 사람을 위해 모든 개념을 비유와 그림으로 풀었습니다.</p></div>' +
+            '<p>컴퓨터의 기본 원리에서 시작해 엑셀, 메일, 도면을 처리하는 업무 시스템을 직접 만들고, 내 서비스로 공개하는 데까지 갑니다. 처음 배우는 사람을 위해 모든 개념을 비유와 그림으로 풀었습니다.</p></div>' +
             '<div><div class="btn-row"><button type="button" class="pill-btn primary" onclick="openUnit(\'' + next.id + '\')">' + (doneCnt ? next.id + ' 이어서 배우기' : '1-1부터 시작하기') + '</button>' +
             '<button type="button" class="pill-btn" onclick="openUnit(\'7-1\')">엑셀 자동화부터 해보기</button></div>' +
             '<div class="home-stat">' + ALL_LESSONS.length + '개 단원 가운데 ' + doneCnt + '개 완료, 용어 ' + Object.keys(GLOSSARY).length + '개 수록</div></div>' +
@@ -1432,7 +1551,7 @@
       function decorate(el) {
         var isUnit = state.view === 'unit' && !!state.unitId;
         el.setAttribute('data-view', isUnit ? 'unit' : state.view);
-        if (isUnit) el.setAttribute('data-ch', state.unitId.charAt(0)); else el.removeAttribute('data-ch');
+        if (isUnit) el.setAttribute('data-ch', state.unitId.split('-')[0]); else el.removeAttribute('data-ch');
         if (!isUnit || state.playUid !== state.unitId) { stopPlay(); state.playStep = -1; state.playUid = state.unitId; state.qaOpen = {}; }
         document.body.classList.toggle('slide-mode', isUnit && !!state.slides);
         if (!isUnit) return;
@@ -1555,7 +1674,7 @@
         var back = state.returnTo && ALL_LESSONS.find(function (x) { return x.id === state.returnTo.uid; });
         var backBtn = '<button type="button" class="pill-btn primary" onclick="backFromTerm()">← ' +
           (back ? esc(back.id + ' ' + back.title) + ' 단원으로 돌아가기' : '홈으로 가기') + '</button>';
-        var units = ((g.use || '').match(/\d-\d+/g) || []).filter(function (id, i, arr) {
+        var units = ((g.use || '').match(/\d+-\d+/g) || []).filter(function (id, i, arr) {
           return arr.indexOf(id) === i && ALL_LESSONS.some(function (x) { return x.id === id; });
         });
         var rel = (g.rel || []).filter(function (r) { return !!GLOSSARY[r]; });
@@ -1578,7 +1697,7 @@
 
       function renderUnitFallback(u) {
         return '<section class="hero-block">' +
-          '<div class="eyebrow">CHAPTER 0' + u.ch + ' · ' + esc(u.chTitle) + ' · ' + esc(u.id) + '</div>' +
+          '<div class="eyebrow">CHAPTER ' + String(u.ch).padStart(2, '0') + ' · ' + esc(u.chTitle) + ' · ' + esc(u.id) + '</div>' +
           '<h1 class="hero-title">' + esc(u.title) + '</h1>' +
           '<div class="tip-box" style="border-left:3px solid var(--amber);">' +
             '<strong>이 창에서는 단원 내용과 영상을 불러오지 못했습니다.</strong><br/>' +
@@ -1634,7 +1753,7 @@
           var isOpen = q ? true : !!state.openChapters[c.ch];
           return '<div class="sb-ch" data-ch="' + c.ch + '">' +
             '<button type="button" class="sb-ch-head" onclick="toggleChapter(' + c.ch + ')">' +
-              '<span><span class="sb-ch-num">CH0' + c.ch + '</span>' + esc(c.title) + '</span>' +
+              '<span><span class="sb-ch-num">CH' + String(c.ch).padStart(2, '0') + '</span>' + esc(c.title) + '</span>' +
               '<span style="font-size:11px;color:var(--text-3);">' + (isOpen ? '▾' : '▸') + '</span>' +
             '</button>' +
             (isOpen
@@ -1651,6 +1770,14 @@
         }).join('');
 
         box.innerHTML = html || '<div style="padding:18px;font-size:13px;color:var(--text-3);">검색 결과가 없습니다.</div>';
+
+        // 단원을 옮겼을 때만 현재 단원이 메뉴 안에 보이게 한다 (본문 스크롤은 건드리지 않음)
+        var on = box.querySelector('.sb-item.active');
+        if (on && state.sbShown !== state.unitId) {
+          var gap = on.getBoundingClientRect().top - box.getBoundingClientRect().top;
+          if (gap < 0 || gap > box.clientHeight - 40) box.scrollTop += gap - box.clientHeight / 3;
+          state.sbShown = state.unitId;
+        }
       }
 
       function renderMain() {
@@ -1901,14 +2028,18 @@
   </script>
 
   <!-- CHAPTER MODULES & YOUTUBE VIDEO OVERRIDE (v=20261228f) -->
-  <script src="./units/visuals.js?v=20261229c"></script>
-  <script src="./units/ch1.js?v=20261229c"></script>
-  <script src="./units/ch2.js?v=20261229c"></script>
-  <script src="./units/ch3.js?v=20261229c"></script>
-  <script src="./units/ch4.js?v=20261229c"></script>
-  <script src="./units/ch5.js?v=20261229c"></script>
-  <script src="./units/ch6.js?v=20261229c"></script>
-  <script src="./units/ch7.js?v=20261229c"></script>
-  <script src="./units/videos.js?v=20261229c"></script>
+  <script src="./units/visuals.js?v=20261229d"></script>
+  <script src="./units/ch1.js?v=20261229d"></script>
+  <script src="./units/ch2.js?v=20261229d"></script>
+  <script src="./units/ch3.js?v=20261229d"></script>
+  <script src="./units/ch4.js?v=20261229d"></script>
+  <script src="./units/ch5.js?v=20261229d"></script>
+  <script src="./units/ch6.js?v=20261229d"></script>
+  <script src="./units/ch7.js?v=20261229d"></script>
+  <script src="./units/kit.js?v=20261229d"></script>
+  <script src="./units/ch8.js?v=20261229d"></script>
+  <script src="./units/ch9.js?v=20261229d"></script>
+  <script src="./units/ch10.js?v=20261229d"></script>
+  <script src="./units/videos.js?v=20261229d"></script>
 </body>
 </html>

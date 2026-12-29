@@ -461,6 +461,7 @@
             '<div class="qa-stack">' +
               '<div class="qa-item"><div class="qa-q">Q. 신용카드 등록 없이 연습할 수 있는 무료 AI API가 있나요?</div><div class="qa-a"><strong>있습니다! (2026-12 공식 확인 · 한도 수시 변동)</strong><br/>• <strong>OpenRouter</strong>: <code>:free</code> 모델 분당 20회 / 일 50회 (일회성 $10 충전 시 일 1,000회)<br/>• <strong>NVIDIA Build</strong>: 이메일·SMS 가입 시 1,000 무료 크레딧(자동 과금 없음)<br/>• <strong>Bytez</strong>: 4주마다 $1 크레딧(7B 이하 오픈 모델)<br/>• <strong>LG K-EXAONE 2.5</strong>: <code>docs.exaone.ai</code> 무료 키 발급(국산 · OpenAI 호환)</div></div>' +
               '<div class="qa-item"><div class="qa-q">Q. 무료 API를 쓸 때 꼭 조심해야 할 점은 무엇인가요?</div><div class="qa-a">① <strong>무료 한도는 수시로 변경·종료</strong>되므로 사용 전 공식 요금표를 확인하고 <code>HTTP 429</code>(한도 초과)에 대비하세요. ② 일부 무료 제공처는 <strong>입력 내용을 기록하거나 모델 학습에 쓸 수 있어 고객 정보·사내 기밀은 절대 넣지 마세요.</strong> ③ 유튜브·SNS 등 외부 데이터 수집 API는 플랫폼 이용약관·저작권을 먼저 확인하세요.</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. 공개 API와 OpenAPI는 같은 말인가요?</div><div class="qa-a">다릅니다. 공개 API(Open API)는 누구나 신청해 쓸 수 있는 API이고, 붙여 쓰는 <strong>OpenAPI</strong>는 API 설명서를 적는 표준 형식입니다. AI 회사 OpenAI와도 관계가 없습니다.</div></div>' +
             '</div>' +
           '</div>' +
           '<div class="tip-box" style="margin-top:16px;border-left:3px solid var(--blue);">' +
@@ -712,6 +713,7 @@
             '<div class="qa-stack">' +
               '<div class="qa-item"><div class="qa-q">Q. DNS 서버가 곧 인터넷인가요?</div><div class="qa-a"><strong>아닙니다!</strong> 위 그림처럼 DNS는 도로 바깥의 안내소입니다. DNS에 장애가 나도 도로(인터넷) 자체는 살아 있으며, <strong>일부 서버는</strong> 숫자 IP를 직접 쳐서 접속할 수 있습니다. (단, 요즘 대형 웹사이트는 가상 호스트·HTTPS 인증서 구조 때문에 IP만으로는 안 열리거나 인증서 경고가 뜨는 경우가 많습니다.)</div></div>' +
               '<div class="qa-item"><div class="qa-q">Q. 왜 회사 인트라넷은 집에서 안 열리나요?</div><div class="qa-a">사내 서버는 외부 고속도로 진입로를 막아두고 <strong>사내 전용 도로(내부 IP)</strong> 안에서만 출입을 허용하기 때문입니다.</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. 인터넷과 웹은 같은 말인가요?</div><div class="qa-a">아닙니다. <strong>인터넷은 컴퓨터를 잇는 연결망</strong>이고 웹은 그 위에서 돌아가는 서비스 중 하나입니다. 메일과 메신저도 인터넷을 쓰지만 웹은 아닙니다. 한 서버 안의 여러 프로그램은 포트 번호로 구분합니다(8-4).</div></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1621,6 +1623,7 @@
             '<div class="qa-stack">' +
               '<div class="qa-item"><div class="qa-q">Q. AI 시대에도 SQL을 직접 다 외워야 하나요?</div><div class="qa-a"><strong>외울 필요 없습니다!</strong> 단, AI가 짜준 SQL에서 <code>SELECT</code>(무엇을) · <code>FROM</code>(어디서) · <code>WHERE</code>(어떤 조건)가 내 의도와 맞는지 읽고 검증할 줄 알면 충분합니다.</div></div>' +
               '<div class="qa-item"><div class="qa-q">Q. 실무에서 가장 위험한 SQL 실수는 무엇인가요?</div><div class="qa-a"><code>UPDATE</code>나 <code>DELETE</code> 뒤에 <strong><code>WHERE</code> 조건을 빼먹는 것</strong>입니다! 조건을 안 적으면 표 전체 행이 한 번에 바뀌거나 지워지므로 항상 <code>SELECT</code>로 먼저 대상 행을 확인하세요.</div></div>' +
+              '<div class="qa-item"><div class="qa-q">Q. 고객 정보를 주문마다 적어도 되나요?</div><div class="qa-a">고객 표와 주문 표를 나누고 주문에는 <strong>고객 번호만</strong> 적으세요. 전화번호가 바뀌어도 한 줄만 고치면 됩니다. 표를 나누고 잇는 방법은 8-5에서 직접 해 볼 수 있습니다.</div></div>' +
             '</div>' +
           '</div>' +
         '</section>' +

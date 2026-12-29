@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -475,6 +475,259 @@
       .tb-home-btn, .brand-dot { display: none; }
       .brand { font-size: 14.5px; }
     }
+    /* =========================================================================
+       TEXTBOOK THEME — 흰 지면 · 검정 글자 · 남색 한 가지 · 얇은 괘선 · 실제 사진
+       ========================================================================= */
+    :root {
+      --bg: #101317; --bg-elevated: #101317; --card: #101317; --card-2: #1A1E24; --code-bg: #0A0C0F;
+      --border: #2B3038; --border-strong: #4A515C; --sep: #2B3038;
+      --text-1: #ECEEF0; --text-2: #BCC2C9; --text-3: #8F97A1;
+      --blue: #86B4DF; --blue-soft: #1B2733; --green: #8DBE9F; --green-soft: #1B2822; --amber: #D3AE6E; --amber-soft: #2A241A; --red: #E58A82; --red-soft: #2E1D1C;
+      --btn: #ECEEF0; --btn-t: #101317; --shadow: none;
+      --font-sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #FFFFFF; --bg-elevated: #FFFFFF; --card: #FFFFFF; --card-2: #F3F4F5; --code-bg: #16191D;
+      --border: #D9DCE0; --border-strong: #9AA1AA; --sep: #D9DCE0;
+      --text-1: #14171B; --text-2: #3F464E; --text-3: #68707A;
+      --blue: #0B4F8A; --blue-soft: #E6EEF5; --green: #2B6648; --green-soft: #E7F0EA; --amber: #85560F; --amber-soft: #F5EEDF; --red: #B0261C; --red-soft: #F8E8E6;
+      --btn: #14171B; --btn-t: #FFFFFF;
+    }
+    body { letter-spacing: -0.01em; }
+    .main { padding: 40px 48px 110px; }
+    .container { max-width: 1080px; }
+    #mainContent .eyebrow { display: none; }
+    p, li, td, .hero-title, .sec-title, .qa-q { word-break: keep-all; overflow-wrap: break-word; }
+    code { border: 0; border-radius: 2px; padding: 1px 4px; }
+
+    /* 모서리와 상자 정리 */
+    .topbar .tb-btn, .tb-menu-btn { border: 0; background: none; border-radius: 0; font-size: 13.5px; }
+    .brand-dot { display: none; }
+    .brand { font-size: 16px; font-weight: 700; }
+    .sb-search, .sb-tabs, .sb-tabs button, .ios-input, .code-pre, .lab-card, .lab-head, .tip-box, .opt-btn, .modal-box, .toast, .quiz-opt, .sb-item, .sb-ch-head { border-radius: 3px; }
+    .sb-search { background: none; border-color: var(--border-strong); }
+    .sb-tabs { background: none; border: 0; padding: 0; gap: 0; border-bottom: 1px solid var(--border); }
+    .sb-tabs button { border-radius: 0; height: 36px; font-size: 13.5px; }
+    .sb-tabs button.active { background: none; color: var(--text-1); box-shadow: inset 0 -2px 0 var(--text-1); }
+    .sb-prog-track { height: 3px; } .sb-prog-fill { background: var(--text-1); }
+    #sbProgText { color: var(--text-1) !important; }
+    .sb-ch { margin-bottom: 6px; border-bottom: 1px solid var(--sep); padding-bottom: 6px; }
+    .sb-ch-head { font-size: 14px; }
+    .sb-ch-num { display: none; }
+    .sb-item { font-size: 13.5px; line-height: 1.45; }
+    .sb-item-id { font-family: inherit; font-size: 13px; min-width: 26px; color: var(--text-3); }
+    .sb-item.active, .sb-gloss-item.active { background: var(--blue-soft); color: var(--blue); }
+    .sb-done-dot { width: 6px; height: 6px; background: var(--text-1); }
+
+    /* 단원 안 이동 */
+    .jump-bar { top: var(--top-h); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: var(--bg); padding: 0; margin: -18px 0 34px; gap: 24px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; backdrop-filter: none; }
+    .jump-btn { padding: 13px 0; font-size: 14px; border: 0; border-radius: 0; white-space: nowrap; flex-shrink: 0; font-weight: 500; }
+    .jump-btn:hover { background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
+    .jump-bar .jump-btn.slide-on { margin-left: auto; font-weight: 700; color: var(--text-1); }
+
+    /* 단원 첫머리 */
+    .hero-block { margin-bottom: 64px; }
+    .cover { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: stretch; margin-bottom: 44px; }
+    .cover-txt { display: flex; flex-direction: column; }
+    .cover-tag { font-size: 15px; color: var(--text-3); margin-bottom: 22px; }
+    .cover-tag b { color: var(--text-1); margin-right: 10px; }
+    .cover .hero-title { font-size: clamp(25px, 2.7vw, 37px); font-weight: 700; line-height: 1.36; letter-spacing: -0.035em; margin-bottom: 20px; }
+    .cover .hero-title code { background: none; padding: 0; font-family: inherit; font-size: 1em; }
+    .cover .hero-sub { font-size: 16.5px; line-height: 1.75; color: var(--text-2); margin: 0; }
+    .cover-art { position: relative; min-height: 340px; background: var(--card-2); overflow: hidden; }
+    .cover-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* 비유 도판 */
+    .plate { border-top: 2px solid var(--text-1); border-bottom: 1px solid var(--border); padding: 20px 0 26px; margin-bottom: 44px; }
+    .plate-h { font-size: 15px; font-weight: 700; margin-bottom: 22px; }
+    .plate-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .plate-it { position: relative; padding: 24px 26px 0 0; }
+    .plate-it::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; border-top: 1.5px solid var(--blue); }
+    .plate-it::after { content: ''; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
+    .plate-it:last-child::before { display: none; }
+    .plate-row.vs .plate-it { padding: 0 26px; border-left: 1px solid var(--border-strong); }
+    .plate-row.vs .plate-it:first-child { padding-left: 0; border: 0; }
+    .plate-row.vs .plate-it::before, .plate-row.vs .plate-it::after { display: none; }
+    .plate-it b { display: block; font-size: clamp(18px, 2vw, 25px); font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; }
+    .plate-it span { display: block; margin-top: 5px; font-size: 15px; color: var(--text-3); word-break: keep-all; }
+    .plate-txt { margin-top: 24px; font-size: 16px; line-height: 1.8; color: var(--text-2); max-width: 46em; }
+
+    #mainContent .hero-points { gap: 0 36px; margin-bottom: 32px; }
+    #mainContent .hero-pt { background: none; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 16px 0 20px; }
+    .hero-pt-k { font-size: 16.5px; color: var(--text-1); font-weight: 700; line-height: 1.45; margin-bottom: 8px; }
+    .hero-pt-v { font-size: 15px; line-height: 1.75; }
+    .term-row { gap: 6px 16px; }
+    .term-row > span { font-size: 14px !important; }
+    .term-chip, .path-btn { background: none !important; border: 0; border-radius: 0; padding: 4px 0; font-size: 14.5px; font-weight: 500; color: var(--blue) !important; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .term-chip:hover, .path-btn:hover { text-decoration-thickness: 2px; }
+    .path-box { background: none !important; padding: 0 !important; margin-top: 18px !important; font-size: 14.5px; }
+    .path-box .btn-row { gap: 2px 18px; }
+
+    /* 본문 */
+    #mainContent .section-block { margin-bottom: 76px; }
+    #mainContent .section-block > .sec-title { font-size: clamp(21px, 2.2vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -0.03em; border-top: 2px solid var(--text-1); padding-top: 18px; margin-bottom: 20px; }
+    .sec-desc { font-size: 16px; line-height: 1.75; max-width: 46em; }
+    .card-panel { background: none; border: 0; border-radius: 0; padding: 0; }
+    .two-col, .tools-grid { gap: 48px; }
+    .panel-heading { font-size: 17px; font-weight: 700; }
+    .panel-heading span:nth-child(2) { font-size: 13px !important; font-weight: 400 !important; }
+    .cmp-table { font-size: 15px; }
+    .cmp-table th { background: none; color: var(--text-3); font-size: 13.5px; font-weight: 500; border-bottom: 1px solid var(--text-1); padding: 0 16px 10px 0; }
+    .cmp-table td { padding: 14px 16px 14px 0; line-height: 1.65; color: var(--text-2); }
+    .cmp-table td:first-child { font-weight: 700; color: var(--text-1); }
+    .tip-box { background: var(--card-2); border: 0 !important; padding: 15px 17px; font-size: 14.5px; line-height: 1.7; }
+
+    /* 도식 */
+    .diag-box { background: none; border: 0; border-radius: 0; padding: 0; }
+    .diag-top { margin-bottom: 4px; font-size: 15px; }
+    .hint-pill { background: none; border: 0; padding: 0; font-size: 13.5px; font-weight: 400; color: var(--text-3); }
+    .diag-svg rect { rx: 3px; }
+    .flow-line { animation: none; stroke-dasharray: none; }
+    .diag-svg .svg-node { transition: opacity 0.25s; }
+    .diag-svg.playing .svg-node { opacity: 0.22; }
+    .diag-svg.playing .svg-node.now { opacity: 1; }
+    .player { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; min-height: 136px; margin-top: 8px; }
+    .player-play { height: 44px; width: 100%; border-radius: 3px; background: var(--btn); color: var(--btn-t); font-size: 14.5px; font-weight: 700; }
+    .player-dots { display: flex; margin-top: 10px; }
+    .player-dot { flex: 1; height: 36px; font-size: 14px; color: var(--text-3); border-bottom: 2px solid var(--border); }
+    .player-dot.on { color: var(--blue); border-color: var(--blue); font-weight: 700; }
+    .player-cap b { display: block; font-size: 18px; margin-bottom: 6px; word-break: keep-all; }
+    .player-cap b code { background: none; padding: 0; font-family: inherit; font-size: 1em; }
+    .player-cap span { font-size: 15px; color: var(--text-2); line-height: 1.75; }
+
+    /* 질문과 답 */
+    .qa-stack { gap: 0; }
+    .qa-item { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 18px 0; }
+    .qa-item:first-child { padding-top: 0; }
+    .qa-item[role="button"] { cursor: pointer; }
+    .qa-item .qa-q { position: relative; padding-right: 34px; font-size: 16px; font-weight: 700; line-height: 1.55; margin: 0; }
+    .qa-item[role="button"] .qa-q::after { content: '+'; position: absolute; right: 4px; top: -3px; font-size: 23px; font-weight: 400; color: var(--blue); }
+    .qa-item[aria-expanded="true"] .qa-q::after { content: '\2212'; }
+    .qa-item[role="button"]:hover .qa-q { color: var(--blue); }
+    .qa-item[aria-expanded="false"] .qa-a { display: none; }
+    .qa-item .qa-a { margin-top: 10px; font-size: 15px; line-height: 1.75; }
+
+    /* 체험 */
+    .lab-grid { gap: 24px; }
+    .lab-card { border-color: var(--border-strong); }
+    .lab-head { background: none; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .lab-body { padding: 18px; }
+    .field-lbl { font-size: 13.5px; }
+    .opt-btn { background: none; border-color: var(--border-strong); font-size: 14.5px; padding: 9px 13px; font-weight: 500; }
+    .opt-btn.active { background: var(--blue-soft); }
+    .ios-toggle-row { background: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: 12px 0; font-size: 14.5px; }
+    .ios-switch:checked { background: var(--blue); }
+    .code-pre { font-size: 13.4px; line-height: 1.65; }
+    .pill-btn { border-radius: 3px; background: none; border-color: var(--border-strong); font-size: 14.5px; padding: 10px 16px; text-align: left; }
+    .pill-btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-t); }
+
+    /* 도구와 요약 */
+    .tool-filter-row { gap: 4px 20px; border-bottom: 1px solid var(--border); }
+    .tool-filter-btn { background: none; border: 0; border-radius: 0; padding: 8px 0; font-size: 14px; font-weight: 500; }
+    .tool-filter-btn.active { background: none; color: var(--text-1); box-shadow: inset 0 -2px 0 var(--text-1); font-weight: 700; }
+    .tool-tier-head { font-size: 13.5px; font-weight: 500; } .tool-tier-head span { color: var(--text-3) !important; }
+    .tool-stack { gap: 0; }
+    .tool-card { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 18px 0; }
+    .tool-cat { font-size: 13.5px; font-weight: 400; } .tool-name { font-size: 18px; font-weight: 700; }
+    .t-badge { background: none; border: 0; padding: 0; font-size: 13px; font-weight: 400; color: var(--text-3); }
+    .tool-badges { gap: 4px 12px; }
+    .tool-desc { font-size: 15px; line-height: 1.7; } .tool-meta { font-size: 14px; line-height: 1.65; }
+    .sum-list { counter-reset: none; gap: 0; }
+    .sum-list li { font-size: 15.5px; line-height: 1.75; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .sum-num { background: none; color: var(--blue); width: auto; height: auto; font-size: 17px; margin: 0; }
+
+    /* 영상 */
+    .yt-grid { gap: 32px 28px; }
+    .yt-card { background: none; border: 0; border-radius: 0; padding: 0; gap: 12px; }
+    .yt-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--card-2); overflow: hidden; }
+    .yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .yt-title { font-size: 16px; line-height: 1.5; } .yt-note { font-size: 14px; }
+    .yt-meta { font-size: 13px; font-weight: 400; } .yt-meta span { color: var(--text-3) !important; }
+    .yt-card:hover .yt-title { text-decoration: underline; text-underline-offset: 4px; }
+
+    .quiz-card { background: none; border: 0; border-top: 2px solid var(--text-1); border-radius: 0; padding: 18px 0 0; margin-bottom: 48px; }
+    .quiz-opt { background: none; border-color: var(--border-strong); font-size: 15px; padding: 13px 15px; }
+
+    /* 슬라이드 보기 */
+    .deck-bar { display: none; }
+    body.slide-mode .sidebar, body.slide-mode .jump-bar, body.slide-mode .sb-backdrop, body.slide-mode .tb-menu-btn { display: none; }
+    body.slide-mode .main { margin-left: 0; padding: 40px 48px 120px; min-height: calc(100vh - var(--top-h)); display: flex; }
+    body.slide-mode .container { width: 100%; margin: auto; max-width: 1160px; }
+    body.slide-mode #mainContent > * { display: none; }
+    body.slide-mode #mainContent > .deck-on { display: block; margin-bottom: 0; }
+    body.slide-mode #mainContent > .article-footer.deck-on { display: flex; margin-top: 24px; }
+    body.slide-mode .deck-bar { display: grid; grid-template-columns: 1fr auto 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; align-items: center; padding: 10px 48px; background: var(--bg); }
+    .deck-track { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--border); }
+    .deck-fill { height: 100%; background: var(--text-1); transition: width 0.25s; }
+    .deck-btn { height: 44px; padding: 0 4px; font-size: 15px; font-weight: 700; white-space: nowrap; justify-self: start; }
+    .deck-btn:hover { color: var(--blue); }
+    .deck-btn:disabled { opacity: 0.3; cursor: default; }
+    .deck-nav { justify-self: end; display: flex; gap: 28px; }
+    .deck-pos { font-size: 14px; color: var(--text-2); text-align: center; }
+
+    /* 홈 */
+    .front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 52px; margin-bottom: 76px; }
+    .front-txt { display: flex; flex-direction: column; justify-content: space-between; gap: 34px; }
+    .front h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 700; line-height: 1.22; letter-spacing: -0.05em; word-break: keep-all; margin-bottom: 22px; }
+    .front p { font-size: 17px; line-height: 1.8; color: var(--text-2); }
+    .front-img { position: relative; min-height: 430px; background: var(--card-2); overflow: hidden; }
+    .front-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .home-stat { margin-top: 16px; font-size: 14px; color: var(--text-3); }
+    .goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; }
+    .goals h3 { font-size: 18px; font-weight: 700; line-height: 1.45; padding-bottom: 10px; border-bottom: 1px solid var(--border-strong); }
+    .row-link { width: 100%; display: flex; gap: 14px; text-align: left; font-size: 15px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid var(--sep); word-break: keep-all; }
+    .row-link span { color: var(--text-3); min-width: 28px; flex-shrink: 0; }
+    .row-link i { margin-left: auto; font-style: normal; font-size: 13px; color: var(--text-3); white-space: nowrap; }
+    .row-link:hover { color: var(--blue); }
+    .grade td:first-child { white-space: nowrap; font-size: 17px; }
+    .toc { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 36px; padding: 30px 0; border-top: 1px solid var(--border-strong); }
+    .toc:first-of-type { border-top: 0; padding-top: 6px; }
+    .toc img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 0; background: var(--card-2); }
+    .toc h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .toc h3 small { font-size: 14px; font-weight: 400; color: var(--text-3); margin-left: 10px; letter-spacing: 0; }
+    .toc-list { columns: 2; column-gap: 40px; }
+    .toc-list .row-link { break-inside: avoid; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    /* 용어 화면 */
+    #mainContent[data-view="term"] .hero-title { font-size: clamp(32px, 4vw, 48px); font-weight: 700; }
+    #mainContent[data-view="term"] .hero-block { margin-bottom: 28px; }
+    #mainContent[data-view="term"] .hero-block .tip-box { background: none; padding: 0; font-size: 19px; color: var(--text-1); }
+    #mainContent[data-view="term"] .card-panel, #mainContent[data-view="term"] .analogy-card { border-top: 1px solid var(--border-strong); padding: 18px 0 14px; margin-top: 0 !important; max-width: 760px; }
+    #mainContent[data-view="term"] .analogy-card { background: none; border-width: 1px 0 0; border-radius: 0; margin-bottom: 0; }
+    #mainContent[data-view="term"] .analogy-tag { font-size: 17px; font-weight: 700; color: var(--text-1); margin-bottom: 12px; }
+    #mainContent[data-view="term"] .analogy-text, #mainContent[data-view="term"] .card-panel p { font-size: 16px !important; line-height: 1.8 !important; }
+
+    @media (max-width: 1200px) and (min-width: 981px) { .cover, .front { gap: 32px; } .toc { grid-template-columns: 140px minmax(0, 1fr); } .main { padding-left: 32px; padding-right: 32px; } }
+    @media (max-width: 980px) {
+      .main { padding: 24px 20px 90px; }
+      .jump-bar { margin-top: -10px; }
+      .cover, .front { grid-template-columns: 1fr; gap: 24px; }
+      .cover-art { order: -1; min-height: 0; height: 230px; }
+      .front-img { min-height: 0; height: 260px; }
+      .toc { grid-template-columns: 1fr; gap: 16px; }
+      .toc img { aspect-ratio: 5 / 2; }
+      .two-col, .tools-grid { gap: 36px; }
+    }
+    @media (max-width: 640px) {
+      .goals { grid-template-columns: 1fr; }
+      .toc-list { columns: 1; }
+      .plate-row { grid-auto-flow: row; }
+      .plate-it { padding: 0 0 20px 28px; }
+      .plate-it::before { left: 5px; right: auto; top: 10px; bottom: -10px; border-top: 0; border-left: 1.5px solid var(--blue); }
+      .plate-it::after { top: 10px; }
+      .plate-it:last-child { padding-bottom: 0; }
+      .plate-row.vs .plate-it, .plate-row.vs .plate-it:first-child { padding: 14px 0; border: 0; border-top: 1px solid var(--border); }
+      .plate-row.vs .plate-it:first-child { border: 0; padding-top: 0; }
+      .player { grid-template-columns: 1fr; gap: 16px; }
+      .cmp-table { font-size: 14px; }
+      .jump-bar { gap: 20px; }
+      .jump-bar .jump-btn.slide-on { order: -1; margin-left: 0; }
+      body.slide-mode .main { padding: 24px 20px 100px; }
+      body.slide-mode .deck-bar { padding: 8px 20px; grid-template-columns: auto 1fr auto; gap: 10px; }
+      .deck-nav { gap: 18px; } .deck-pos { font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -531,6 +784,16 @@
       <div id="modalDesc" style="font-size:14.2px;color:var(--text-1);line-height:1.65;margin-bottom:14px;"></div>
       <div id="modalEx" class="tip-box"></div>
       <div id="modalRel" class="term-row" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div id="deckBar" class="deck-bar">
+    <div class="deck-track"><div id="deckFill" class="deck-fill"></div></div>
+    <button type="button" class="deck-btn" onclick="toggleSlides(false)">닫기</button>
+    <div id="deckLabel" class="deck-pos"></div>
+    <div class="deck-nav">
+      <button type="button" class="deck-btn" id="deckPrev" onclick="moveSlide(-1)">이전</button>
+      <button type="button" class="deck-btn" id="deckNext" onclick="moveSlide(1)">다음</button>
     </div>
   </div>
 
@@ -836,7 +1099,7 @@
         quizPicked: {},
         labStates: {},
         openChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true },
-        theme: readJson('wiki_theme_v2', 'dark'),
+        theme: readJson('wiki_theme_v3', 'light'),
         scale: readJson('wiki_scale_v2', 1)
       };
 
@@ -875,12 +1138,30 @@
       // =======================================================================
       function renderJumpBar(cmpLabel) {
         return '<nav class="jump-bar" aria-label="단원 내 빠른 이동">' +
+          '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-videos\')">유튜브 영상</button>' +
           '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-diagram\')">도식</button>' +
           '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-compare\')">' + esc(cmpLabel || '비교 & 오해') + '</button>' +
           '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-lab\')">체험하기</button>' +
           '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-tools\')">추천 도구 · 요약</button>' +
-          '<button type="button" class="jump-btn" onclick="jumpTo(\'sec-videos\')">유튜브 영상</button>' +
+          '<button type="button" class="jump-btn slide-on" onclick="toggleSlides(true)">슬라이드로 보기</button>' +
         '</nav>';
+      }
+
+      function visualOf(uid) { return (window.WIKI_VISUALS || {})[uid] || { scene: [] }; }
+      function photoImg(id, w) {
+        return '<img src="https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=75" alt="" onerror="this.remove()" />';
+      }
+      function renderCoverArt(uid) {
+        var v = visualOf(uid);
+        return '<div class="cover-art">' + (v.photo ? photoImg(v.photo, 900) : '') + '</div>';
+      }
+      // '비유 = 실제 개념' 을 실제 개념은 크게, 비유는 작게 보여준다
+      function renderScene(uid, text) {
+        var v = visualOf(uid);
+        return '<div class="plate"><div class="plate-h">비유로 먼저 이해하기</div><div class="plate-row ' + (v.link === 'vs' ? 'vs' : '') + '">' + v.scene.map(function (x) {
+          var p = x.split(' = ');
+          return '<div class="plate-it"><b>' + esc(p[1] || p[0]) + '</b>' + (p[1] ? '<span>' + esc(p[0]) + '</span>' : '') + '</div>';
+        }).join('') + '</div>' + (text ? '<p class="plate-txt">' + safeInline(text) + '</p>' : '') + '</div>';
       }
 
       // 7장 실습별 목표와 연결 단원 (need: 먼저, real: 실제 자료 넣기 전, ref: 막힐 때)
@@ -928,9 +1209,7 @@
 
       function renderHeroSection(u, headline, sub, heroRows, terms) {
         var mod = WIKI.UNITS[u.id] || {};
-        var analogyHtml = mod.analogy
-          ? '<div class="analogy-card"><div class="analogy-tag">' + esc(mod.analogy.tag) + '</div><div class="analogy-text">' + safeInline(mod.analogy.text) + '</div></div>'
-          : '';
+        var analogyHtml = renderScene(u.id, mod.analogy && mod.analogy.text);
         var rowsHtml = (heroRows && heroRows.length)
           ? '<div class="hero-points">' + heroRows.map(function (r) {
               return '<div class="hero-pt"><div class="hero-pt-k">' + safeInline(r.k) + '</div><div class="hero-pt-v">' + r.v + '</div></div>';
@@ -943,9 +1222,11 @@
             }).join('') + '</div>'
           : '';
         return '<header class="hero-block">' +
-          '<div class="eyebrow">CHAPTER 0' + u.ch + ' · ' + esc(u.chTitle) + ' · ' + esc(u.id) + (u.mode ? ' · ' + esc(u.mode) : '') + '</div>' +
-          '<h1 class="hero-title">' + headline + '</h1>' +
-          '<p class="hero-sub">' + safeInline(sub) + '</p>' +
+          '<div class="cover"><div class="cover-txt">' +
+            '<div class="cover-tag"><b>' + esc(u.id) + '</b>' + esc(u.title) + '</div>' +
+            '<h1 class="hero-title">' + String(headline).replace(/\s*<br\s*\/?>\s*/g, ' ') + '</h1>' +
+            '<p class="hero-sub">' + safeInline(sub) + '</p>' +
+          '</div>' + renderCoverArt(u.id) + '</div>' +
           analogyHtml +
           rowsHtml +
           termsHtml +
@@ -1030,7 +1311,7 @@
         if (!vids.length) return '';
         return '<section id="sec-videos" class="section-block">' +
           '<div class="eyebrow">RECOMMENDED VIDEOS · 원제목 유지 · 구간 바로 재생</div>' +
-          '<h2 class="sec-title">함께 보면 이해가 빨라지는 추천 유튜브 영상</h2>' +
+          '<h2 class="sec-title">이 단원과 함께 볼 유튜브 영상</h2>' +
           '<div class="yt-grid">' +
             vids.map(function (v) {
               var url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + (v.start ? '&t=' + v.start + 's' : '');
@@ -1039,6 +1320,7 @@
                 : '';
               var lvCol = v.level === '대표' ? 'var(--green)' : (v.level === '심화' ? 'var(--amber)' : 'var(--blue)');
               return '<a class="yt-card" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
+                '<div class="yt-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg" alt="" onerror="this.remove()" /></div><div class="yt-body">' +
                 '<div class="yt-meta">' +
                   (v.level ? '<span style="color:' + lvCol + ';">[' + esc(v.level) + ']</span>' : '') +
                   '<span style="color:var(--text-3);">' + esc(v.ch || 'YouTube') + '</span>' +
@@ -1047,7 +1329,7 @@
                 '</div>' +
                 '<div class="yt-title">' + esc(v.title) + '</div>' +
                 (v.note ? '<div class="yt-note">' + esc(v.note) + '</div>' : '') +
-                '<div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:auto;">유튜브에서 바로 보기 ↗</div>' +
+                '<div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:auto;">유튜브에서 바로 보기 ↗</div></div>' +
               '</a>';
             }).join('') +
           '</div>' +
@@ -1059,7 +1341,7 @@
         if (!q) return '';
         var picked = state.quizPicked[uid];
         return '<section class="quiz-card">' +
-          '<div class="eyebrow" style="margin-bottom:4px;">QUICK CHECK · 상황 판단 확인 문제</div>' +
+          '<div style="font-size:15px;color:var(--text-3);margin-bottom:8px;">확인 문제</div>' +
           '<div style="font-size:15.5px;font-weight:700;line-height:1.5;">' + esc(q.q) + '</div>' +
           '<div class="quiz-opts">' +
             q.opts.map(function (opt, idx) {
@@ -1098,68 +1380,164 @@
       // =======================================================================
       // 7. HOME VIEW & FALLBACK UNIT VIEW
       // =======================================================================
+      var HOME_COURSES = [
+        { t: '회의록과 보고서를 빨리 쓰고 싶다', ids: ['2-4', '2-6', '7-2'] },
+        { t: '엑셀 반복 작업을 없애고 싶다', ids: ['5-1', '5-3', '7-1', '7-8'] },
+        { t: '기밀 자료를 안전하게 AI로 다루고 싶다', ids: ['3-1', '3-5', '3-6', '7-3'] },
+        { t: 'AI 여러 개에 일을 나눠 맡기고 싶다', ids: ['4-3', '4-4', '4-5', '4-6'] }
+      ];
+      var CH_COVER = ['1-7', '2-7', '3-2', '4-2', '5-1', '6-2', '7-4'];
+
       function renderHome() {
         var loadedCnt = ALL_LESSONS.filter(function (l) { return !!WIKI.UNITS[l.id]; }).length;
         var doneCnt = ALL_LESSONS.filter(function (l) { return !!state.completed[l.id]; }).length;
-        var glossCnt = Object.keys(GLOSSARY).length;
-
-        return '<section class="hero-block">' +
-          '<div class="eyebrow">PERSONAL IT · AI ENCYCLOPEDIA · 7 CHAPTERS · 57 UNITS · 2026-12 EDITION</div>' +
-          '<h1 class="hero-title">기밀은 내 PC 안에서 지키고,<br/>반복 업무는 파이썬과 AI에 맡기는 실전 백과사전</h1>' +
-          '<p class="hero-sub">1~6장은 쉬운 카페·택배 예시로 IT·AI·로컬·에이전트·개발 도구의 핵심 원리를 익히고, 7장은 실제 업무에 바로 이어지는 엑셀·문서·도면·로그·Outlook 통합 자동화 시스템(<code>run_all.py</code>)을 직접 완성합니다.</p>' +
-          '<div class="btn-row">' +
-            '<button type="button" class="pill-btn primary" onclick="openUnit(\'7-1\')">추천 1순위: 7-1 엑셀 자동 정리부터 시작 →</button>' +
-            '<button type="button" class="pill-btn" onclick="openUnit(\'1-1\')">1-1 기초부터 차근차근 보기</button>' +
-            '<button type="button" class="pill-btn" onclick="openTerm(\'RAG\')">용어 사전 (' + glossCnt + '개)</button>' +
-          '</div>' +
+        var next = ALL_LESSONS.find(function (l) { return !state.completed[l.id]; }) || ALL_LESSONS[0];
+        function row(id) {
+          var l = ALL_LESSONS.find(function (x) { return x.id === id; });
+          return '<button type="button" class="row-link" onclick="openUnit(\'' + id + '\')"><span>' + id + '</span>' + esc(l.title) + (state.completed[id] ? '<i>완료</i>' : '') + '</button>';
+        }
+        return '<section class="front"><div class="front-txt"><div>' +
+            '<h1>기밀은 내 PC에,<br/>반복 업무는 AI에게</h1>' +
+            '<p>컴퓨터의 기본 원리에서 시작해 엑셀, 메일, 도면을 처리하는 업무 시스템을 직접 만드는 데까지 갑니다. 처음 배우는 사람을 위해 모든 개념을 비유와 그림으로 풀었습니다.</p></div>' +
+            '<div><div class="btn-row"><button type="button" class="pill-btn primary" onclick="openUnit(\'' + next.id + '\')">' + (doneCnt ? next.id + ' 이어서 배우기' : '1-1부터 시작하기') + '</button>' +
+            '<button type="button" class="pill-btn" onclick="openUnit(\'7-1\')">엑셀 자동화부터 해보기</button></div>' +
+            '<div class="home-stat">' + ALL_LESSONS.length + '개 단원 가운데 ' + doneCnt + '개 완료, 용어 ' + Object.keys(GLOSSARY).length + '개 수록</div></div>' +
+          '</div><div class="front-img">' + photoImg('1497215728101-856f4ea42174', 1200) + '</div></section>' +
           (loadedCnt < ALL_LESSONS.length
-            ? '<div class="tip-box" style="margin-top:16px;border-left:3px solid var(--amber);"><strong>모듈 로드 안내:</strong> 현재 브라우저에서 ' + loadedCnt + ' / ' + ALL_LESSONS.length + '개 단원 모듈이 로드되었습니다. (단독 HTML 미리보기 환경에서는 외부 <code>units/ch1.js~ch7.js</code> 파일이 함께 열리지 않을 수 있으며, GitHub Pages 또는 로컬 폴더에 <code>index.html</code>과 <code>units/</code> 폴더를 함께 두면 57개 단원 전체가 정상 표시됩니다.)</div>'
-            : '<div class="tip-box" style="margin-top:16px;border-left:3px solid var(--green);"><strong>전체 모듈 로드 완료:</strong> 7개 챕터 · 57개 단원 · 용어 사전 ' + glossCnt + '개 · 학습 완료 ' + doneCnt + ' / 57</div>') +
-        '</section>' +
-
-        '<section class="section-block">' +
-          '<div class="eyebrow">4-STAGE SELF-STUDY PATH · 내 목표에 맞는 추천 학습 경로</div>' +
-          '<h2 class="sec-title">처음이시라면 아래 4가지 코스 중 하나를 골라 바로 시작하세요</h2>' +
-          '<div class="home-grid">' +
-            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 1 · 문서·요약 입문</div><div style="font-size:15.5px;font-weight:800;">회의록 · 보고서 초안</div><div style="font-size:13px;color:var(--text-2);">프롬프트 10선 → 환각 방지 → 3칸 회의록 초안 완성</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'2-4\')">2-4</button><button type="button" class="path-btn" onclick="openUnit(\'2-6\')">2-6</button><button type="button" class="path-btn" onclick="openUnit(\'7-2\')">7-2</button></div></div>' +
-            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 2 · PC 자동화</div><div style="font-size:15.5px;font-weight:800;">파이썬 엑셀 · 통합 실행</div><div style="font-size:13px;color:var(--text-2);">VS Code → 터미널 → 가상환경 → 엑셀 판정 → run_all.py</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'5-1\')">5-1</button><button type="button" class="path-btn" onclick="openUnit(\'5-3\')">5-3</button><button type="button" class="path-btn" onclick="openUnit(\'7-1\')">7-1</button><button type="button" class="path-btn" onclick="openUnit(\'7-8\')">7-8</button></div></div>' +
-            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 3 · 사내 기밀 로컬 AI</div><div style="font-size:15.5px;font-weight:800;">오프라인 로컬 AI · RAG</div><div style="font-size:13px;color:var(--text-2);">VRAM 계산 → Ollama/LM Studio → 보안 → 로컬 문서 RAG</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'3-1\')">3-1</button><button type="button" class="path-btn" onclick="openUnit(\'3-5\')">3-5</button><button type="button" class="path-btn" onclick="openUnit(\'3-6\')">3-6</button><button type="button" class="path-btn" onclick="openUnit(\'7-3\')">7-3</button></div></div>' +
-            '<div class="home-card"><div class="eyebrow" style="margin:0;">코스 4 · 에이전트 · AI 사무소</div><div style="font-size:15.5px;font-weight:800;">MCP · 멀티 에이전트 · 자동화</div><div style="font-size:13px;color:var(--text-2);">내 MCP 제작 → AI 사무소 → 작업 스케줄러/n8n → HITL</div><div class="btn-row" style="margin-top:auto;"><button type="button" class="path-btn" onclick="openUnit(\'4-3\')">4-3</button><button type="button" class="path-btn" onclick="openUnit(\'4-4\')">4-4</button><button type="button" class="path-btn" onclick="openUnit(\'4-5\')">4-5</button><button type="button" class="path-btn" onclick="openUnit(\'4-6\')">4-6</button></div></div>' +
-          '</div>' +
-        '</section>' +
-
-        '<section class="section-block">' +
-          '<div class="eyebrow">3-SECOND SECURITY CHECK · 자료 입력 전 3초 보안 판단표</div>' +
-          '<div class="card-panel">' +
-            '<table class="cmp-table">' +
-              '<thead><tr><th>자료 등급</th><th>예시</th><th>허용 AI 환경</th></tr></thead>' +
-              '<tbody>' +
-                '<tr><td><strong style="color:var(--red);">1급 대외비</strong></td><td>거래처 단가, 배합비, 도면, 고객·직원 개인정보</td><td><strong>내 PC 로컬 AI (<code>OLLAMA_NO_CLOUD=1</code>) 또는 사내 서버만</strong> (예외 시 보안팀 서면 승인)</td></tr>' +
-                '<tr><td><strong style="color:var(--amber);">2급 사내 한정</strong></td><td>장애 로그, 일반 회의 메모</td><td>이름·이메일 마스킹 후 회사 정책 허용 환경 사용</td></tr>' +
-                '<tr><td><strong style="color:var(--green);">3급 공개 자료</strong></td><td>공개 안내문, 파이썬 문법, 가상 연습 자료</td><td>일반 클라우드 AI 활용 가능 (학습 제외 권장 · 유료 ISO 규격 원문 제외)</td></tr>' +
-              '</tbody>' +
-            '</table>' +
-          '</div>' +
-        '</section>' +
-
-        '<section class="section-block">' +
-          '<div class="eyebrow">ALL 7 CHAPTERS · 전체 57개 단원 바로가기</div>' +
-          '<h2 class="sec-title">챕터별 학습 지도</h2>' +
-          '<div class="home-ch-grid">' +
+            ? '<div class="tip-box" style="margin-bottom:28px;"><strong>단원 파일 확인:</strong> ' + ALL_LESSONS.length + '개 중 ' + loadedCnt + '개만 열렸습니다. 앱 미리보기 창이라면 파일 탐색기에서 더블클릭해 크롬이나 엣지로 열어 주세요.</div>'
+            : '') +
+          '<section class="section-block"><h2 class="sec-title">목적에 맞춰 골라 읽기</h2><div class="goals">' +
+            HOME_COURSES.map(function (c) { return '<div><h3>' + c.t + '</h3>' + c.ids.map(row).join('') + '</div>'; }).join('') +
+          '</div></section>' +
+          '<section class="section-block"><h2 class="sec-title">AI에 자료를 넣기 전에 확인할 등급</h2><table class="cmp-table grade"><thead><tr><th>등급</th><th>해당 자료</th><th>쓸 수 있는 AI</th></tr></thead><tbody>' +
+            '<tr><td style="color:var(--red);">1급 대외비</td><td>거래처 단가, 배합비, 도면, 고객·직원 개인정보</td><td>내 PC 로컬 AI(<code>OLLAMA_NO_CLOUD=1</code>)나 사내 서버만. 예외는 보안팀 서면 승인</td></tr>' +
+            '<tr><td style="color:var(--amber);">2급 사내 한정</td><td>장애 로그, 일반 회의 메모</td><td>이름과 이메일을 가린 뒤 회사가 허용한 AI</td></tr>' +
+            '<tr><td style="color:var(--green);">3급 공개 자료</td><td>공개 안내문, 파이썬 문법, 가상 연습 자료</td><td>일반 클라우드 AI. 학습 제외 권장, 유료 ISO 규격 원문은 제외</td></tr>' +
+          '</tbody></table></section>' +
+          '<section class="section-block"><h2 class="sec-title">전체 목차</h2>' +
             CURRICULUM.map(function (c) {
               var chDone = c.lessons.filter(function (l) { return !!state.completed[l.id]; }).length;
-              return '<button type="button" class="ch-card" onclick="openUnit(\'' + c.lessons[0].id + '\')">' +
-                '<div style="display:flex;justify-content:space-between;width:100%;align-items:center;">' +
-                  '<span class="eyebrow" style="margin:0;">CHAPTER 0' + c.ch + '</span>' +
-                  '<span class="t-badge">' + chDone + ' / ' + c.lessons.length + ' 완료</span>' +
-                '</div>' +
-                '<div style="font-size:17px;font-weight:800;color:var(--text-1);">' + esc(c.title) + '</div>' +
-                '<div style="font-size:13px;color:var(--text-2);line-height:1.55;">' + esc(c.desc) + '</div>' +
-              '</button>';
+              return '<div class="toc"><div>' + photoImg(visualOf(CH_COVER[c.ch - 1]).photo, 480) + '</div><div><h3>' + c.ch + '장 ' + esc(c.title) + '<small>' + (chDone ? chDone + ' / ' : '') + c.lessons.length + '개 단원</small></h3><div class="toc-list">' +
+                c.lessons.map(function (l) { return row(l.id); }).join('') + '</div></div></div>';
             }).join('') +
-          '</div>' +
-        '</section>';
+          '</section>';
       }
+
+      // -----------------------------------------------------------------------
+      // 화면을 그린 뒤 덧붙이는 기능: 챕터 색 · 도식 재생 · 답 펼치기 · 슬라이드 보기
+      // -----------------------------------------------------------------------
+      var playTimer = null;
+      function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; } }
+
+      function decorate(el) {
+        var isUnit = state.view === 'unit' && !!state.unitId;
+        el.setAttribute('data-view', isUnit ? 'unit' : state.view);
+        if (isUnit) el.setAttribute('data-ch', state.unitId.charAt(0)); else el.removeAttribute('data-ch');
+        if (!isUnit || state.playUid !== state.unitId) { stopPlay(); state.playStep = -1; state.playUid = state.unitId; state.qaOpen = {}; }
+        document.body.classList.toggle('slide-mode', isUnit && !!state.slides);
+        if (!isUnit) return;
+
+        var vid = el.querySelector('#sec-videos'), head = el.querySelector('.hero-block');
+        if (vid && head) head.parentNode.insertBefore(vid, head.nextSibling);
+
+        Array.prototype.forEach.call(el.querySelectorAll('.qa-item'), function (q, i) {
+          q.setAttribute('role', 'button');
+          q.setAttribute('tabindex', '0');
+          q.setAttribute('aria-expanded', state.qaOpen[i] ? 'true' : 'false');
+          q.onclick = function (e) {
+            if (e.target.closest('a, button')) return;
+            state.qaOpen[i] = !state.qaOpen[i];
+            q.setAttribute('aria-expanded', state.qaOpen[i] ? 'true' : 'false');
+          };
+          q.onkeydown = function (e) { if (e.target === q && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); q.click(); } };
+        });
+
+        Array.prototype.forEach.call(el.querySelectorAll('.lab-head > span:nth-child(2)'), function (t) {
+          if (/^[A-Z0-9 &·\-\/().:+]+$/.test(t.textContent.trim())) t.style.display = 'none';
+        });
+
+        var box = el.querySelector('#sec-diagram .diag-box');
+        if (box && box.querySelector('.svg-node')) {
+          var p = document.createElement('div');
+          p.className = 'player';
+          p.id = 'diagPlayer';
+          box.parentNode.insertBefore(p, box.nextSibling);
+          drawPlayer();
+        }
+        if (state.slides) drawSlides();
+      }
+
+      function drawPlayer() {
+        var p = document.getElementById('diagPlayer');
+        var pops = (WIKI.UNITS[state.unitId] || {}).popups || [];
+        if (!p || !pops.length) return;
+        var i = state.playStep, cur = pops[i];
+        p.innerHTML = '<div class="player-ctl"><button type="button" class="player-play" onclick="playDiagram()">' + (playTimer ? '멈춤' : '순서대로 보기') + '</button><div class="player-dots">' +
+          pops.map(function (_, k) { return '<button type="button" class="player-dot ' + (k === i ? 'on' : '') + '" aria-label="' + (k + 1) + '단계 보기" onclick="showStep(' + k + ')">' + (k + 1) + '</button>'; }).join('') + '</div></div>' +
+          '<div class="player-cap" aria-live="polite">' + (cur
+            ? '<b>' + safeInline(cur.title) + '</b><span>' + safeInline(cur.desc) + '</span>'
+            : '<b>그림이 어떻게 움직이는지 따라가 보세요</b><span>재생을 누르면 한 단계씩 밝아지면서 설명이 나옵니다.</span>') + '</div>';
+        var svg = document.querySelector('#sec-diagram .diag-svg');
+        svg.classList.toggle('playing', !!cur);
+        Array.prototype.forEach.call(svg.querySelectorAll('.svg-node'), function (n) {
+          var m = (n.getAttribute('onclick') || '').match(/,\s*(\d+)\s*\)/);
+          n.classList.toggle('now', !!m && +m[1] === i);
+        });
+      }
+      window.showStep = function (k) { stopPlay(); state.playStep = k; drawPlayer(); };
+      window.playDiagram = function () {
+        var n = ((WIKI.UNITS[state.unitId] || {}).popups || []).length;
+        if (playTimer) { stopPlay(); drawPlayer(); return; }
+        state.playStep = state.playStep >= n - 1 ? 0 : state.playStep + 1;
+        playTimer = setInterval(function () {
+          if (state.playStep >= n - 1) { stopPlay(); drawPlayer(); return; }
+          state.playStep++;
+          drawPlayer();
+        }, 5000);
+        drawPlayer();
+      };
+
+      function slideGroups() {
+        var out = [];
+        Array.prototype.forEach.call(document.getElementById('mainContent').children, function (c) {
+          if (c.classList.contains('jump-bar')) return;
+          if (c.classList.contains('article-footer') && out.length) { out[out.length - 1].els.push(c); return; }
+          var h = c.querySelector('.sec-title');
+          out.push({ id: c.id, label: c.classList.contains('hero-block') ? '표지와 핵심' : c.classList.contains('quiz-card') ? '확인 문제' : ({ 'sec-diagram': '그림으로 보기', 'sec-compare': '비교와 오해', 'sec-lab': '직접 해보기', 'sec-tools': '도구와 요약', 'sec-videos': '추천 영상' })[c.id] || (h ? h.textContent : '전체 그림'), els: [c] });
+        });
+        return out;
+      }
+      function drawSlides() {
+        var g = slideGroups();
+        state.slide = Math.max(0, Math.min(g.length - 1, state.slide || 0));
+        g.forEach(function (x, i) { x.els.forEach(function (e) { e.classList.toggle('deck-on', i === state.slide); }); });
+        var idx = ALL_LESSONS.findIndex(function (x) { return x.id === state.unitId; });
+        document.getElementById('deckLabel').textContent = (state.slide + 1) + ' / ' + g.length + ' · ' + g[state.slide].label;
+        document.getElementById('deckFill').style.width = ((state.slide + 1) / g.length * 100) + '%';
+        document.getElementById('deckPrev').disabled = state.slide === 0;
+        var last = state.slide === g.length - 1;
+        document.getElementById('deckNext').textContent = !last ? '다음' : idx < ALL_LESSONS.length - 1 ? '다음 단원' : '홈으로';
+      }
+      window.toggleSlides = function (on) {
+        var id = null;
+        if (!on) { var g = slideGroups()[state.slide]; id = g && g.id; }
+        state.slides = on;
+        state.slide = 0;
+        renderMain();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (id) document.getElementById(id).scrollIntoView({ behavior: 'instant' });
+      };
+      window.moveSlide = function (d) {
+        var n = slideGroups().length;
+        if (d > 0 && state.slide >= n - 1) {
+          var idx = ALL_LESSONS.findIndex(function (x) { return x.id === state.unitId; });
+          if (idx < ALL_LESSONS.length - 1) openUnit(ALL_LESSONS[idx + 1].id); else openHome();
+          return;
+        }
+        state.slide = Math.max(0, state.slide + d);
+        drawSlides();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
 
       // 용어 전용 화면: 보던 단원(returnTo)을 기억했다가 버튼으로 되돌아간다
       function readReturnTo() {
@@ -1203,8 +1581,8 @@
           '<div class="eyebrow">CHAPTER 0' + u.ch + ' · ' + esc(u.chTitle) + ' · ' + esc(u.id) + '</div>' +
           '<h1 class="hero-title">' + esc(u.title) + '</h1>' +
           '<div class="tip-box" style="border-left:3px solid var(--amber);">' +
-            '<strong>단원 모듈(<code>units/ch' + u.ch + '.js</code>)이 아직 로드되지 않았습니다.</strong><br/>' +
-            'GitHub 저장소나 로컬 폴더에 <code>index.html</code>과 같은 위치의 <code>units/ch' + u.ch + '.js</code> 파일이 업로드되어 있는지 확인한 뒤 강력 새로고침(<code>Ctrl + Shift + R</code>)해 주세요.' +
+            '<strong>이 창에서는 단원 내용과 영상을 불러오지 못했습니다.</strong><br/>' +
+            '앱의 파일 미리보기에서는 <code>units</code> 폴더가 막혀 본문이 비어 보일 수 있습니다. 파일 탐색기에서 이 파일을 더블클릭해 크롬이나 엣지로 열어 주세요. 그래도 비어 있으면 <code>units/ch' + u.ch + '.js</code> 파일이 있는지 확인해 주세요.' +
           '</div>' +
         '</section>' + renderArticleFooter(u);
       }
@@ -1254,7 +1632,7 @@
           });
           if (q && !lessons.length) return '';
           var isOpen = q ? true : !!state.openChapters[c.ch];
-          return '<div class="sb-ch">' +
+          return '<div class="sb-ch" data-ch="' + c.ch + '">' +
             '<button type="button" class="sb-ch-head" onclick="toggleChapter(' + c.ch + ')">' +
               '<span><span class="sb-ch-num">CH0' + c.ch + '</span>' + esc(c.title) + '</span>' +
               '<span style="font-size:11px;color:var(--text-3);">' + (isOpen ? '▾' : '▸') + '</span>' +
@@ -1299,6 +1677,7 @@
         } catch (err) {
           el.innerHTML = '<div class="tip-box" style="border-left:3px solid var(--red);"><strong>화면 렌더링 중 오류가 발생했습니다:</strong><br/>' + esc(err && err.message ? err.message : String(err)) + '</div>';
         }
+        decorate(el);
         renderSidebar();
       }
 
@@ -1324,6 +1703,7 @@
             state.view = 'unit';
             state.unitId = uid;
             if (!resume) {
+              state.slide = 0;
               state.toolFilter = 'all';
               state.toolExpanded = false;
             }
@@ -1483,7 +1863,7 @@
 
       window.toggleTheme = function () {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        writeJson('wiki_theme_v2', state.theme);
+        writeJson('wiki_theme_v3', state.theme);
         applyTheme();
       };
 
@@ -1501,7 +1881,15 @@
       window.addEventListener('popstate', hideModal);
       window.addEventListener('hashchange', applyRouteFromHash);
       window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Escape') {
+          if (isModalOpen()) closeModal();
+          else if (document.body.classList.contains('slide-mode')) toggleSlides(false);
+          return;
+        }
+        if (!document.body.classList.contains('slide-mode') || isModalOpen() || e.ctrlKey || e.altKey || e.metaKey) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); moveSlide(1); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); moveSlide(-1); }
       });
 
       applyTheme();
@@ -1513,13 +1901,14 @@
   </script>
 
   <!-- CHAPTER MODULES & YOUTUBE VIDEO OVERRIDE (v=20261228f) -->
-  <script src="./units/ch1.js?v=20261229a"></script>
-  <script src="./units/ch2.js?v=20261229a"></script>
-  <script src="./units/ch3.js?v=20261229a"></script>
-  <script src="./units/ch4.js?v=20261229a"></script>
-  <script src="./units/ch5.js?v=20261229a"></script>
-  <script src="./units/ch6.js?v=20261229a"></script>
-  <script src="./units/ch7.js?v=20261229a"></script>
-  <script src="./units/videos.js?v=20261229a"></script>
+  <script src="./units/visuals.js?v=20261229c"></script>
+  <script src="./units/ch1.js?v=20261229c"></script>
+  <script src="./units/ch2.js?v=20261229c"></script>
+  <script src="./units/ch3.js?v=20261229c"></script>
+  <script src="./units/ch4.js?v=20261229c"></script>
+  <script src="./units/ch5.js?v=20261229c"></script>
+  <script src="./units/ch6.js?v=20261229c"></script>
+  <script src="./units/ch7.js?v=20261229c"></script>
+  <script src="./units/videos.js?v=20261229c"></script>
 </body>
 </html>

@@ -407,7 +407,7 @@
       mkTool('파이썬 엑셀 · 표 처리 표준', 'Python (`pandas` + `openpyxl` + `matplotlib`)', ['입문 1순위', '오픈소스 무료', '윈도우 실행 가능'],
         '폴더 안 수십 개 엑셀·CSV 병합, 필수 열·빈칸·문자열 안전 판정, 재질별 평균·표준편차 그래프까지 내 PC 오프라인에서 처리합니다.',
         '7-1 쉬운 연습부터 실제 시험·품질 데이터 반복 정리까지 모든 표 자동화의 기본 엔진으로 쓸 때',
-        '5-3 가상환경(`.venv`)을 켠 뒤 `python -m pip install pandas openpyxl pillow matplotlib` 한 줄로 준비하세요.',
+        '3-3 가상환경(`.venv`)을 켠 뒤 `python -m pip install pandas openpyxl pillow matplotlib` 한 줄로 준비하세요.',
         '결과 엑셀 파일(`판정결과.xlsx`)이 엑셀 프로그램에 열려 있으면 저장 권한 오류가 나므로 닫고 실행하세요.'),
       mkTool('코딩 없는 엑셀 내장 병합', 'Microsoft Excel Power Query (데이터 가져오기)', ['노코드 대안', '엑셀 기본 내장', '윈도우 실행 가능'],
         '파이썬 설치가 어려운 PC에서도 엑셀 상단 [데이터 → 폴더에서 가져오기]로 폴더 안의 여러 엑셀 파일을 클릭만으로 자동 병합·갱신합니다.',
@@ -474,7 +474,7 @@
         ],
         labDesc: '아래 순서를 그대로 따라 하세요: ① 빈 연습 폴더 열기 → ② 패키지 설치 → ③ [1단계 make_practice.py] 먼저 실행 → ④ [2단계 judge.py] 실행 → ⑤ 정답 대조 후 아래 ③ 심화 레시피(`test_log.csv`) 실행!',
         practice: {
-          prep: '1) VS Code에서 빈 연습 폴더를 열고 가상환경(5-3) 활성화<br/>2) 터미널에 <code>python -m pip install pandas openpyxl pillow matplotlib</code> 설치<br/>3) 아래 <strong>[1단계 make_practice.py]</strong>를 먼저 복사·실행해 <code>raw_data/</code> 엑셀 3개, <code>test_log.csv</code>, 메뉴 이미지 2장, <code>kiosk.log</code>를 생성하세요.',
+          prep: '1) VS Code에서 빈 연습 폴더를 열고 가상환경(3-3) 활성화<br/>2) 터미널에 <code>python -m pip install pandas openpyxl pillow matplotlib</code> 설치<br/>3) 아래 <strong>[1단계 make_practice.py]</strong>를 먼저 복사·실행해 <code>raw_data/</code> 엑셀 3개, <code>test_log.csv</code>, 메뉴 이미지 2장, <code>kiosk.log</code>를 생성하세요.',
           easyDesc: '강남점·홍대점·판교점 매출 엑셀 3개(빈칸 1건 포함)를 합치고, 필수 열과 숫자 형식을 검증한 뒤 판매수량 20개 미만 또는 평점 4.0 미만 행을 표시합니다.',
           easyBtn: '② judge.py 복사',
           easyCode: EASY_7_1_CODE,
@@ -593,14 +593,14 @@
     popups: [
       { step: '01 · 녹음 사전 동의 (필수!)', title: '참석자에게 녹음과 AI 처리를 미리 알리고 동의 받기', desc: '회의 녹음과 AI 전사를 쓰기 전에는 반드시 <strong>참석자 모두에게 녹음 사실과 AI 요약 처리 목적을 미리 알리고 동의</strong>를 받아야 합니다. 기밀 회의는 외부 녹음 앱 대신 로컬 전사(`faster-whisper`) + 로컬 AI를 쓰세요.', ex: '개인정보·보안 수칙: 동의 없는 몰래 녹음이나 기밀 회의의 외부 클라우드 업로드는 사내 규정·법적 위험이 큽니다.' },
       { step: '02 · 입력 없으면 생성 금지', title: '빈 재료에서 그럴듯한 거짓 보고서 막기', desc: '입력 자료가 비어 있거나 불명확할 때는 AI가 억지로 내용을 채워 넣지 않고 중단하거나 "확인 필요(미정)"로 비워 두어야 합니다.', ex: '검수 테스트: 7-2 쉬운 연습에서 "딸기 납품 업체 비교"의 담당자가 "미정"으로 나오면 합격, 가짜 이름이 붙으면 환각!' },
-      { step: '03 · 3칸 표준 출력 틀', title: '[결정사항] · [할 일(담당·기한)] · [미정]', desc: '긴 줄글 요약은 나중에 다시 보기 어렵습니다. 3개 고정 표로 나누어 출력하게 하면 주간보고서로 옮기기 쉽고 누락된 담당자가 바로 눈에 띕니다.', ex: '멀티 에이전트 연계: 4-5의 로컬 작성자→검수자 2인조 파이썬 코드를 쓰면 메모에 없는 환각을 한 번 더 잡아줍니다.' },
-      { step: '04 · 공유 범위 분리', title: '내부 주간보고 vs 협력사 공유본 분리 검수', desc: '협력사에 보낼 초안에는 내부 단가·내부 이슈가 섞이지 않도록 별도 템플릿으로 만들고, 발송 전 사람이 받는 사람·숫자·날짜를 최종 확인합니다.', ex: '보안 원칙: 실제 사내 회의 메모는 반드시 3-5 로컬 AI(`OLLAMA_NO_CLOUD=1`)에서 처리하세요.' }
+      { step: '03 · 3칸 표준 출력 틀', title: '[결정사항] · [할 일(담당·기한)] · [미정]', desc: '긴 줄글 요약은 나중에 다시 보기 어렵습니다. 3개 고정 표로 나누어 출력하게 하면 주간보고서로 옮기기 쉽고 누락된 담당자가 바로 눈에 띕니다.', ex: '멀티 에이전트 연계: 5-5의 로컬 작성자→검수자 2인조 파이썬 코드를 쓰면 메모에 없는 환각을 한 번 더 잡아줍니다.' },
+      { step: '04 · 공유 범위 분리', title: '내부 주간보고 vs 협력사 공유본 분리 검수', desc: '협력사에 보낼 초안에는 내부 단가·내부 이슈가 섞이지 않도록 별도 템플릿으로 만들고, 발송 전 사람이 받는 사람·숫자·날짜를 최종 확인합니다.', ex: '보안 원칙: 실제 사내 회의 메모는 반드시 4-5 로컬 AI(`OLLAMA_NO_CLOUD=1`)에서 처리하세요.' }
     ],
     tools: [
       mkTool('사내 기밀 회의 오프라인 전사 + 요약', 'faster-whisper + 로컬 Ollama (`OLLAMA_NO_CLOUD=1`)', ['1급 보안 추천', '오픈소스 무료', '윈도우 실행 가능'],
         '외부 서버에 음성 파일이나 회의 내용을 한 글자도 보내지 않고, 내 PC에서 음성→텍스트 변환(`faster-whisper`)과 3칸 회의록 정리(로컬 Ollama)를 끝냅니다.',
         '기밀 기술 회의나 사내 전략 회의를 외부 녹음 서비스 없이 안전하게 정리할 때',
-        '참석자 사전 동의를 받은 뒤 녹음 파일을 `faster-whisper`로 텍스트화하고 4-5의 로컬 작성·검수 코드로 정리하세요.',
+        '참석자 사전 동의를 받은 뒤 녹음 파일을 `faster-whisper`로 텍스트화하고 5-5의 로컬 작성·검수 코드로 정리하세요.',
         '기밀 회의일수록 작업 후 불필요한 원본 음성 파일은 사내 보관 규정에 맞춰 정리하세요.'),
       mkTool('한국어 음성 전사 입문 (비기밀용)', '네이버 클로바노트 (무료 월 한도)', ['비기밀 연습', '무료 한도', '외부 통신'],
         '한국어 화자 분리와 받아쓰기 품질이 좋아 비기밀 강의나 공개 세미나 메모를 텍스트로 뽑는 데 널리 쓰입니다.',
@@ -631,11 +631,11 @@
       var draft = buildDraft7_2(s);
       return buildUnitPage(u, wiki, {
         headline: '회의록·주간보고서 자동화의 핵심은<br/>"녹음 사전 동의 · 입력 없으면 중단 · 없는 정보는 미정 표기"입니다.',
-        sub: '가상 카페 회의 메모로 먼저 환각 없는 3칸 표 만들기를 성공해 보고, 실제 회사 회의 메모를 넣을 때는 반드시 로컬 AI(3-5)로 전환해 안전하게 초안을 뽑습니다.',
+        sub: '가상 카페 회의 메모로 먼저 환각 없는 3칸 표 만들기를 성공해 보고, 실제 회사 회의 메모를 넣을 때는 반드시 로컬 AI(4-5)로 전환해 안전하게 초안을 뽑습니다.',
         heroRows: [
           { k: '개인정보 · 녹음 사전 동의 필수', v: '회의를 녹음하거나 AI로 전사할 때는 반드시 <strong>참석자에게 녹음과 AI 처리를 미리 알리고 동의</strong>를 받으세요.' },
           { k: '환각 차단 2대 규칙', v: '① 입력 자료가 0건이면 생성을 즉시 중단 ② 메모에 없는 담당자·날짜는 지어내지 말고 반드시 <strong>"미정"</strong>으로 표기!' },
-          { k: '가상 연습 → 로컬 AI 실제 적용', v: '아래 ② 쉬운 카페 메모는 어떤 AI로도 연습할 수 있지만, 실제 사내 회의 메모는 반드시 <strong>3-5 로컬 AI(`OLLAMA_NO_CLOUD=1`)</strong>에서 처리하세요.' }
+          { k: '가상 연습 → 로컬 AI 실제 적용', v: '아래 ② 쉬운 카페 메모는 어떤 AI로도 연습할 수 있지만, 실제 사내 회의 메모는 반드시 <strong>4-5 로컬 AI(`OLLAMA_NO_CLOUD=1`)</strong>에서 처리하세요.' }
         ],
         terms: ['프롬프트', '환각', '파이프라인', 'HITL'],
         diagTitle: '회의 메모·전사가 검증된 보고서 초안으로 바뀌는 4단계',
@@ -659,7 +659,7 @@
         ],
         labDesc: '① 쉬운 카페 회의 메모로 환각 없는 3칸 표를 먼저 확인한 뒤, ② 아래 체험실에서 입력 재료 스위치를 모두 껐을 때 생성이 안전하게 중단되는지도 직접 확인해 보세요.',
         practice: {
-          prep: '연습용 가상 메모는 어떤 AI 채팅창에서도 바로 해볼 수 있습니다. (※ 실제 회사 회의 메모를 넣기 전에는 3-1, 3-2, 3-5 로컬 AI를 먼저 준비하세요!)',
+          prep: '연습용 가상 메모는 어떤 AI 채팅창에서도 바로 해볼 수 있습니다. (※ 실제 회사 회의 메모를 넣기 전에는 4-1, 4-2, 4-5 로컬 AI를 먼저 준비하세요!)',
           easyDesc: '신메뉴 회의 메모 4줄을 복사해 AI에 넣고 [결정사항 / 할 일 / 미정] 3칸 표를 만들어 봅니다.',
           easyBtn: '② 쉬운 카페 메모·프롬프트 복사',
           easyCode: EASY_7_2_PROMPT,
@@ -735,8 +735,8 @@
     ],
     popups: [
       { step: '1단계 · 문서 청소 & 저작권', title: '폐기본(v1) 제거 + 유료 ISO 규격 약관 확인', desc: '구버전과 최신본을 같이 넣으면 AI가 헷갈려 옛 기준을 답합니다. 최신 유효본만 모으고, <strong>ISO·KS 같은 유료 규격 원문은 저작권과 온라인 열람 약관상 무단 AI 입력이 제한</strong>되므로 반드시 라이선스를 먼저 확인하세요.', ex: '실무 체크: 문서가 개정되면 기존 조각을 지우고 새 파일을 재색인(증분 업데이트)하는 담당자와 주기를 정해 두세요.' },
-      { step: '2단계 · 표 보존 전처리 (3-7)', title: 'Docling으로 PDF 표 → 마크다운 변환', desc: '단순 텍스트 추출기는 시험 기준표의 행과 열을 풀어버립니다. Docling으로 `.md` 변환 후 표 숫자가 깨지지 않았는지 샘플 2~3쪽을 눈으로 먼저 확인하세요.', ex: '임베딩 추천: 한국어·영문 코드가 섞인 기술 문서는 로컬 `bge-m3` 임베딩과 하이브리드 검색이 유리합니다.' },
-      { step: '3단계 · AnythingLLM 설치 4단계', title: '내 PC에서 10분 만에 로컬 RAG 띄우기', desc: '① AnythingLLM 데스크톱 설치 ② LLM Provider = Ollama(3-5에서 받은 로컬 모델, `cloud` 금지) ③ Embedder = Ollama(`bge-m3`) ④ Workspace에 문서 업로드 → Save and Embed → Chat Mode를 `Query`(문서 기반 전용)로 전환!', ex: '보안 필수: 기밀 문서를 다루는 PC에서는 Ollama `OLLAMA_NO_CLOUD=1`을 꼭 설정하세요.' },
+      { step: '2단계 · 표 보존 전처리 (4-7)', title: 'Docling으로 PDF 표 → 마크다운 변환', desc: '단순 텍스트 추출기는 시험 기준표의 행과 열을 풀어버립니다. Docling으로 `.md` 변환 후 표 숫자가 깨지지 않았는지 샘플 2~3쪽을 눈으로 먼저 확인하세요.', ex: '임베딩 추천: 한국어·영문 코드가 섞인 기술 문서는 로컬 `bge-m3` 임베딩과 하이브리드 검색이 유리합니다.' },
+      { step: '3단계 · AnythingLLM 설치 4단계', title: '내 PC에서 10분 만에 로컬 RAG 띄우기', desc: '① AnythingLLM 데스크톱 설치 ② LLM Provider = Ollama(4-5에서 받은 로컬 모델, `cloud` 금지) ③ Embedder = Ollama(`bge-m3`) ④ Workspace에 문서 업로드 → Save and Embed → Chat Mode를 `Query`(문서 기반 전용)로 전환!', ex: '보안 필수: 기밀 문서를 다루는 PC에서는 Ollama `OLLAMA_NO_CLOUD=1`을 꼭 설정하세요.' },
       { step: '4단계 · 가짜 % 금지 · 정답지 실측!', title: '예상 적중률 추측 금지 → 정답 5~20문항 직접 채점', desc: '설정을 켰다고 "적중률 98%"가 자동으로 보장되지 않습니다. 내가 정답과 쪽수를 아는 질문 5~20개(문서에 없는 질문 2~3개 포함)를 직접 물어보고 통과율을 실측하세요.', ex: '합격 기준: 최신본(v2) 숫자와 출처가 맞고, 문서에 없는 질문에는 솔직히 "문서에 없음"이라고 답해야 합니다.' }
     ],
     tools: [
@@ -808,7 +808,7 @@
         ],
         labDesc: '① 쉬운 연습 자료(`운영안내_v1` vs `v2`)로 폐기본 혼입 효과를 직접 시험해 보고, ② 아래 체크리스트로 내 RAG 품질 관리 항목 충족률(`N / 4`)을 점검해 보세요.',
         practice: {
-          prep: '3-5 로컬 AI(Ollama)와 AnythingLLM(또는 비기밀 연습용 NotebookLM)을 준비하고, 아래 `운영안내_v1.txt`와 `운영안내_v2.txt` 2개 파일을 메모장으로 저장하세요.',
+          prep: '4-5 로컬 AI(Ollama)와 AnythingLLM(또는 비기밀 연습용 NotebookLM)을 준비하고, 아래 `운영안내_v1.txt`와 `운영안내_v2.txt` 2개 파일을 메모장으로 저장하세요.',
           easyDesc: '일부러 폐기된 옛 버전(v1)과 사용 중인 새 버전(v2)을 함께 준비해, v1을 뺐을 때와 섞었을 때 답이 어떻게 달라지는지 시험 질문 3개로 비교합니다.',
           easyBtn: '② 운영안내 v1/v2 · 시험 질문 복사',
           easyCode: EASY_7_3_DOCS,
@@ -912,7 +912,7 @@
     popups: [
       { step: '1순위 · 원본 CAD', title: 'DWG 파일이 있다면 AutoCAD `COMPARE`가 최우선!', desc: '원본 CAD 파일이 있는데 굳이 이미지로 바꿔 픽셀 비교할 필요가 없습니다. AutoCAD의 `COMPARE` 기능은 선과 문자를 벡터 좌표로 정확히 대조해 줍니다.', ex: '원칙: DWG → AutoCAD `COMPARE` · BOM 표 → 파이썬(`pandas`) · 이미지/PDF만 있을 때 → 픽셀 비교 + 확대 VLM.' },
       { step: '보조 수단 · 픽셀 비교의 한계', title: '기울기·축척·틀 이동 시 오탐/누락 가능 (정렬 필수!)', desc: '픽셀 비교는 두 그림의 크기, 축척, 위치, 기울기가 똑같을 때 쓰는 <strong>1차 보조 수단</strong>입니다. 스캔본이 1도만 기울어지거나 여백이 어긋나면 화면 전체가 빨갛게 뜨거나 미세한 변화를 놓칠 수 있습니다.', ex: '절대 금지: "위치 100% 포착", "누락 0%"라고 단정하고 금형 수정·양산에 바로 넘기면 대형 손실로 이어집니다!' },
-      { step: '구역 확대 + VLM 초안', title: '전체 1장 통째 금지 → 의심 구역만 고해상도 크롭', desc: 'A3 도면 전체를 저해상도로 VLM에 넣으면 `0.1`과 `0.4`를 흔히 오독합니다. 픽셀 비교로 찾은 빨간 구역만 확대 캡처해 비교표 초안을 뽑으세요.', ex: '보안 필수: 실제 회사 도면은 1급 대외비이므로 절대 외부 클라우드 VLM에 올리지 말고 로컬 VLM(3-3 표 참고)만 사용하세요!' },
+      { step: '구역 확대 + VLM 초안', title: '전체 1장 통째 금지 → 의심 구역만 고해상도 크롭', desc: 'A3 도면 전체를 저해상도로 VLM에 넣으면 `0.1`과 `0.4`를 흔히 오독합니다. 픽셀 비교로 찾은 빨간 구역만 확대 캡처해 비교표 초안을 뽑으세요.', ex: '보안 필수: 실제 회사 도면은 1급 대외비이므로 절대 외부 클라우드 VLM에 올리지 말고 로컬 VLM(4-3 표 참고)만 사용하세요!' },
       { step: '최종 관문 · 육안 대조', title: '금형·양산 직결 치수는 엔지니어 육안 확인 필수', desc: 'AI가 만든 변경 전후 비교표는 검토 시간을 줄여 주는 초안일 뿐입니다. 최종 치수·공차·재질은 반드시 원본 도면과 눈으로 직접 대조하고 서명하세요.', ex: '7-8 연결: 쉬운 연습에서 만든 `diff_result.png` 픽셀 비교 로직이 7-8 `run_all.py`에 그대로 통합됩니다.' }
     ],
     tools: [
@@ -926,10 +926,10 @@
         '원본 DWG 없이 변경 전후 이미지나 디지털 PDF 2장을 빠르게 1차 선별할 때',
         '아래 ② 쉬운 연습 코드로 `menu_before.png`와 `menu_after.png`를 먼저 비교해 보세요.',
         '스캔 기울기나 축척 차이가 있으면 오탐이 쏟아지므로 반드시 정렬과 크기를 맞춘 뒤 보조 수단으로만 쓰세요.'),
-      mkTool('로컬 멀티모달 비전 (1급 기밀 도면용)', '로컬 VLM (Ollama / LM Studio · 3-3 표 참고)', ['1급 보안', '오픈소스 무료', '윈도우 실행 가능'],
+      mkTool('로컬 멀티모달 비전 (1급 기밀 도면용)', '로컬 VLM (Ollama / LM Studio · 4-3 표 참고)', ['1급 보안', '오픈소스 무료', '윈도우 실행 가능'],
         '외부 AI 서버로 도면 이미지를 보내지 않고 내 PC GPU에서 확대 크롭한 표제란·주석 영역의 변경표 초안을 작성합니다.',
         '사내 기밀 도면의 확대 구역을 외부 전송 없이 비교표 초안으로 정리할 때',
-        '3-5에서 `OLLAMA_NO_CLOUD=1`을 설정하고, 비전(Vision) 지원 로컬 모델을 내려받아 사용하세요.',
+        '4-5에서 `OLLAMA_NO_CLOUD=1`을 설정하고, 비전(Vision) 지원 로컬 모델을 내려받아 사용하세요.',
         '흐리거나 작은 숫자는 반드시 "육안 확인 필요"로 출력하게 프롬프트에 명시하세요.'),
       mkTool('유료 · PDF 도면 전용 비교 툴', 'Bluebeam Revu / Adobe Acrobat Pro', ['확장 후보', '상용 구독', '윈도우 실행 가능'],
         '건설·제조 엔지니어링 현장에서 PDF 도면 정렬·오버레이 비교·변경 구름마크 주석에 널리 쓰이는 전문 PDF 소프트웨어입니다.',
@@ -979,7 +979,7 @@
         ],
         labDesc: '① 쉬운 연습 코드로 7-1에서 만든 메뉴판 2장(`menu_before.png` · `menu_after.png`)을 비교해 `diff_result.png`를 열어 보고, ② 아래 제조 설변 비교표 초안과 확대 VLM 프롬프트를 확인하세요.',
         practice: {
-          prep: '7-1의 <code>make_practice.py</code>를 실행해 같은 폴더에 <code>menu_before.png</code>, <code>menu_after.png</code>를 준비하세요. (실제 도면 VLM 분석 전에는 3-1, 3-2, 3-5 로컬 AI 준비 필수!)',
+          prep: '7-1의 <code>make_practice.py</code>를 실행해 같은 폴더에 <code>menu_before.png</code>, <code>menu_after.png</code>를 준비하세요. (실제 도면 VLM 분석 전에는 4-1, 4-2, 4-5 로컬 AI 준비 필수!)',
           easyDesc: '가격이 6,500원→6,800원으로 바뀌고 케이크 옆에 (ICE)가 추가된 메뉴판 그림 2장을 파이썬으로 비교해 바뀐 칸에만 빨간 테두리를 칩니다.',
           easyBtn: '② 메뉴판 비교 코드 복사',
           easyCode: EASY_7_4_CODE,
@@ -1081,7 +1081,7 @@
     ],
     popups: [
       { step: '1단계 · 파이썬 발췌', title: '200줄 → 오류 앞뒤 3줄(9줄)로 다이어트', desc: '정상 `INFO` 줄을 95% 이상 덜어내고 `ERROR`, `FATAL`, `WARN`, `CUTBACK` 키워드 앞뒤 몇 줄만 `log_short.txt`로 뽑으면 로컬 소형 모델도 빠르고 정확하게 분석합니다.', ex: '2-3 컨텍스트 절약: 7-1의 파이썬 환경을 그대로 활용해 추가 패키지 설치 없이 표준 `pathlib`만으로 실행됩니다.' },
-      { step: '2단계 · `SKILL.md` 규칙 고정', title: '원인 후보 3가지 + "공식 매뉴얼 확인" 표기', desc: '4-3에서 배운 `SKILL.md`에 출력 표 양식과 "로그에 없는 내용은 추측이라고 표시" 규칙을 적어 두면 매번 똑같은 형식으로 정리됩니다.', ex: '로컬 기밀 적용: 실제 회사 해석·시험 로그는 반드시 3-5 로컬 AI에 `SKILL.md` 본문을 시스템 프롬프트로 붙여 사용하세요.' },
+      { step: '2단계 · `SKILL.md` 규칙 고정', title: '원인 후보 3가지 + "공식 매뉴얼 확인" 표기', desc: '5-3에서 배운 `SKILL.md`에 출력 표 양식과 "로그에 없는 내용은 추측이라고 표시" 규칙을 적어 두면 매번 똑같은 형식으로 정리됩니다.', ex: '로컬 기밀 적용: 실제 회사 해석·시험 로그는 반드시 4-5 로컬 AI에 `SKILL.md` 본문을 시스템 프롬프트로 붙여 사용하세요.' },
       { step: '3단계 · 솔버 코드 검증 원칙', title: 'AI가 말한 에러 코드·파라미터는 공식 매뉴얼 대조 필수', desc: '해석 소프트웨어(Marc, Abaqus, Ansys 등)의 에러 코드와 카드 이름은 버전마다 다르고 LLM이 섞어 말하기 쉽습니다. AI 출력은 1차 후보 탐색용이며, 실제 설정 변경 전 <strong>공식 매뉴얼에서 확인</strong>하세요.', ex: '가상 사례 안내: 아래 체험실의 해석 에러 사례는 학습용 가상 사례입니다.' },
       { step: '4단계 · 시험 이상 신호 단정 금지', title: '센서 노이즈로 단정 X → 시편·센서 병행 점검!', desc: '시험기 하중 스파이크를 "무조건 센서 노이즈"로 단정하고 데이터를 지우면 시편 국부 파손이나 그립 슬립을 놓치는 심각한 품질 사고가 납니다. 반드시 시편 육안·계측과 센서 점검을 함께 해야 합니다.', ex: '7-8 연결: 쉬운 연습의 `kiosk.log` 발췌 로직이 졸업 과제 `run_all.py`의 3번째 블록으로 그대로 들어갑니다.' }
     ],
@@ -1150,7 +1150,7 @@
         ],
         labDesc: '① 쉬운 연습 코드로 `kiosk.log`(200줄)를 9줄로 줄여 AI에 물어보고, ② 아래 교육용 가상 엔지니어링 사례 3종과 재사용 `SKILL.md`를 확인·복사해 보세요.',
         practice: {
-          prep: '7-1의 <code>make_practice.py</code>를 실행해 같은 폴더에 <code>kiosk.log</code>(200줄)를 준비하세요. (실제 회사 로그 분석 전에는 3-1, 3-2, 3-5 로컬 AI 준비 필수!)',
+          prep: '7-1의 <code>make_practice.py</code>를 실행해 같은 폴더에 <code>kiosk.log</code>(200줄)를 준비하세요. (실제 회사 로그 분석 전에는 4-1, 4-2, 4-5 로컬 AI 준비 필수!)',
           easyDesc: '키오스크 로그 200줄에서 ERROR·WARN 앞뒤 3줄만 뽑아 <code>log_short.txt</code>로 저장한 뒤, AI에게 "원인 후보 3가지와 각각 확인할 방법을 표로 정리해 줘. 로그에 없는 내용은 추측이라고 표시해 줘"라고 요청합니다.',
           easyBtn: '② 로그 발췌 코드 복사',
           easyCode: EASY_7_5_CODE,
@@ -1186,7 +1186,7 @@
             '<div class="lab-head"><span>재사용 스킬 (`log-error-summary/SKILL.md`)</span><button type="button" class="pill-btn primary" style="padding:4px 10px;font-size:12px;" onclick="wikiAct(\'7-5\',\'copySkill\')">SKILL.md 복사</button></div>' +
             '<div class="lab-body">' +
               '<pre class="code-pre">' + wiki.esc(SKILL_7_5_MD) + '</pre>' +
-              '<div class="tip-box"><strong>4-3 연계:</strong> 이 `SKILL.md`는 폴더명 <code>log-error-summary</code>로 저장하거나, 기밀 업무용 로컬 AI(LM Studio 등)의 시스템 프롬프트에 그대로 붙여 쓸 수 있습니다.</div>' +
+              '<div class="tip-box"><strong>5-3 연계:</strong> 이 `SKILL.md`는 폴더명 <code>log-error-summary</code>로 저장하거나, 기밀 업무용 로컬 AI(LM Studio 등)의 시스템 프롬프트에 그대로 붙여 쓸 수 있습니다.</div>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -1339,7 +1339,7 @@
       mkTool('로컬 노코드 파이프라인', 'n8n (직접 설치 무료 · 페어코드)', ['로컬 허브', '직접 설치 무료(페어코드)', '윈도우 실행 가능'],
         '승인된 메일 연동(IMAP/Graph 등)과 로컬 Ollama·폴더 저장·사람 승인 노드를 시각적으로 연결합니다. (※ 페어코드 사용 조건 확인)',
         '메일 정리 결과를 사내 알림이나 노션/시트와 여러 단계로 연결할 때',
-        '4-6의 Docker n8n 연결 팁(`http://host.docker.internal:11434`)을 함께 참고하세요.', 'free'),
+        '5-6의 Docker n8n 연결 팁(`http://host.docker.internal:11434`)을 함께 참고하세요.', 'free'),
       mkTool('유료 · 사내 M365 내장 비서', 'Microsoft 365 Copilot', ['확장 후보', '기업 월 구독', 'IT 승인 환경'],
         '별도 스크립트 없이 Outlook 화면 안에서 긴 메일 스레드 요약과 답장 초안을 생성해 줍니다.',
         '회사 공식 M365 보안 경계 안에서 코딩 없이 메일 요약·초안 보조를 쓸 때',
@@ -1729,7 +1729,7 @@
 
   var ROADMAP_ITEMS_7_8 = [
     { key: 's1', title: '1단계 · 기초 & 첫 파이썬 자동화 (7-1)', desc: 'VS Code·가상환경(.venv)을 세팅하고 7-1 엑셀 병합·빈칸 판정을 직접 실행해 검산했다.' },
-    { key: 's2', title: '2단계 · 문서 요약 & 로컬 AI 보안 준비 (3-5 · 7-2)', desc: 'Ollama(`OLLAMA_NO_CLOUD=1`)·LM Studio를 준비하고 환각 없는 3칸 회의록 초안을 확인했다.' },
+    { key: 's2', title: '2단계 · 문서 요약 & 로컬 AI 보안 준비 (4-5 · 7-2)', desc: 'Ollama(`OLLAMA_NO_CLOUD=1`)·LM Studio를 준비하고 환각 없는 3칸 회의록 초안을 확인했다.' },
     { key: 's3', title: '3단계 · 시각 비교 · 로그 스킬 · 문서 RAG (7-3 · 7-4 · 7-5)', desc: '그림 차이 표시, 로그 9줄 발췌 + `SKILL.md`, 문서 v1/v2 RAG 중 1개 이상을 직접 실행했다.' },
     { key: 's4', title: '4단계 · 통합 실행 & 안전 자동화 (7-6 · 7-8 `run_all.py`)', desc: '통합 실습 `run_all.py`로 `업무보고_초안.md`를 만들고, 필요 시 작업 스케줄러·임시보관함 원칙을 적용했다.' },
     { key: 's5', title: '5단계 · 4주 실측 ROI & 팀 확산 (7-7)', desc: '완성한 자동화 1개의 전후 시간(검수 포함)을 4주간 실측해 1페이지 제안서와 15분 내부 시연을 준비했다.' }
@@ -1766,9 +1766,9 @@
     ],
     popups: [
       { step: '1단계 · 첫 파이썬 성공', title: '7-1 엑셀 정리 + 가상환경 기반 다지기', desc: 'AI에 회사 기밀을 넣지 않고도 바로 효과를 낼 수 있는 7-1로 파이썬 실행 환경을 완성합니다.', ex: '첫 성공이 가장 중요합니다: 7-1을 끝내면 7-4·7-5·7-8 코드가 같은 폴더에서 연달아 돌아갑니다.' },
-      { step: '2단계 · 로컬 AI 보안 준비', title: '3-5 Ollama(`OLLAMA_NO_CLOUD=1`) · 7-2 회의록', desc: '실제 업무 문서를 AI에 넣기 전에 내 PC 로컬 AI를 세팅하고, 환각 없는 3칸 보고서 원칙을 익힙니다.', ex: '체크: `ollama list`에서 `cloud`가 붙지 않은 로컬 모델 이름을 확보해 두세요.' },
+      { step: '2단계 · 로컬 AI 보안 준비', title: '4-5 Ollama(`OLLAMA_NO_CLOUD=1`) · 7-2 회의록', desc: '실제 업무 문서를 AI에 넣기 전에 내 PC 로컬 AI를 세팅하고, 환각 없는 3칸 보고서 원칙을 익힙니다.', ex: '체크: `ollama list`에서 `cloud`가 붙지 않은 로컬 모델 이름을 확보해 두세요.' },
       { step: '3단계 · 전문 업무 모듈', title: '7-3 RAG · 7-4 그림 비교 · 7-5 로그 스킬', desc: '내 직무에서 가장 시간이 많이 드는 모듈 1~2개부터 집중해 완성합니다. 모든 모듈을 다 억지로 쓸 필요는 없습니다.', ex: '원칙: 계산은 코드, 비교는 보조 표시+육안 대조, 문장은 로컬 AI 초안!' },
-      { step: '4단계 · 통합 실행 & 정기화', title: '졸업 과제 `run_all.py` + `실행.bat` + 작업 스케줄러', desc: '아래 `run_all.py`로 엑셀·그림·로그·요약을 한 번에 묶어 `output/업무보고_초안.md`를 만들고, 4-6의 윈도우 작업 스케줄러로 매주 자동 실행합니다.', ex: '안전 설계: 자료가 없는 항목은 건너뛰고, `MODEL`을 비워 두면 AI 없이도 끝까지 동작합니다.' },
+      { step: '4단계 · 통합 실행 & 정기화', title: '졸업 과제 `run_all.py` + `실행.bat` + 작업 스케줄러', desc: '아래 `run_all.py`로 엑셀·그림·로그·요약을 한 번에 묶어 `output/업무보고_초안.md`를 만들고, 5-6의 윈도우 작업 스케줄러로 매주 자동 실행합니다.', ex: '안전 설계: 자료가 없는 항목은 건너뛰고, `MODEL`을 비워 두면 AI 없이도 끝까지 동작합니다.' },
       { step: '5단계 · 실측 ROI & 팀 확산', title: '7-7 정직한 4주 실측 → 15분 내부 시연', desc: '검수 시간과 유지보수비를 포함한 정직한 4주 실측 기록으로 팀에 공유하고, 5단계 로드맵을 내 업무 무기고로 발전시킵니다.', ex: '마지막 원칙: 자동화가 커질수록 원본 보존과 사람 최종 승인(HITL)을 끝까지 지킵니다.' }
     ],
     tools: [
@@ -1777,13 +1777,13 @@
         '따로 연습한 7장 실습들을 내 PC에서 한 번에 돌아가는 진짜 업무 시스템으로 통합할 때',
         '7-1 `make_practice.py`를 돌린 같은 폴더에 아래 `run_all.py`를 저장하고 `python run_all.py`를 실행하세요.',
         '상단 `# 내 업무에 맞게 바꾸는 곳` 7줄만 수정하면 실제 설계·품질·운영 업무로 바로 전환됩니다.'),
-      mkTool('무설치 매주 자동 실행', 'Windows 작업 스케줄러 + `실행.bat` (4-6 연계)', ['정기 자동화', '기본 내장', '윈도우 실행 가능'],
+      mkTool('무설치 매주 자동 실행', 'Windows 작업 스케줄러 + `실행.bat` (5-6 연계)', ['정기 자동화', '기본 내장', '윈도우 실행 가능'],
         '별도 자동화 서버를 깔지 않아도 윈도우 기본 작업 스케줄러로 `실행.bat`을 매주 금요일 자동 실행하고 기록을 `run_log.txt`에 남깁니다.',
         '완성한 `run_all.py`를 매주 정해진 시간에 자동으로 돌려 초안을 받아 두고 싶을 때',
-        '4-6의 작업 스케줄러 4단계 안내에 따라 `실행.bat`을 등록하고 오른쪽 클릭 → 실행으로 테스트하세요.',
+        '5-6의 작업 스케줄러 4단계 안내에 따라 `실행.bat`을 등록하고 오른쪽 클릭 → 실행으로 테스트하세요.',
         'PC 전원이 꺼져 있으면 실행되지 않으며, 결과 보고서는 반드시 사람이 원본과 대조한 뒤 공유하세요.'),
       mkTool('팀 확장 통합 허브', 'Docker + Ollama/vLLM + Open WebUI + n8n', ['팀 확장', '오픈소스·페어코드', '사내 서버'],
-        '1인 PC 시스템이 4주 파일럿을 통과해 팀 공용으로 커질 때 3-8·4-6·5-8에서 배운 컨테이너 스택으로 확장합니다.',
+        '1인 PC 시스템이 4주 파일럿을 통과해 팀 공용으로 커질 때 4-8·5-6·3-8에서 배운 컨테이너 스택으로 확장합니다.',
         '개인 자동화를 넘어 부서원 모두가 안전하게 접속해 쓰는 사내 AI 포털로 발전시킬 때',
         '전산팀·보안팀과 함께 권한·로그·백업·유지보수 담당자를 정한 뒤 단계적으로 확장하세요.', 'free')
     ],
@@ -1816,7 +1816,7 @@
         headline: '따로 만든 자동화 조각들을 실행 한 번(`run_all.py`)으로 묶어<br/>기밀을 지키는 나만의 5단계 AI 업무 무기고를 완성하세요.',
         sub: '7장의 졸업 과제입니다. 7-1·7-4·7-5·7-2를 하나로 연결한 통합 파이썬 스크립트를 직접 실행해 보고, 0%부터 시작하는 5단계 로드맵 체크리스트로 내 진도를 기록하세요.',
         heroRows: [
-          { k: '5단계 통합 시스템 (제목 · 도식 · 체크리스트 통일)', v: '① 기초·파이썬(7-1) → ② 로컬 보안·회의록(3-5·7-2) → ③ RAG·비교·스킬(7-3~7-5) → ④ 통합 실행(<code>run_all.py</code>) → ⑤ 4주 실측·확산(7-7).' },
+          { k: '5단계 통합 시스템 (제목 · 도식 · 체크리스트 통일)', v: '① 기초·파이썬(7-1) → ② 로컬 보안·회의록(4-5·7-2) → ③ RAG·비교·스킬(7-3~7-5) → ④ 통합 실행(<code>run_all.py</code>) → ⑤ 4주 실측·확산(7-7).' },
           { k: '졸업 과제 `run_all.py`의 안전한 설계', v: '<code>MODEL = ""</code>을 비워 두면 로컬 AI 없이도 끝까지 돌고, 자료가 없는 항목은 "없음"으로 적고 계속 진행하며, <code>cloud</code> 모델은 자동 차단합니다.' },
           { k: '내 업무로 바꾸는 7줄 설정', v: '코드 맨 위 <code>TITLE · EXCEL_DIR · RULES · BEFORE/AFTER · LOG · WORDS · MODEL</code>만 내 업무 파일로 바꾸면 실제 보고 초안 자동화로 바로 전환됩니다.' }
         ],
@@ -1825,7 +1825,7 @@
         diagSub: '1단계 첫 파이썬 성공부터 5단계 4주 실측 확산까지, 차근차근 나만의 업무 무기고로 쌓아 올립니다.',
         svgNodes: [
           { top: 'STEP 1', mono: '7-1 엑셀·가상환경', title: '1. 첫 파이썬', sub: '기초 환경 완성' },
-          { top: 'STEP 2', mono: '3-5 로컬 · 7-2', title: '2. 로컬 보안', sub: 'NO_CLOUD · 초안' },
+          { top: 'STEP 2', mono: '4-5 로컬 · 7-2', title: '2. 로컬 보안', sub: 'NO_CLOUD · 초안' },
           { top: 'STEP 3', mono: '7-3 · 7-4 · 7-5', title: '3. 직무 모듈', sub: 'RAG·비교·로그' },
           { top: 'STEP 4', mono: 'run_all.py · 7-6', title: '4. 통합 자동화', sub: '1클릭 보고 초안' },
           { top: 'STEP 5', mono: '7-7 4주 실측', title: '5. ROI · 확산', sub: '15분 내부 시연' }
@@ -1839,8 +1839,8 @@
           ['`LOG`, `WORDS`', '`kiosk.log`, `("ERROR", "FATAL", "WARN")`', '해석 로그 파일, `("ERROR", "FATAL", "CUTBACK", "DIVERGED")` (대문자 기입)']
         ],
         qas: [
-          ['Q. 로컬 AI(Ollama)를 아직 안 깔았는데 통합 실습(`run_all.py`)을 돌려볼 수 있나요?', '<strong>네!</strong> 코드 상단의 <code>MODEL = ""</code>을 비워 둔 그대로 실행하면 AI 없이도 엑셀 판정(9행), 그림 차이(6칸), 로그 오류(3줄)가 담긴 <code>output/업무보고_초안.md</code>가 끝까지 정상 생성됩니다. 나중에 3-5에서 받은 로컬 모델명(`cloud` 제외)만 채우면 3줄 요약이 자동 추가됩니다!'],
-          ['Q. 매번 직접 실행하지 않고 매주 금요일에 자동 실행할 수 있나요?', '같은 폴더에 아래 <strong><code>실행.bat</code></strong>(로그 기록 포함)을 저장한 뒤, <strong>4-6 업무 자동화</strong>의 윈도우 기본 <strong>작업 스케줄러</strong>에 등록하면 새 도구 설치 없이 매주 정해진 시간에 자동 실행됩니다! (실행 기록은 <code>run_log.txt</code>에 남습니다)']
+          ['Q. 로컬 AI(Ollama)를 아직 안 깔았는데 통합 실습(`run_all.py`)을 돌려볼 수 있나요?', '<strong>네!</strong> 코드 상단의 <code>MODEL = ""</code>을 비워 둔 그대로 실행하면 AI 없이도 엑셀 판정(9행), 그림 차이(6칸), 로그 오류(3줄)가 담긴 <code>output/업무보고_초안.md</code>가 끝까지 정상 생성됩니다. 나중에 4-5에서 받은 로컬 모델명(`cloud` 제외)만 채우면 3줄 요약이 자동 추가됩니다!'],
+          ['Q. 매번 직접 실행하지 않고 매주 금요일에 자동 실행할 수 있나요?', '같은 폴더에 아래 <strong><code>실행.bat</code></strong>(로그 기록 포함)을 저장한 뒤, <strong>5-6 업무 자동화</strong>의 윈도우 기본 <strong>작업 스케줄러</strong>에 등록하면 새 도구 설치 없이 매주 정해진 시간에 자동 실행됩니다! (실행 기록은 <code>run_log.txt</code>에 남습니다)']
         ],
         labDesc: '① 아래 졸업 과제 통합 실습(`run_all.py` + `실행.bat`)을 내 PC에서 실행해 보고, ② 5단계 자가 진단 체크리스트(최초 0% · `localStorage` 자동 저장)로 내 달성 현황을 관리해 보세요.',
         summary: [
@@ -1869,7 +1869,7 @@
             '<pre class="code-pre" style="max-height:320px;margin-top:8px;">' + wiki.esc(RUN_ALL_PY) + '</pre>' +
           '</details>' +
           '<details>' +
-            '<summary style="cursor:pointer;font-weight:700;font-size:14px;padding:4px 0;">더블클릭 · 4-6 작업 스케줄러용 실행.bat 보기</summary>' +
+            '<summary style="cursor:pointer;font-weight:700;font-size:14px;padding:4px 0;">더블클릭 · 5-6 작업 스케줄러용 실행.bat 보기</summary>' +
             '<pre class="code-pre" style="margin-top:8px;">' + wiki.esc(RUN_BAT_7_8) + '</pre>' +
             '<div class="tip-box" style="margin-top:8px;"><strong>결과 읽는 법:</strong> <code>[OK]</code>가 나오면 성공이니 <code>output</code> 폴더를 열어 보고, <code>[FAILED]</code>가 나오면 실패이니 <code>run_log.txt</code> 맨 아래의 오류를 확인하세요. 창은 15초 뒤 저절로 닫힙니다. (한글 깨짐을 막으려고 창 안내는 영어로 적었습니다)</div>' +
           '</details>' +
@@ -1881,9 +1881,9 @@
             '<table class="cmp-table" style="font-size:13.2px;">' +
               '<thead><tr><th>프로젝트</th><th>핵심 기능</th><th>바로 연결되는 우리 백과사전 단원</th></tr></thead>' +
               '<tbody>' +
-                '<tr><td><strong>1. AI 운영체제 대시보드</strong></td><td>이메일·일정·할 일을 한 화면에 모아 놓친 업무를 자동 요약</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'4-7\')">4-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'6-7\')">6-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'7-6\')">7-6</button></td></tr>' +
+                '<tr><td><strong>1. AI 운영체제 대시보드</strong></td><td>이메일·일정·할 일을 한 화면에 모아 놓친 업무를 자동 요약</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'5-7\')">5-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'6-7\')">6-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'7-6\')">7-6</button></td></tr>' +
                 '<tr><td><strong>2. AI 세컨드 브레인 (개인 지식 창고)</strong></td><td>메모·회의 기록·과거 의사결정 맥락을 쌓아두고 새 기획 때 검색</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'2-7\')">2-7</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'7-3\')">7-3</button> (Obsidian + 로컬 RAG)</td></tr>' +
-                '<tr><td><strong>3. 콘텐츠 · 반응 분석 에이전트</strong></td><td>조회수·댓글·피드백을 분석해 다음 주제와 초안 추천 (게시는 사람 승인!)</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'4-3\')">4-3</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'4-8\')">4-8</button> (스킬 팩 + HITL)</td></tr>' +
+                '<tr><td><strong>3. 콘텐츠 · 반응 분석 에이전트</strong></td><td>조회수·댓글·피드백을 분석해 다음 주제와 초안 추천 (게시는 사람 승인!)</td><td><button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'5-3\')">5-3</button> <button type="button" class="path-btn" style="padding:3px 8px;font-size:12px;" onclick="openUnit(\'5-8\')">5-8</button> (스킬 팩 + HITL)</td></tr>' +
               '</tbody>' +
             '</table>' +
           '</div>' +

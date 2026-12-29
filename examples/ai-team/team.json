@@ -1,0 +1,33 @@
+{
+  "leader": "로컬",
+  "members": [
+    {
+      "name": "로컬",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "ollama list에 나온 이름",
+      "key_env": "",
+      "role": "당신은 꼼꼼한 편집자입니다. 한국어로 짧고 정확하게 답하고, 모르면 모른다고 적으세요."
+    },
+    {
+      "name": "제미나이",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-3.8-flash",
+      "key_env": "GEMINI_API_KEY",
+      "role": "당신은 자료 조사 담당입니다. 빠진 관점을 찾아 한국어로 답하세요."
+    },
+    {
+      "name": "클로드",
+      "base_url": "https://api.anthropic.com/v1",
+      "model": "claude-sonnet-5-6",
+      "key_env": "ANTHROPIC_API_KEY",
+      "role": "당신은 작성 담당입니다. 읽기 쉬운 한국어로 정리하세요."
+    },
+    {
+      "name": "지피티",
+      "base_url": "https://api.openai.com/v1",
+      "model": "모델 이름은 --check로 확인",
+      "key_env": "OPENAI_API_KEY",
+      "role": "당신은 검토 담당입니다. 논리의 허점과 틀린 숫자를 한국어로 지적하세요."
+    }
+  ]
+}
